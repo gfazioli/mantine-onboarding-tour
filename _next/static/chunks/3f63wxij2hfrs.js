@@ -1,0 +1,1630 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,13321,a=>{"use strict";var b=a.i(91398),c=a.i(17819),d=a.i(91788);let e=a=>(a+1)%1e6;var f=a.i(14985),g=a.i(19856),h=a.i(23139),i=a.i(23759),j=a.i(91573),k=a.i(6952),l=a.i(46958),m=a.i(47965);function n(a,b){return c=>{if("string"!=typeof c||0===c.trim().length)throw Error(b);return`${a}-${c}`}}var o=a.i(75511),p=a.i(91126),q=a.i(17346),r=a.i(80634);let[s,t]=(0,r.f)("Tabs component was not found in the tree");var u={root:"m_89d60db1","list--default":"m_576c9d4",list:"m_89d33d6d",tab:"m_4ec4dce6",panel:"m_b0c91715",tabSection:"m_fc420b1f",tabLabel:"m_42bbd1ae","tab--default":"m_539e827b","list--outline":"m_6772fbd5","tab--outline":"m_b59ab47c","tab--pills":"m_c3381914"};let v=(0,j.$)(a=>{let c=(0,p.f)("TabsList",null,a),{children:d,className:e,grow:f,justify:g,classNames:i,styles:j,style:k,mod:l,...m}=c,n=t();return(0,b.jsx)(h.f,{...n.getStyles("list",{className:e,style:k,classNames:i,styles:j,props:c,variant:n.variant}),role:"tablist",variant:n.variant,mod:[{grow:f,orientation:n.orientation,placement:"vertical"===n.orientation&&n.placement,inverted:n.inverted},l],"aria-orientation":n.orientation,__vars:{"--tabs-justify":g},...m,children:d})});v.classes=u,v.displayName="@mantine/core/TabsList";var w=a.i(346);let x=(0,j.$)(a=>{let c=(0,p.f)("TabsPanel",null,a),{children:e,className:f,value:g,classNames:i,styles:j,style:k,mod:l,keepMounted:m,...n}=c,o=(0,w.l)(),q=t();(0,d.useEffect)(()=>(q.setMountedPanel(g,!0),()=>{q.setMountedPanel(g,!1)}),[g]);let r=q.value===g,s=q.keepMounted||m,u="display-none"!==q.keepMountedMode,v=s&&u&&"test"!==o?(0,b.jsx)(d.Activity,{mode:r?"visible":"hidden",children:e}):s||r?e:null;return(0,b.jsx)(h.f,{...q.getStyles("panel",{className:f,classNames:i,styles:j,style:[k,r?void 0:{display:"none"}],props:c}),mod:[{orientation:q.orientation},l],role:"tabpanel",id:q.getPanelId(g),"aria-labelledby":q.getTabId(g),...n,children:v})});function y(a,b){let c=a;for(;(c=c.parentElement)&&!c.matches(b););return c}function z(a,b,c){for(let c=a-1;c>=0;c-=1)if(!b[c].disabled)return c;if(c){for(let a=b.length-1;a>-1;a-=1)if(!b[a].disabled)return a}return a}function A(a,b,c){for(let c=a+1;c<b.length;c+=1)if(!b[c].disabled)return c;if(c){for(let a=0;a<b.length;a+=1)if(!b[a].disabled)return a}return a}x.classes=u,x.displayName="@mantine/core/TabsPanel";var B=a.i(97046),C=a.i(96859),D=a.i(22046);let E=(0,j.$)(a=>{let c=(0,p.f)("TabsTab",null,a),{className:d,children:e,rightSection:f,leftSection:g,value:h,onClick:i,onKeyDown:j,disabled:k,color:l,style:m,classNames:n,styles:q,vars:r,mod:s,tabIndex:u,...v}=c,w=(0,C.i)(),{dir:x}=(0,B.f)(),E=t(),F=h===E.value,G={classNames:n,styles:q,props:c};return(0,b.jsxs)(D.f,{...E.getStyles("tab",{className:d,style:m,variant:E.variant,...G}),disabled:k,unstyled:E.unstyled,variant:E.variant,mod:[{active:F,disabled:k,orientation:E.orientation,inverted:E.inverted,placement:"vertical"===E.orientation&&E.placement},s],role:"tab",id:E.getTabId(h),"aria-selected":F,tabIndex:void 0!==u?u:F||null===E.value?0:-1,"aria-controls":E.mountedPanels.current.has(h)?E.getPanelId(h):void 0,onClick:a=>{E.onChange(E.allowTabDeactivation&&h===E.value?null:h),i?.(a)},__vars:{"--tabs-color":l?(0,o.f)(l,w):void 0},onKeyDown:function({parentSelector:a,siblingSelector:b,onKeyDown:c,loop:d=!0,activateOnFocus:e=!1,dir:f="rtl",orientation:g}){return h=>{c?.(h);let i=Array.from(y(h.currentTarget,a)?.querySelectorAll(b)||[]).filter(b=>{var c;return c=h.currentTarget,y(c,a)===y(b,a)}),j=i.findIndex(a=>h.currentTarget===a),k=A(j,i,d),l=z(j,i,d),m="rtl"===f?l:k,n="rtl"===f?k:l;switch(h.key){case"ArrowRight":"horizontal"===g&&(h.stopPropagation(),h.preventDefault(),i[m].focus(),e&&i[m].click());break;case"ArrowLeft":"horizontal"===g&&(h.stopPropagation(),h.preventDefault(),i[n].focus(),e&&i[n].click());break;case"ArrowUp":"vertical"===g&&(h.stopPropagation(),h.preventDefault(),i[l].focus(),e&&i[l].click());break;case"ArrowDown":"vertical"===g&&(h.stopPropagation(),h.preventDefault(),i[k].focus(),e&&i[k].click());break;case"Home":{h.stopPropagation(),h.preventDefault();let a=i[A(-1,i,!1)];a?.focus(),e&&a?.getAttribute("aria-selected")!=="true"&&a?.click();break}case"End":{h.stopPropagation(),h.preventDefault();let a=i[z(i.length,i,!1)];a?.focus(),e&&a?.getAttribute("aria-selected")!=="true"&&a?.click()}}}}({siblingSelector:'[role="tab"]',parentSelector:'[role="tablist"]',activateOnFocus:E.activateTabWithKeyboard,loop:E.loop,orientation:E.orientation||"horizontal",dir:x,onKeyDown:j}),...v,children:[g&&(0,b.jsx)("span",{...E.getStyles("tabSection",G),"data-position":"left",children:g}),e&&(0,b.jsx)("span",{...E.getStyles("tabLabel",G),children:e}),f&&(0,b.jsx)("span",{...E.getStyles("tabSection",G),"data-position":"right",children:f})]})});E.classes=u,E.displayName="@mantine/core/TabsTab";let F="Tabs.Tab or Tabs.Panel component was rendered with invalid value or without value",G={keepMounted:!0,keepMountedMode:"activity",orientation:"horizontal",loop:!0,activateTabWithKeyboard:!0,variant:"default",placement:"left"},H=(0,i.f)((a,{radius:b,color:c,autoContrast:d})=>({root:{"--tabs-radius":(0,m.V)(b),"--tabs-color":(0,o.f)(c,a),"--tabs-text-color":(0,k.f)(d,a)?(0,l.p)({color:c,theme:a,autoContrast:d}):void 0}})),I=(0,j.$)(a=>{let c=(0,p.f)("Tabs",G,a),{defaultValue:i,value:j,onChange:k,orientation:l,children:m,loop:o,id:r,activateTabWithKeyboard:t,allowTabDeactivation:v,variant:w,color:x,radius:y,inverted:z,placement:A,keepMounted:B,keepMountedMode:C,classNames:D,styles:E,unstyled:I,className:J,style:K,vars:L,autoContrast:M,mod:N,attributes:O,...P}=c,Q=(0,f.f)(r),R=(0,d.useRef)(new Set),S=function(){let[,a]=(0,d.useReducer)(e,0);return a}(),T=(0,d.useCallback)((a,b)=>{let c=R.current;b&&!c.has(a)?(c.add(a),S()):!b&&c.has(a)&&(c.delete(a),S())},[]),[U,V]=(0,g.f)({value:j,defaultValue:i,finalValue:null,onChange:k}),W=(0,q.f)({name:"Tabs",props:c,classes:u,className:J,style:K,classNames:D,styles:E,unstyled:I,attributes:O,vars:L,varsResolver:H});return(0,b.jsx)(s,{value:{placement:A,value:U,orientation:l,id:Q,loop:o,activateTabWithKeyboard:t,getTabId:n(`${Q}-tab`,F),getPanelId:n(`${Q}-panel`,F),onChange:V,allowTabDeactivation:v,variant:w,color:x,radius:y,inverted:z,keepMounted:B,keepMountedMode:C,unstyled:I,getStyles:W,mountedPanels:R,setMountedPanel:T},children:(0,b.jsx)(h.f,{id:Q,variant:w,mod:[{orientation:l,inverted:"horizontal"===l&&z,placement:"vertical"===l&&A},N],...W("root"),...P,children:m})})});I.classes=u,I.varsResolver=H,I.displayName="@mantine/core/Tabs",I.Tab=E,I.Panel=x,I.List=v;var J=a.i(32305);let K=(0,J.f)("outline","adjustments","Adjustments",[["path",{d:"M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0",key:"svg-0"}],["path",{d:"M6 4v4",key:"svg-1"}],["path",{d:"M6 12v8",key:"svg-2"}],["path",{d:"M10 16a2 2 0 1 0 4 0a2 2 0 0 0 -4 0",key:"svg-3"}],["path",{d:"M12 4v10",key:"svg-4"}],["path",{d:"M12 18v2",key:"svg-5"}],["path",{d:"M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0",key:"svg-6"}],["path",{d:"M18 4v1",key:"svg-7"}],["path",{d:"M18 9v11",key:"svg-8"}]]),L=(0,J.f)("outline","arrow-bar-up","ArrowBarUp",[["path",{d:"M12 4l0 10",key:"svg-0"}],["path",{d:"M12 4l4 4",key:"svg-1"}],["path",{d:"M12 4l-4 4",key:"svg-2"}],["path",{d:"M4 20l16 0",key:"svg-3"}]]),M=(0,J.f)("outline","code","Code",[["path",{d:"M7 8l-4 4l4 4",key:"svg-0"}],["path",{d:"M17 8l4 4l-4 4",key:"svg-1"}],["path",{d:"M14 4l-4 16",key:"svg-2"}]]),N=(0,J.f)("outline","file-text","FileText",[["path",{d:"M14 3v4a1 1 0 0 0 1 1h4",key:"svg-0"}],["path",{d:"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2",key:"svg-1"}],["path",{d:"M9 9l1 0",key:"svg-2"}],["path",{d:"M9 13l6 0",key:"svg-3"}],["path",{d:"M9 17l6 0",key:"svg-4"}]]);var O=a.i(3828),P=a.i(20770),Q=a.i(95154);function R({color:a,theme:b,defaultShade:c}){let d=(0,Q.f)({color:a,theme:b});return d.isThemeColor?void 0===d.shade?`var(--mantine-color-${d.color}-${c})`:`var(${d.variable})`:a}var S={root:"m_bcb3f3c2"};let T={color:"yellow"},U=(0,i.f)((a,{color:b})=>({root:{"--mark-bg-dark":R({color:b,theme:a,defaultShade:5}),"--mark-bg-light":R({color:b,theme:a,defaultShade:2})}})),V=(0,j.$)(a=>{let c=(0,p.f)("Mark",T,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,color:k,variant:l,attributes:m,...n}=c,o=(0,q.f)({name:"Mark",props:c,className:e,style:f,classes:S,classNames:d,styles:g,unstyled:i,attributes:m,vars:j,varsResolver:U});return(0,b.jsx)(h.f,{component:"mark",variant:l,...o("root"),...n})});V.classes=S,V.varsResolver=U,V.displayName="@mantine/core/Mark";var W=a.i(38248);function X(a){return a.replace(/[\\^$.*+?()[\]{}|]/g,"\\$&")}function Y(a){return a.normalize("NFD").replace(/\p{M}/gu,"")}let Z={color:"yellow",wholeWord:!1,caseInsensitive:!0,accentInsensitive:!0},$=(0,P.f)(a=>{let{unstyled:c,children:d,highlight:e,highlightStyles:f,color:g,wholeWord:h,caseInsensitive:i,accentInsensitive:j,...k}=(0,p.f)("Highlight",Z,a),l=Array.isArray(e)&&"object"==typeof e[0],m=new Map,n=a=>{let b=a;return i&&(b=b.toLowerCase()),j&&(b=Y(b)),b},o=function(a,b,c={}){if(null==b)return[{chunk:a,highlighted:!1}];let{wholeWord:d=!1,caseInsensitive:e=!0,accentInsensitive:f=!0}=c,g=a=>f?Y(X(a)):X(a),h=Array.isArray(b)?b.map(g):g(b);if(!(Array.isArray(h)?h.filter(a=>a.trim().length>0).length>0:""!==h.trim()))return[{chunk:a,highlighted:!1}];let i="string"==typeof h?h.trim():h.filter(a=>0!==a.trim().length).map(a=>a.trim()).sort((a,b)=>b.length-a.length).join("|"),j=RegExp(d?`(?<![\\p{L}\\p{N}_])(${i})(?![\\p{L}\\p{N}_])`:`(${i})`,"g"+(e?"i":"")+(d?"u":""));return f?function(a,b){let c,{folded:d,map:e}=function(a){let b="",c=[],d=0;for(;d<a.length;){let e=String.fromCodePoint(a.codePointAt(d)),f=Y(e);for(let a=0;a<f.length;a+=1)c.push(d);b+=f,d+=e.length}return c.push(a.length),{folded:b,map:c}}(a),f=[],g=0;for(;null!==(c=b.exec(d));){let d=c.index,h=d+c[0].length,i=e[d],j=e[h];i>g&&f.push({chunk:a.slice(g,i),highlighted:!1}),f.push({chunk:a.slice(i,j),highlighted:!0}),g=j,0===c[0].length&&(b.lastIndex+=1)}return g<a.length&&f.push({chunk:a.slice(g),highlighted:!1}),f.filter(({chunk:a})=>a)}(a,j):a.split(j).map((a,b)=>({chunk:a,highlighted:b%2==1})).filter(({chunk:a})=>a)}(d,l?e.map(a=>(a.color&&m.set(n(a.text),a.color),a.text)):Array.isArray(e)?e:[e],{wholeWord:h,caseInsensitive:i,accentInsensitive:j});return(0,b.jsx)(W.f,{unstyled:c,...k,__staticSelector:"Highlight",children:o.map(({chunk:a,highlighted:d},e)=>d?(0,b.jsx)(V,{unstyled:c,color:m.get(n(a))||g,style:f,"data-highlight":a,children:a},e):(0,b.jsx)("span",{children:a},e))})});$.classes=W.f.classes,$.displayName="@mantine/core/Highlight";var _=a.i(78593);let[aa,ab]=(0,r.f)("Table component was not found in the tree");var ac={table:"m_b23fa0ef",th:"m_4e7aa4f3",tr:"m_4e7aa4fd",td:"m_4e7aa4ef",tbody:"m_b2404537",thead:"m_b242d975",caption:"m_9e5a3ac7",scrollContainer:"m_a100c15",scrollContainerInner:"m_62259741"};function ad(a,c){let d=`Table${a.charAt(0).toUpperCase()}${a.slice(1)}`,e=(0,j.$)(e=>{let f=(0,p.f)(d,{},e),{classNames:g,className:i,style:j,styles:k,...l}=f,m=ab();return(0,b.jsx)(h.f,{component:a,...function(a,b){if(!b)return;let c={};return b.columnBorder&&a.withColumnBorders&&(c["data-with-column-border"]=!0),b.rowBorder&&a.withRowBorders&&(c["data-with-row-border"]=!0),b.striped&&a.striped&&(c["data-striped"]=a.striped),b.highlightOnHover&&a.highlightOnHover&&(c["data-hover"]=!0),b.captionSide&&a.captionSide&&(c["data-side"]=a.captionSide),b.stickyHeader&&a.stickyHeader&&(c["data-sticky"]=!0),c}(m,c),...m.getStyles(a,{className:i,classNames:g,style:j,styles:k,props:f}),...l})});return e.displayName=`@mantine/core/${d}`,e.classes=ac,e}let ae=ad("th",{columnBorder:!0}),af=ad("td",{columnBorder:!0}),ag=ad("tr",{rowBorder:!0,striped:!0,highlightOnHover:!0}),ah=ad("thead",{stickyHeader:!0}),ai=ad("tbody"),aj=ad("tfoot"),ak=ad("caption",{captionSide:!0});function al({data:a}){return(0,b.jsxs)(b.Fragment,{children:[a.caption&&(0,b.jsx)(ak,{children:a.caption}),a.head&&(0,b.jsx)(ah,{children:(0,b.jsx)(ag,{children:a.head.map((a,c)=>(0,b.jsx)(ae,{children:a},c))})}),a.body&&(0,b.jsx)(ai,{children:a.body.map((a,c)=>(0,b.jsx)(ag,{children:a.map((a,c)=>(0,b.jsx)(af,{children:a},c))},c))}),a.foot&&(0,b.jsx)(aj,{children:(0,b.jsx)(ag,{children:a.foot.map((a,c)=>(0,b.jsx)(ae,{children:a},c))})})]})}al.displayName="@mantine/core/TableDataRenderer";var am=a.i(29100);let an={type:"scrollarea"},ao=(0,i.f)((a,{minWidth:b,maxHeight:c,type:d})=>({scrollContainer:{"--table-min-width":(0,_.t)(b),"--table-max-height":(0,_.t)(c),"--table-overflow":"native"===d?"auto":void 0}})),ap=(0,j.$)(a=>{let c=(0,p.f)("TableScrollContainer",an,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,children:k,minWidth:l,maxHeight:m,type:n,scrollAreaProps:o,attributes:r,...s}=c,t=(0,q.f)({name:"TableScrollContainer",classes:ac,props:c,className:e,style:f,classNames:d,styles:g,unstyled:i,attributes:r,vars:j,varsResolver:ao,rootSelector:"scrollContainer"});return(0,b.jsx)(h.f,{component:"scrollarea"===n?am.f:"div",..."scrollarea"===n?m?{offsetScrollbars:"xy",...o}:{offsetScrollbars:"x",...o}:{},...t("scrollContainer"),...s,children:(0,b.jsx)("div",{...t("scrollContainerInner"),children:k})})});ap.classes=ac,ap.varsResolver=ao,ap.displayName="@mantine/core/TableScrollContainer";let aq={withRowBorders:!0,verticalSpacing:7},ar=(0,i.f)((a,{layout:b,captionSide:c,horizontalSpacing:d,verticalSpacing:e,borderColor:f,stripedColor:g,highlightOnHoverColor:h,striped:i,highlightOnHover:j,stickyHeaderOffset:k,stickyHeader:l})=>({table:{"--table-layout":b,"--table-caption-side":c,"--table-horizontal-spacing":(0,m.m)(d),"--table-vertical-spacing":(0,m.m)(e),"--table-border-color":f?(0,o.f)(f,a):void 0,"--table-striped-color":i&&g?(0,o.f)(g,a):void 0,"--table-highlight-on-hover-color":j&&h?(0,o.f)(h,a):void 0,"--table-sticky-header-offset":l?(0,_.t)(k):void 0}})),as=(0,j.$)(a=>{let c=(0,p.f)("Table",aq,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,horizontalSpacing:l,verticalSpacing:m,captionSide:n,stripedColor:o,highlightOnHoverColor:r,striped:s,highlightOnHover:t,withColumnBorders:u,withRowBorders:v,withTableBorder:w,borderColor:x,layout:y,data:z,children:A,stickyHeader:B,stickyHeaderOffset:C,mod:D,tabularNums:E,attributes:F,...G}=c,H=(0,q.f)({name:"Table",props:c,className:f,style:g,classes:ac,classNames:e,styles:i,unstyled:j,attributes:F,rootSelector:"table",vars:k,varsResolver:ar,stable:!0}),I=!0===s?"odd":s||void 0,J=n||"bottom",K=(0,d.useMemo)(()=>({getStyles:H,stickyHeader:B,striped:I,highlightOnHover:t,withColumnBorders:u,withRowBorders:v,captionSide:J}),[H,B,I,t,u,v,J]);return(0,b.jsx)(aa,{value:K,children:(0,b.jsx)(h.f,{component:"table",mod:[{withTableBorder:w,tabularNums:E},D],...H("table"),...G,children:A||!!z&&(0,b.jsx)(al,{data:z})})})});as.classes=ac,as.varsResolver=ar,as.displayName="@mantine/core/Table",as.Td=af,as.Th=ae,as.Tr=ag,as.Thead=ah,as.Tbody=ai,as.Tfoot=aj,as.Caption=ak,as.ScrollContainer=ap,as.DataRenderer=al;var at=a.i(82407);function au({errorOf:a}){return(0,b.jsxs)(W.f,{children:[(0,b.jsxs)(W.f,{span:!0,c:"red",children:["Error loading component ",a," data."," "]}),"If you see this message please let us know by"," ",(0,b.jsx)(at.f,{href:"https://github.com/mantinedev/mantine/issues/new?assignees=&labels=&template=docs_report.yml",target:"_blank",children:"opening an issue on GitHub"}),"."]})}var av=a.i(56206),aw=a.i(31434);function ax({className:a,...c}){return(0,b.jsx)(W.f,{component:"span",className:(0,av.f)(aw.default.code,a),...c})}function ay({component:a,query:c,data:d}){if(!d[a])return(0,b.jsx)(au,{errorOf:"props"});let e=Object.keys(d[a].props).filter(b=>d[a].props[b].name.toLowerCase().includes(c.toLowerCase().trim())).map(e=>{let f=d[a].props[e];return(0,b.jsxs)(as.Tr,{children:[(0,b.jsxs)(as.Td,{style:{whiteSpace:"nowrap"},children:[(0,b.jsx)($,{highlight:c,component:"span",fz:"sm",children:f.name}),f.required&&(0,b.jsxs)(W.f,{component:"sup",c:"red",fz:"xs",children:[" ","*"]})]}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(ax,{children:f.type.name})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(W.f,{fz:"sm",dangerouslySetInnerHTML:{__html:f.description}})})]},e)});return 0===e.length?(0,b.jsx)(W.f,{c:"dimmed",mb:"xl",fz:"sm",children:"Nothing found"}):(0,b.jsx)(as.ScrollContainer,{minWidth:800,children:(0,b.jsxs)(as,{layout:"fixed",children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{w:210,children:"Name"}),(0,b.jsx)(as.Th,{w:310,children:"Type"}),(0,b.jsx)(as.Th,{children:"Description"})]})}),(0,b.jsx)(as.Tbody,{children:e})]})})}var az=a.i(83141),aA=a.i(3641);let aB=(0,d.createContext)({size:"sm"});var aC=a.i(77313);function aD({size:a="var(--cb-icon-size, 70%)",style:c,...d}){return(0,b.jsx)("svg",{viewBox:"0 0 15 15",fill:"none",xmlns:"http://www.w3.org/2000/svg",style:{...c,width:a,height:a},...d,children:(0,b.jsx)("path",{d:"M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z",fill:"currentColor",fillRule:"evenodd",clipRule:"evenodd"})})}aD.displayName="@mantine/core/CloseIcon";var aE={root:"m_86a44da5","root--subtle":"m_220c80f2"};let aF={variant:"subtle"},aG=(0,i.f)((a,{size:b,radius:c,iconSize:d})=>({root:{"--cb-size":(0,m.K)(b,"cb-size"),"--cb-radius":void 0===c?void 0:(0,m.V)(c),"--cb-icon-size":(0,_.t)(d)}})),aH=(0,P.f)(a=>{let c=(0,p.f)("CloseButton",aF,a),{iconSize:d,children:e,vars:f,radius:g,className:h,classNames:i,style:j,styles:k,unstyled:l,"data-disabled":m,disabled:n,variant:o,icon:r,mod:s,attributes:t,__staticSelector:u,...v}=c,w=(0,q.f)({name:u||"CloseButton",props:c,className:h,style:j,classes:aE,classNames:i,styles:k,unstyled:l,attributes:t,vars:f,varsResolver:aG});return(0,b.jsxs)(D.f,{...v,unstyled:l,variant:o,disabled:n,mod:[{disabled:n||m},s],...w("root",{variant:o,active:!n&&!m}),children:[r||(0,b.jsx)(aD,{}),e]})});aH.classes=aE,aH.varsResolver=aG,aH.displayName="@mantine/core/CloseButton";let aI=(0,j.$)(a=>{let c=(0,p.f)("InputClearButton",null,a),{size:e,variant:f,vars:g,classNames:h,styles:i,...j}=c,k=(0,d.use)(aB),{resolvedClassNames:l,resolvedStyles:m}=(0,aC.f)({classNames:h,styles:i,props:c});return(0,b.jsx)(aH,{variant:f||"transparent",size:e||k?.size||"sm",classNames:l,styles:m,__staticSelector:"InputClearButton",style:{pointerEvents:"all",background:"var(--input-bg)",...j.style},...j})});aI.displayName="@mantine/core/InputClearButton";let aJ={xs:7,sm:8,md:10,lg:12,xl:15},aK=(0,d.createContext)({offsetBottom:!1,offsetTop:!1,describedBy:void 0,getStyles:null,inputId:void 0,labelId:void 0});var aL={wrapper:"m_6c018570",input:"m_8fb7ebe7",bottomSection:"m_93f4ed57",section:"m_82577fc2",placeholder:"m_88bacfd0",root:"m_46b77525",label:"m_8fdc1311",required:"m_78a94662",error:"m_8f816625",success:"m_9d9d40e0",description:"m_fe47ce59"};let aM=(0,i.f)((a,{size:b})=>({description:{"--input-description-size":void 0===b?void 0:`calc(${(0,m.o)(b)} - ${(0,_.t)(2)})`}})),aN=(0,j.$)(a=>{let c=(0,p.f)("InputDescription",null,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,__staticSelector:l,__inheritStyles:m=!0,attributes:n,...o}=(0,p.f)("InputDescription",null,c),r=(0,d.use)(aK),s=(0,q.f)({name:["InputWrapper",l],props:c,classes:aL,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:n,rootSelector:"description",vars:k,varsResolver:aM}),t=m&&r?.getStyles||s;return(0,b.jsx)(h.f,{component:"p",...t("description",r?.getStyles?{className:f,style:g}:void 0),...o})});aN.classes=aL,aN.varsResolver=aM,aN.displayName="@mantine/core/InputDescription";let aO=(0,i.f)((a,{size:b})=>({error:{"--input-error-size":void 0===b?void 0:`calc(${(0,m.o)(b)} - ${(0,_.t)(2)})`}})),aP=(0,j.$)(a=>{let c=(0,p.f)("InputError",null,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,attributes:l,__staticSelector:m,__inheritStyles:n=!0,...o}=c,r=(0,q.f)({name:["InputWrapper",m],props:c,classes:aL,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:l,rootSelector:"error",vars:k,varsResolver:aO}),s=(0,d.use)(aK),t=n&&s?.getStyles||r;return(0,b.jsx)(h.f,{component:"p",...t("error",s?.getStyles?{className:f,style:g}:void 0),...o})});aP.classes=aL,aP.varsResolver=aO,aP.displayName="@mantine/core/InputError";let aQ={labelElement:"label"},aR=(0,i.f)((a,{size:b})=>({label:{"--input-label-size":(0,m.o)(b),"--input-asterisk-color":void 0}})),aS=(0,j.$)(a=>{let c=(0,p.f)("InputLabel",aQ,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,labelElement:l,required:m,htmlFor:n,onMouseDown:o,children:r,__staticSelector:s,mod:t,attributes:u,...v}=c,w=(0,q.f)({name:["InputWrapper",s],props:c,classes:aL,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:u,rootSelector:"label",vars:k,varsResolver:aR}),x=(0,d.use)(aK),y=x?.getStyles||w,z=v.component||l;return(0,b.jsxs)(h.f,{...y("label",x?.getStyles?{className:f,style:g}:void 0),component:l,htmlFor:"string"!=typeof z||"label"===z?n:void 0,mod:[{required:m},t],onMouseDown:a=>{o?.(a),!a.defaultPrevented&&a.detail>1&&a.preventDefault()},...v,children:[r,m&&(0,b.jsx)("span",{...y("required"),"aria-hidden":!0,children:" *"})]})});aS.classes=aL,aS.varsResolver=aR,aS.displayName="@mantine/core/InputLabel";let aT=(0,j.$)(a=>{let c=(0,p.f)("InputPlaceholder",null,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,__staticSelector:k,error:l,mod:m,attributes:n,...o}=c,r=(0,q.f)({name:["InputPlaceholder",k],props:c,classes:aL,className:e,style:f,classNames:d,styles:g,unstyled:i,attributes:n,rootSelector:"placeholder"});return(0,b.jsx)(h.f,{...r("placeholder"),mod:[{error:!!l},m],component:"span",...o})});aT.classes=aL,aT.displayName="@mantine/core/InputPlaceholder";let aU=(0,i.f)((a,{size:b})=>({success:{"--input-success-size":void 0===b?void 0:`calc(${(0,m.o)(b)} - ${(0,_.t)(2)})`}})),aV=(0,j.$)(a=>{let c=(0,p.f)("InputSuccess",null,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,attributes:l,__staticSelector:m,__inheritStyles:n=!0,...o}=c,r=(0,q.f)({name:["InputWrapper",m],props:c,classes:aL,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:l,rootSelector:"success",vars:k,varsResolver:aU}),s=(0,d.use)(aK),t=n&&s?.getStyles||r;return(0,b.jsx)(h.f,{component:"p",...t("success",s?.getStyles?{className:f,style:g}:void 0),...o})});aV.classes=aL,aV.varsResolver=aU,aV.displayName="@mantine/core/InputSuccess";let aW={labelElement:"label",inputContainer:a=>a,inputWrapperOrder:["label","description","input","error"]},aX=(0,i.f)((a,{size:b})=>({label:{"--input-label-size":(0,m.o)(b),"--input-asterisk-color":void 0},error:{"--input-error-size":void 0===b?void 0:`calc(${(0,m.o)(b)} - ${(0,_.t)(2)})`},success:{"--input-success-size":void 0===b?void 0:`calc(${(0,m.o)(b)} - ${(0,_.t)(2)})`},description:{"--input-description-size":void 0===b?void 0:`calc(${(0,m.o)(b)} - ${(0,_.t)(2)})`}})),aY=(0,j.$)(a=>{let c=(0,p.f)("InputWrapper",aW,a),{classNames:e,className:g,style:i,styles:j,unstyled:k,vars:l,size:m,variant:n,__staticSelector:o,inputContainer:r,inputWrapperOrder:s,label:t,error:u,success:v,description:w,labelProps:x,descriptionProps:y,errorProps:z,successProps:A,labelElement:B,children:C,withAsterisk:D,id:E,required:F,__stylesApiProps:G,mod:H,attributes:I,...J}=c,K=(0,q.f)({name:["InputWrapper",o],props:G||c,classes:aL,className:g,style:i,classNames:e,styles:j,unstyled:k,attributes:I,vars:l,varsResolver:aX}),L={size:m,variant:n,__staticSelector:o},M=(0,f.f)(E),N=z?.id||`${M}-error`,O=A?.id||`${M}-success`,P=y?.id||`${M}-description`,Q=!!u&&"boolean"!=typeof u,R=!!v&&"boolean"!=typeof v&&!u,S=!!w,T=Q&&s.includes("error"),U=R&&s.includes("error"),V=S&&s.includes("description"),W=`${T?N:""} ${U?O:""} ${V?P:""}`,X=W.trim().length>0?W.trim():void 0,Y=x?.id||`${M}-label`,Z=t&&(0,b.jsx)(aS,{labelElement:B,id:Y,htmlFor:M,required:"boolean"==typeof D?D:F,...L,...x,children:t},"label"),$=S&&(0,b.jsx)(aN,{...y,...L,size:y?.size||L.size,id:y?.id||P,children:w},"description"),_=(0,b.jsx)(d.Fragment,{children:r(C)},"input"),aa=Q&&(0,d.createElement)(aP,{...z,...L,size:z?.size||L.size,key:"error",id:z?.id||N},u),ab=R&&(0,d.createElement)(aV,{...A,...L,size:A?.size||L.size,key:"success",id:A?.id||O},v),ac=s.map(a=>{switch(a){case"label":return Z;case"input":return _;case"description":return $;case"error":return aa||ab;default:return null}});return(0,b.jsx)(aK,{value:{getStyles:K,describedBy:X,inputId:M,labelId:Z&&s.includes("label")?Y:void 0,...function(a,{hasDescription:b,hasError:c}){let d=a.findIndex(a=>"input"===a),e=a.slice(0,d),f=a.slice(d+1),g=b&&e.includes("description")||c&&e.includes("error");return{offsetBottom:b&&f.includes("description")||c&&f.includes("error"),offsetTop:g}}(s,{hasDescription:S,hasError:Q||R})},children:(0,b.jsx)(h.f,{variant:n,size:m,mod:[{error:!!u,success:!!v&&!u},H],id:"label"===B?void 0:E,...K("root"),...J,children:ac})})});aY.classes=aL,aY.varsResolver=aX,aY.displayName="@mantine/core/InputWrapper";let aZ={variant:"default",leftSectionPointerEvents:"none",rightSectionPointerEvents:"none",withAria:!0,withErrorStyles:!0,withSuccessStyles:!0,size:"sm",loading:!1,loadingPosition:"right"},a$=(0,i.f)((a,b,c)=>({wrapper:{"--input-margin-top":c.offsetTop?"calc(var(--mantine-spacing-xs) / 2)":void 0,"--input-margin-bottom":c.offsetBottom?"calc(var(--mantine-spacing-xs) / 2)":void 0,"--input-height":(0,m.K)(b.size,"input-height"),"--input-fz":(0,m.o)(b.size),"--input-radius":void 0===b.radius?void 0:(0,m.V)(b.radius),"--input-left-section-width":void 0!==b.leftSectionWidth?(0,_.t)(b.leftSectionWidth):void 0,"--input-right-section-width":void 0!==b.rightSectionWidth?(0,_.t)(b.rightSectionWidth):void 0,"--input-padding-y":b.multiline?(0,m.K)(b.size,"input-padding-y"):void 0,"--input-left-section-pointer-events":b.leftSectionPointerEvents,"--input-right-section-pointer-events":b.rightSectionPointerEvents}})),a_=(0,P.f)(a=>{let c=(0,p.f)("Input",aZ,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,required:k,__staticSelector:l,__stylesApiProps:m,size:n,wrapperProps:o,error:r,success:s,disabled:t,leftSection:u,leftSectionProps:v,leftSectionWidth:w,rightSection:x,rightSectionProps:y,rightSectionWidth:z,rightSectionPointerEvents:A,leftSectionPointerEvents:B,variant:C,vars:D,pointer:E,multiline:F,radius:G,id:H,withAria:I,withErrorStyles:J,withSuccessStyles:K,mod:L,inputSize:M,attributes:N,__clearSection:O,__clearable:P,__clearSectionMode:Q,__defaultRightSection:R,loading:S,loadingPosition:T,loaderProps:U,__bottomSection:V,__bottomSectionProps:W,rootRef:X,dir:Y,...Z}=c,{styleProps:$,rest:_}=(0,az.f)(Z),aa=(0,d.use)(aK),ab={offsetBottom:aa?.offsetBottom,offsetTop:aa?.offsetTop},ac=(0,q.f)({name:["Input",l],props:m||c,classes:aL,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:N,stylesCtx:ab,rootSelector:"wrapper",vars:D,varsResolver:a$}),ad=I?{required:k,disabled:t,"aria-invalid":!!r||void 0,"aria-describedby":aa?.describedBy,id:aa?.inputId||H}:{},ae=S?(0,b.jsx)(aA.f,{size:"left"===T?"calc(var(--input-left-section-size) / 2)":"calc(var(--input-right-section-size) / 2)",...U}):null,af=S&&"left"===T?ae:u,ag=function({__clearable:a,__clearSection:c,rightSection:d,__defaultRightSection:e,size:f="sm",__clearSectionMode:g="both"}){let h=a&&c;return"rightSection"===g?null===d?null:d||e:"clear"===g?null===d?null:h||e:h&&(d||e)?(0,b.jsxs)("div",{"data-combined-clear-section":!0,style:{display:"flex",gap:2,alignItems:"center",paddingInlineEnd:aJ[f]},children:[h,d||e]}):null===d?null:d||h||e}({__clearable:P,__clearSection:O,rightSection:S&&"right"===T?ae:x,__defaultRightSection:R,size:n,__clearSectionMode:Q});return(0,b.jsx)(aB,{value:{size:n||"sm"},children:(0,b.jsxs)(h.f,{ref:X,dir:Y,...ac("wrapper"),...$,...o,mod:[{error:!!r&&J,success:!!s&&!r&&K,pointer:E,disabled:t,multiline:F,withRightSection:!!ag,withLeftSection:!!af,withBottomSection:!!V},L],variant:C,size:n,children:[af&&(0,b.jsx)("div",{...v,"data-position":"left",...ac("section",{className:v?.className,style:v?.style}),children:af}),(0,b.jsx)(h.f,{component:"input",..._,...ad,required:k,mod:{disabled:t,error:!!r&&J,success:!!s&&!r&&K},variant:C,__size:M,...ac("input")}),V&&(0,b.jsx)("div",{...W,...ac("bottomSection",{className:W?.className,style:W?.style}),children:V}),ag&&(0,b.jsx)("div",{...y,"data-position":"right",...ac("section",{className:y?.className,style:y?.style}),children:ag})]})})});a_.classes=aL,a_.varsResolver=a$,a_.Wrapper=aY,a_.Label=aS,a_.Error=aP,a_.Success=aV,a_.Description=aN,a_.Placeholder=aT,a_.ClearButton=aI,a_.displayName="@mantine/core/Input";let a0={__staticSelector:"InputBase",withAria:!0,size:"sm"},a1=(0,P.f)(a=>{let{inputProps:c,wrapperProps:d,...e}=function(a,b,c){let d=(0,p.f)(["Input","InputWrapper",a],b,c),{label:e,description:f,error:g,success:h,required:i,classNames:j,styles:k,className:l,unstyled:m,__staticSelector:n,__stylesApiProps:o,errorProps:q,successProps:r,labelProps:s,descriptionProps:t,wrapperProps:u,id:v,size:w,style:x,inputContainer:y,inputWrapperOrder:z,withAsterisk:A,variant:B,vars:C,mod:D,attributes:E,...F}=d,{styleProps:G,rest:H}=(0,az.f)(F),I={label:e,description:f,error:g,success:h,required:i,classNames:j,className:l,__staticSelector:n,__stylesApiProps:o||d,errorProps:q,successProps:r,labelProps:s,descriptionProps:t,unstyled:m,styles:k,size:w,style:x,inputContainer:y,inputWrapperOrder:z,withAsterisk:A,variant:B,id:v,mod:D,attributes:E,...u};return{...H,classNames:j,styles:k,unstyled:m,wrapperProps:{...I,...G},inputProps:{required:i,classNames:j,styles:k,unstyled:m,size:w,__staticSelector:n,__stylesApiProps:o||d,error:g,success:h,variant:B,id:v,attributes:E}}}("InputBase",a0,a);return(0,b.jsx)(a_.Wrapper,{...d,children:(0,b.jsx)(a_,{...c,...e})})});a1.classes={...a_.classes,...a_.Wrapper.classes},a1.displayName="@mantine/core/InputBase";let a2=(0,j.$)(a=>{let c=(0,p.f)(["Input","InputWrapper","TextInput"],null,a);return(0,b.jsx)(a1,{component:"input",...c,__staticSelector:"TextInput"})});a2.classes=a1.classes,a2.displayName="@mantine/core/TextInput";var a3=a.i(49564),a4=a.i(55004);function a5({component:a,componentPrefix:b}){return b?b===a?a:`${b}.${a.replace(b,"")}`:a}var a6=a.i(31052);function a7({components:a,componentPrefix:c,data:e}){let[f,g]=(0,d.useState)(""),h=a.map(a=>(0,b.jsxs)("div",{className:a6.default.section,children:[(0,b.jsxs)(a3.f,{order:2,className:a6.default.title,children:[a5({component:a,componentPrefix:c})," component props"]}),(0,b.jsx)(ay,{component:a,query:f,data:e})]},a));return(0,b.jsxs)("div",{className:a6.default.root,children:[(0,b.jsx)(a2,{className:a6.default.search,value:f,onChange:a=>g(a.currentTarget.value),leftSection:(0,b.jsx)(a4.f,{className:a6.default.searchIcon}),placeholder:"Search props",radius:"md",size:"lg",autoFocus:!0}),h]})}function a8({data:a,fixedLayout:c=!0,...d}){let e=a.modifiers?.some(a=>!!a.condition),f=a.modifiers?.some(a=>!!a.value),g=a.modifiers?.map((a,c)=>(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:Array.isArray(a.selector)?a.selector.join(", "):a.selector}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(ax,{children:a.modifier})}),e&&(0,b.jsx)(as.Td,{children:(0,b.jsx)(W.f,{fz:"sm",children:a.condition||"–"})}),f&&(0,b.jsx)(as.Td,{children:(0,b.jsx)(W.f,{fz:"sm",children:a.value||"–"})})]},c))||[];return(0,b.jsx)(as.ScrollContainer,{minWidth:600,children:(0,b.jsxs)(as,{layout:c?"fixed":void 0,...d,children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{w:c?210:void 0,children:"Selector"}),(0,b.jsx)(as.Th,{w:c?310:void 0,children:"Attribute"}),e&&(0,b.jsx)(as.Th,{children:"Condition"}),f&&(0,b.jsx)(as.Th,{children:"Value"})]})}),(0,b.jsx)(as.Tbody,{children:g})]})})}function a9({data:a,component:c,fixedLayout:d=!0,...e}){let f=Object.keys(a.selectors).map(d=>(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:d}),(0,b.jsx)(as.Td,{children:(0,b.jsxs)(ax,{children:[".mantine-",c,"-",d]})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(W.f,{fz:"sm",children:a.selectors[d]})})]},d));return(0,b.jsx)(as.ScrollContainer,{minWidth:600,children:(0,b.jsxs)(as,{layout:d?"fixed":void 0,...e,children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{w:d?210:void 0,children:"Selector"}),(0,b.jsx)(as.Th,{w:d?310:void 0,children:"Static selector"}),(0,b.jsx)(as.Th,{children:"Description"})]})}),(0,b.jsx)(as.Tbody,{children:f})]})})}function ba({data:a,fixedLayout:c=!0,...d}){let e=Object.keys(a.vars).reduce((c,d)=>(Object.keys(a.vars[d]).forEach((e,f)=>{c.push((0,b.jsxs)(as.Tr,{children:[0===f&&(0,b.jsx)(as.Td,{rowSpan:Object.keys(a.vars[d]).length,children:d}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(ax,{children:e})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(W.f,{fz:"sm",children:a.vars[d][e]})})]},`${d}-${e}`))}),c),[]);return(0,b.jsx)(as.ScrollContainer,{minWidth:600,children:(0,b.jsxs)(as,{layout:c?"fixed":void 0,...d,children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{w:c?210:void 0,children:"Selector"}),(0,b.jsx)(as.Th,{w:c?310:void 0,children:"Variable"}),(0,b.jsx)(as.Th,{children:"Description"})]})}),(0,b.jsx)(as.Tbody,{children:e})]})})}var bb=a.i(80104);function bc({component:a,componentPrefix:c,data:d}){if(!d)return(0,b.jsx)(au,{errorOf:"Styles API"});let e=a5({component:a,componentPrefix:c});return(0,b.jsxs)("div",{className:bb.default.root,children:[(0,b.jsxs)("div",{className:bb.default.section,children:[(0,b.jsxs)(a3.f,{order:2,className:bb.default.title,children:[e," selectors"]}),(0,b.jsx)(a9,{component:a,data:d})]}),Object.keys(d.vars).length>0&&(0,b.jsxs)("div",{className:bb.default.section,children:[(0,b.jsxs)(a3.f,{order:2,className:bb.default.title,children:[e," CSS variables"]}),(0,b.jsx)(ba,{data:d})]}),Array.isArray(d.modifiers)&&d.modifiers.length>0&&(0,b.jsxs)("div",{className:bb.default.section,children:[(0,b.jsxs)(a3.f,{order:2,className:bb.default.title,children:[e," data attributes"]}),(0,b.jsx)(a8,{data:d})]})]})}var bd={root:"m_b183c0a2"};let be=(0,i.f)((a,{color:b})=>({root:{"--code-bg":b?(0,o.f)(b,a):void 0}})),bf=(0,j.$)(a=>{let c=(0,p.f)("Code",null,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,color:k,block:l,mod:m,attributes:n,...o}=c,r=(0,q.f)({name:"Code",props:c,classes:bd,className:e,style:f,classNames:d,styles:g,unstyled:i,attributes:n,vars:j,varsResolver:be});return(0,b.jsx)(h.f,{component:l?"pre":"code",mod:[{block:l},m],...r("root"),...o,dir:"ltr"})});bf.classes=bd,bf.varsResolver=be,bf.displayName="@mantine/core/Code";var bg=a.i(88399),bh=a.i(72369);let[bi,bj]=(0,r.f)("CodeHighlightProvider was not found in the component tree");var bk=a.i(42294),bl=a.i(2363);let bm=(0,P.f)(a=>{let{children:c,vars:d,tooltipLabel:e,...f}=(0,p.f)("CodeHighlightControl",null,a),g=bj(),h=g.getStyles("controlTooltip"),i=(0,b.jsx)(bk.f,{...g.getStyles("control"),...f,variant:"none","data-code-color-scheme":g.codeColorScheme,children:c});return e?(0,b.jsx)(bl.f,{label:e,fz:"sm",position:"bottom",classNames:{tooltip:h.className},styles:{tooltip:h.style},"data-code-color-scheme":g.codeColorScheme,transitionProps:{duration:0},children:i}):i});function bn({copied:a,...c}){return(0,b.jsx)("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 24 24",strokeWidth:"2",stroke:"currentColor",fill:"none",strokeLinecap:"round",strokeLinejoin:"round",...c,children:a?(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("path",{stroke:"none",d:"M0 0h24v24H0z",fill:"none"}),(0,b.jsx)("path",{d:"M5 12l5 5l10 -10"})]}):(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("path",{stroke:"none",d:"M0 0h24v24H0z",fill:"none"}),(0,b.jsx)("path",{d:"M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"}),(0,b.jsx)("path",{d:"M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"})]})})}function bo({code:a,copyLabel:c="Copy",copiedLabel:e="Copied"}){let f=function(a={}){let b=a.timeout??2e3,[c,e]=(0,d.useState)(null),[f,g]=(0,d.useState)(!1),h=(0,d.useRef)(null),i=(0,d.useRef)(0);return(0,d.useEffect)(()=>()=>{i.current+=1,window.clearTimeout(h.current)},[]),{copy:a=>{let c=++i.current;"clipboard"in navigator?navigator.clipboard.writeText(a).then(()=>{c===i.current&&(e(null),window.clearTimeout(h.current),h.current=window.setTimeout(()=>g(!1),b),g(!0))}).catch(a=>{c===i.current&&(e(a),g(!1))}):e(Error("useClipboard: navigator.clipboard is not supported"))},reset:()=>{i.current+=1,g(!1),e(null),window.clearTimeout(h.current)},error:c,copied:f}}();return(0,b.jsx)(bm,{onClick:()=>f.copy(a),variant:"none",tooltipLabel:f.copied?e:c,"aria-label":f.copied?e:`${c} code`,children:(0,b.jsx)(bn,{copied:f.copied})})}function bp({expanded:a,style:c,...d}){return(0,b.jsx)("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 24 24",strokeWidth:"2",stroke:"currentColor",fill:"none",strokeLinecap:"round",strokeLinejoin:"round",...d,children:a?(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("path",{stroke:"none",d:"M0 0h24v24H0z",fill:"none"}),(0,b.jsx)("path",{d:"M12 13v-8l-3 3m6 0l-3 -3"}),(0,b.jsx)("path",{d:"M9 17l1 0"}),(0,b.jsx)("path",{d:"M14 17l1 0"}),(0,b.jsx)("path",{d:"M19 17l1 0"}),(0,b.jsx)("path",{d:"M4 17l1 0"})]}):(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("path",{stroke:"none",d:"M0 0h24v24H0z",fill:"none"}),(0,b.jsx)("path",{d:"M12 11v8l3 -3m-6 0l3 3"}),(0,b.jsx)("path",{d:"M9 7l1 0"}),(0,b.jsx)("path",{d:"M14 7l1 0"}),(0,b.jsx)("path",{d:"M19 7l1 0"}),(0,b.jsx)("path",{d:"M4 7l1 0"})]})})}function bq({expanded:a,onExpand:c,expandCodeLabel:d="Expand code",collapseCodeLabel:e="Collapse code"}){return(0,b.jsx)(bm,{onClick:()=>c(!a),tooltipLabel:a?e:d,"aria-label":a?e:d,children:(0,b.jsx)(bp,{expanded:a})})}bm.displayName="@mantine/code-highlight/CodeHighlightControl",bn.displayName="@mantine/code-highlight/CopyIcon",bo.displayName="@mantine/code-highlight/CopyCodeButton",bp.displayName="@mantine/code-highlight/ExpandIcon",bq.displayName="@mantine/code-highlight/ExpandCodeButton";var br={root:"m_5cb1b9c8",codeHighlight:"m_e597c321",inlineCodeHighlight:"m_dfe9c588",pre:"m_2c47c4fd",code:"m_5caae6d3",controls:"m_be7e9c9c",control:"m_d498bab7",controlTooltip:"m_4c3d814c",codeWrapper:"m_9f507240",lineNumbers:"m_15f77410",scrollarea:"m_f744fd40",showCodeButton:"m_c9378bc2",file:"m_5cac2e62",fileIcon:"m_b46cddfb",filesScrollarea:"m_7b14120b",files:"m_38d99e51"};let bs={withCopyButton:!0,expandCodeLabel:"Expand code",collapseCodeLabel:"Collapse code"},bt=(0,i.f)((a,{maxCollapsedHeight:b,background:c,radius:d})=>({codeHighlight:{"--ch-max-height":(0,_.t)(b),"--ch-background":c?(0,o.f)(c,a):void 0,"--ch-radius":void 0!==d?(0,m.V)(d):void 0}})),bu=(0,j.$)(a=>{let c=(0,p.f)("CodeHighlight",bs,a),{classNames:e,className:f,style:i,styles:j,unstyled:k,vars:l,code:m,copiedLabel:n,copyLabel:o,defaultExpanded:r,expanded:s,onExpandedChange:t,maxCollapsedHeight:u,withCopyButton:v,withExpandButton:w,expandCodeLabel:x,collapseCodeLabel:y,radius:z,background:A,withBorder:B,withLineNumbers:C,controls:E,language:F,codeColorScheme:G,withFirstLineIndentation:H,__withOffset:I,__inline:J,__staticSelector:K,attributes:L,...M}=c,N=(0,q.f)({name:K||"CodeHighlight",classes:br,props:c,className:f,style:i,classNames:e,styles:j,unstyled:k,attributes:L,vars:l,varsResolver:bt,rootSelector:"codeHighlight"}),[O,P]=(0,g.f)({value:s,defaultValue:r,finalValue:!0,onChange:t}),Q=E&&E.length>0||w||v,R=(0,bg.f)(),S=(0,bh.s)(),T=(0,bh.N)(),U=(0,bh.L)();(0,d.useEffect)(()=>{T(F)},[F,T]);let V=function(a,{withFirstLineIndentation:b}={}){return b?a.replace(/^(?:[^\S\r\n]*\r?\n)+/,"").trimEnd():a.trim()}(m,{withFirstLineIndentation:H}),W=G??R,X=U(F),Y=(0,d.useMemo)(()=>S({code:V,language:F,colorScheme:W}),[S,V,F,W,X]),Z=Y.isHighlighted?{dangerouslySetInnerHTML:{__html:Y.highlightedCode}}:{children:V};return J?(0,b.jsx)(h.f,{component:"code",...M,...Y.codeElementProps,...N("codeHighlight",{className:(0,av.f)(Y.codeElementProps?.className,f),style:[{...Y.codeElementProps?.style},i]}),"data-with-border":B||void 0,...Z}):(0,b.jsx)(bi,{value:{getStyles:N,codeColorScheme:G},children:(0,b.jsxs)(h.f,{...N("codeHighlight"),...M,dir:"ltr","data-code-color-scheme":G,"data-with-border":B||void 0,children:[Q&&(0,b.jsxs)("div",{...N("controls"),"data-with-offset":I||void 0,children:[E,w&&(0,b.jsx)(bq,{expanded:O,onExpand:P,expandCodeLabel:x,collapseCodeLabel:y}),v&&(0,b.jsx)(bo,{code:V,copiedLabel:n,copyLabel:o})]}),(0,b.jsx)(am.f,{type:"hover",scrollbarSize:4,dir:"ltr",offsetScrollbars:!1,"data-collapsed":!O||void 0,styles:{viewport:{overscrollBehaviorInline:"none"}},...N("scrollarea"),children:(0,b.jsxs)("div",{...N("codeWrapper"),children:[C&&(0,b.jsx)("div",{...N("lineNumbers"),"data-with-offset":I||void 0,children:V.split("\n").map((a,c)=>(0,b.jsx)("div",{children:c+1},c))}),(0,b.jsx)("pre",{...N("pre"),"data-with-offset":I||void 0,children:(0,b.jsx)("code",{...Y.codeElementProps,...N("code",{className:Y.codeElementProps?.className,style:Y.codeElementProps?.style}),...Z})})]})}),(0,b.jsx)(D.f,{...N("showCodeButton"),mod:{hidden:O},onClick:()=>P(!0),"data-code-color-scheme":G,children:x})]})})});bu.displayName="@mantine/code-highlight/CodeHighlight",bu.classes=br,bu.varsResolver=bt,bu.Control=bm;var bv=a.i(18475);function bw({withPadding:a=!0,overflow:c,centered:d,maxWidth:e,minHeight:f,children:g,dimmed:i,striped:j}){return(0,b.jsx)(h.f,{className:"m_a3c6e060",style:{overflow:c},mod:{"with-padding":a,centered:d,dimmed:i,striped:j},__vars:{"--demo-flex":e?"1":void 0,"--demo-max-width":e?(0,_.t)(e):void 0,"--demo-min-height":f?(0,_.t)(f):void 0,"--demo-margin-y":e&&d?"auto":void 0},children:(0,b.jsx)("div",{className:"m_ad8eb9d6",children:g})})}function bx({fileIcon:a,fileName:c,getFileIcon:d,className:e,style:f}){return a?(0,b.jsx)("span",{className:e,style:f,children:a}):d&&c?(0,b.jsx)("span",{className:e,style:f,children:d(c)}):null}let by=(0,j.$)(a=>{let c=(0,p.f)("CodeHighlightTabs",null,a),{classNames:e,className:f,style:i,styles:j,unstyled:k,vars:l,defaultActiveTab:m,activeTab:n,onTabChange:o,defaultExpanded:r,expanded:s,onExpandedChange:t,code:u,getFileIcon:v,withCopyButton:w,withExpandButton:x,withBorder:y,radius:z,maxCollapsedHeight:A,copyLabel:B,copiedLabel:C,expandCodeLabel:E,collapseCodeLabel:F,background:G,controls:H,codeColorScheme:I,withLineNumbers:J,withFirstLineIndentation:K,attributes:L,...M}=c,N=(0,q.f)({name:"CodeHighlightTabs",classes:br,props:c,className:f,style:i,classNames:e,styles:j,unstyled:k,attributes:L,vars:l}),[O,P]=(0,g.f)({defaultValue:m,value:n,finalValue:0,onChange:o}),[Q,R]=(0,g.f)({defaultValue:r,value:s,finalValue:!0,onChange:t}),{resolvedClassNames:S,resolvedStyles:T}=(0,aC.f)({classNames:e,styles:j,props:c});if((0,d.useEffect)(()=>{O>=u.length&&P(u.length-1)},[O,u]),u.length<=0)return null;let U=u[O]||{code:"",language:"tsx",fileName:""},V=u.map((a,c)=>(0,d.createElement)(D.f,{...N("file"),key:a.fileName,mod:{active:c===O},onClick:()=>P(c),"data-color-scheme":I},(0,b.jsx)(bx,{fileIcon:a.icon,getFileIcon:v,fileName:a.fileName,...N("fileIcon")},"file-icon"),(0,b.jsx)("span",{children:a.fileName},"file-name")));return(0,b.jsxs)(h.f,{...N("root"),...M,children:[(0,b.jsx)(am.f,{type:"never",dir:"ltr",offsetScrollbars:!1,...N("filesScrollarea"),children:(0,b.jsx)("div",{...N("files"),children:V})}),(0,b.jsx)(bu,{code:U.code,language:U.language,expanded:Q,onExpandedChange:R,withCopyButton:w,withExpandButton:x,withBorder:y,radius:z,maxCollapsedHeight:A,copiedLabel:C,copyLabel:B,expandCodeLabel:E,collapseCodeLabel:F,background:G,controls:H,codeColorScheme:I,withLineNumbers:J,withFirstLineIndentation:K,__withOffset:!0,__staticSelector:"CodeHighlightTabs",classNames:S,styles:T,attributes:L})]})});function bz({size:a,style:c,...d}){return(0,b.jsxs)(h.f,{component:"svg",xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 1000 1000",style:[{width:(0,_.t)(a),height:(0,_.t)(a)},c],...d,children:[(0,b.jsx)("path",{fill:"#639",d:"M0 0h840a160 160 0 01160 160v680a160 160 0 01-160 160H160A160 160 0 010 840V0z"}),(0,b.jsx)("path",{fill:"#fff",d:"M253 817V649c0-67 43-103 108-103 64-1 104 41 102 112h-74c2-27-10-47-30-46-25 0-32 17-32 49v146c0 31 10 46 32 47 23 0 32-23 30-49h74c4 73-42 116-107 115-63 0-103-35-103-103zm237-12h69c1 32 11 52 33 52s30-13 30-43c0-25-11-39-38-52l-26-12c-46-22-65-49-65-103 0-60 38-102 100-102s95 43 96 113h-67c0-29-6-49-28-49-20 0-30 10-30 35s9 35 33 45l24 11c51 24 73 55 73 113 0 69-39 107-103 107s-100-44-101-115zm226 0h70c0 32 11 52 32 52s30-13 30-43c0-25-10-39-38-52l-26-12c-46-22-64-49-64-103 0-60 37-102 100-102s94 43 96 113h-67c-1-29-7-49-29-49-20 0-29 10-29 35s8 35 32 45l25 11c50 24 72 55 72 113 0 69-39 107-103 107s-100-44-101-115z"})]})}function bA({size:a,style:c,...d}){return(0,b.jsxs)(h.f,{component:"svg",xmlns:"http://www.w3.org/2000/svg",preserveAspectRatio:"xMidYMid",viewBox:"0 0 256 256",style:[{width:(0,_.t)(a),height:(0,_.t)(a)},c],...d,children:[(0,b.jsx)("path",{fill:"#3178C6",d:"M20 0h216c11.046 0 20 8.954 20 20v216c0 11.046-8.954 20-20 20H20c-11.046 0-20-8.954-20-20V20C0 8.954 8.954 0 20 0z"}),(0,b.jsx)("path",{fill:"#FFF",d:"M150.518 200.475v27.62c4.492 2.302 9.805 4.028 15.938 5.179 6.133 1.151 12.597 1.726 19.393 1.726 6.622 0 12.914-.633 18.874-1.899 5.96-1.266 11.187-3.352 15.678-6.257 4.492-2.906 8.048-6.704 10.669-11.394 2.62-4.689 3.93-10.486 3.93-17.391 0-5.006-.749-9.394-2.246-13.163a30.748 30.748 0 00-6.479-10.055c-2.821-2.935-6.205-5.567-10.149-7.898-3.945-2.33-8.394-4.531-13.347-6.602-3.628-1.497-6.881-2.949-9.761-4.359-2.879-1.41-5.327-2.848-7.342-4.316-2.016-1.467-3.571-3.021-4.665-4.661-1.094-1.64-1.641-3.495-1.641-5.567 0-1.899.489-3.61 1.468-5.135s2.362-2.834 4.147-3.927c1.785-1.094 3.973-1.942 6.565-2.547 2.591-.604 5.471-.906 8.638-.906 2.304 0 4.737.173 7.299.518 2.563.345 5.14.877 7.732 1.597a53.669 53.669 0 017.558 2.719 41.7 41.7 0 016.781 3.797v-25.807c-4.204-1.611-8.797-2.805-13.778-3.582-4.981-.777-10.697-1.165-17.147-1.165-6.565 0-12.784.705-18.658 2.115-5.874 1.409-11.043 3.61-15.506 6.602-4.463 2.993-7.99 6.805-10.582 11.437-2.591 4.632-3.887 10.17-3.887 16.615 0 8.228 2.375 15.248 7.127 21.06 4.751 5.811 11.963 10.731 21.638 14.759a291.458 291.458 0 0110.625 4.575c3.283 1.496 6.119 3.049 8.509 4.66 2.39 1.611 4.276 3.366 5.658 5.265 1.382 1.899 2.073 4.057 2.073 6.474a9.901 9.901 0 01-1.296 4.963c-.863 1.524-2.174 2.848-3.93 3.97-1.756 1.122-3.945 1.999-6.565 2.632-2.62.633-5.687.95-9.2.95-5.989 0-11.92-1.05-17.794-3.151-5.875-2.1-11.317-5.25-16.327-9.451zm-46.036-68.733H140V109H41v22.742h35.345V233h28.137V131.742z"})]})}function bB(a){return a.endsWith(".ts")||a.endsWith(".tsx")?(0,b.jsx)(bA,{size:14}):a.endsWith(".css")||a.endsWith(".scss")?(0,b.jsx)(bz,{size:14}):null}by.displayName="@mantine/code-highlight/CodeHighlightTabs",by.classes=br;function bC({code:a,maxCollapsedHeight:c,defaultExpanded:d=!0}){let e="string"==typeof a?[{code:a,fileName:"Demo.tsx",language:"tsx"}]:a;return e?(0,b.jsx)(by,{code:e,className:"m_66990f0a",getFileIcon:bB,withExpandButton:!0,maxCollapsedHeight:c,defaultExpanded:d}):null}function bD({className:a,...c}){return(0,b.jsx)("div",{className:(0,av.f)("m_761fa02a",a),...c})}function bE({code:a,children:c,withPadding:d,centered:e,defaultExpanded:f=!0,maxWidth:g,minHeight:h,dimmed:i,striped:j,maxCollapsedHeight:k,overflow:l}){return(0,b.jsxs)(bD,{children:[(0,b.jsx)(bw,{withPadding:d,centered:e,maxWidth:g,minHeight:h,dimmed:i,striped:j,overflow:l,children:c}),(0,b.jsx)(bC,{code:a,defaultExpanded:f,maxCollapsedHeight:k})]})}var bF=a.i(51068);function bG({children:a,withPadding:c,centered:d,maxWidth:e,minHeight:f,title:g,description:h,controls:i,dimmed:j,striped:k,overflow:l,withGrid:m}){return(0,b.jsx)("div",{className:"m_96334675",children:(0,b.jsxs)("div",{className:"m_df4e856a",children:[(0,b.jsx)(bw,{withPadding:c,maxWidth:e,minHeight:f,centered:d,dimmed:j,striped:k,overflow:l,children:a}),(0,b.jsxs)("div",{className:"m_de00ac9",children:[g&&(0,b.jsxs)("div",{className:"m_c4d78f60",children:[(0,b.jsx)(W.f,{fw:500,fz:"sm",mb:5,children:g}),h&&(0,b.jsx)(W.f,{c:"dimmed",fz:11,lh:1.45,children:h})]}),m?(0,b.jsx)(bF.f,{type:"container",cols:{base:1,"480px":2,"780px":4},p:8,children:i}):i]})]})})}var bH={root:"m_5f75b09e",body:"m_5f6e695e",labelWrapper:"m_d3ea56bb",label:"m_8ee546b8",description:"m_328f68c0",error:"m_8e8a99cc"};function bI({__staticSelector:a,__stylesApiProps:c,className:d,classNames:e,styles:f,unstyled:g,children:i,label:j,description:k,id:l,disabled:n,error:o,size:p,labelPosition:r="left",bodyElement:s="div",labelElement:t="label",variant:u,style:v,vars:w,mod:x,attributes:y,...z}){let A=(0,q.f)({name:a,props:c,className:d,style:v,classes:bH,classNames:e,styles:f,unstyled:g,attributes:y}),B=k?`${l}-description`:void 0,C=o&&"boolean"!=typeof o?`${l}-error`:void 0;return(0,b.jsx)(h.f,{...A("root"),__vars:{"--label-fz":(0,m.o)(p),"--label-lh":(0,m.K)(p,"label-lh")},mod:[{"label-position":r},x],variant:u,size:p,...z,children:(0,b.jsxs)(h.f,{component:s,htmlFor:"label"===s?l:void 0,...A("body"),children:[i,(0,b.jsxs)("div",{...A("labelWrapper"),"data-disabled":n||void 0,children:[j&&(0,b.jsx)(h.f,{component:t,htmlFor:"label"===t?l:void 0,...A("label"),"data-disabled":n||void 0,children:j}),k&&(0,b.jsx)(a_.Description,{id:B,size:p,__inheritStyles:!1,...A("description"),children:k}),o&&"boolean"!=typeof o&&(0,b.jsx)(a_.Error,{id:C,size:p,__inheritStyles:!1,...A("error"),children:o})]})]})})}function bJ({children:a,role:c}){let e=(0,d.use)(aK);return e?(0,b.jsx)("div",{role:c,"aria-labelledby":e.labelId,"aria-describedby":e.describedBy,children:a}):(0,b.jsx)(b.Fragment,{children:a})}bI.displayName="@mantine/core/InlineInput";let bK=(0,d.createContext)(null),bL={hiddenInputValuesSeparator:","},bM=(0,j.b)(a=>{let{value:c,defaultValue:d,onChange:e,size:f,wrapperProps:h,children:i,readOnly:j,name:k,hiddenInputValuesSeparator:l,hiddenInputProps:m,maxSelectedValues:n,disabled:o,...q}=(0,p.f)("SwitchGroup",bL,a),[r,s]=(0,g.f)({value:c,defaultValue:d,finalValue:[],onChange:e}),t=r.join(l);return(0,b.jsx)(bK,{value:{value:r,onChange:a=>{let b=a.currentTarget.value;if(j)return;let c=r.includes(b);!c&&n&&r.length>=n||s(c?r.filter(a=>a!==b):[...r,b])},size:f,isDisabled:a=>{if(o)return!0;if(!n)return!1;let b=r.includes(a),c=r.length>=n;return!b&&c}},children:(0,b.jsxs)(a_.Wrapper,{size:f,...h,...q,labelElement:"div",__staticSelector:"SwitchGroup",children:[(0,b.jsx)(bJ,{role:"group",children:i}),(0,b.jsx)("input",{type:"hidden",name:k,value:t,...m})]})})});bM.classes=a_.Wrapper.classes,bM.displayName="@mantine/core/SwitchGroup";var bN={root:"m_5f93f3bb",input:"m_926b4011",track:"m_9307d992",thumb:"m_93039a1d",trackLabel:"m_8277e082"};let bO={labelPosition:"right",withThumbIndicator:!0},bP=(0,i.f)((a,{radius:b,color:c,size:d})=>({root:{"--switch-radius":void 0===b?void 0:(0,m.V)(b),"--switch-height":(0,m.K)(d,"switch-height"),"--switch-width":(0,m.K)(d,"switch-width"),"--switch-thumb-size":(0,m.K)(d,"switch-thumb-size"),"--switch-label-font-size":(0,m.K)(d,"switch-label-font-size"),"--switch-track-label-padding":(0,m.K)(d,"switch-track-label-padding"),"--switch-color":c?(0,o.f)(c,a):void 0}})),bQ=(0,j.$)(a=>{let c=(0,p.f)("Switch",bO,a),{classNames:e,className:i,style:j,styles:k,unstyled:l,vars:m,color:n,label:o,offLabel:r,onLabel:s,id:t,size:u,radius:v,wrapperProps:w,thumbIcon:x,checked:y,defaultChecked:z,onChange:A,labelPosition:B,description:C,error:D,disabled:E,variant:F,rootRef:G,mod:H,withThumbIndicator:I,attributes:J,...K}=c,L=(0,d.use)(bK),M=u||L?.size,N=(0,q.f)({name:"Switch",props:c,classes:bN,className:i,style:j,classNames:e,styles:k,unstyled:l,attributes:J,vars:m,varsResolver:bP}),{styleProps:O,rest:P}=(0,az.f)(K),Q=(0,f.f)(t),R=[C?`${Q}-description`:void 0,D&&"boolean"!=typeof D?`${Q}-error`:void 0,P["aria-describedby"]].filter(Boolean).join(" ")||void 0,S={checked:L?.value.includes(P.value)??y,onChange:a=>{L?.onChange(a),A?.(a)}},T=E||L?.isDisabled?.(P.value),[U,V]=(0,g.f)({value:S.checked??y,defaultValue:z,finalValue:!1});return(0,b.jsxs)(bI,{...N("root"),__staticSelector:"Switch",__stylesApiProps:c,id:Q,size:M,labelPosition:B,label:o,description:C,error:D,disabled:T,bodyElement:"label",labelElement:"span",classNames:e,styles:k,unstyled:l,"data-checked":S.checked,variant:F,ref:G,mod:H,attributes:J,inert:P.inert,...O,...w,children:[(0,b.jsx)("input",{...P,...S,disabled:T,checked:U,"data-checked":S.checked,onChange:a=>{P.readOnly||(S.onChange?.(a),V(a.currentTarget.checked))},id:Q,type:"checkbox",role:"switch",inert:P.inert,"aria-describedby":R,...N("input")}),(0,b.jsxs)(h.f,{"aria-hidden":"true",component:"span",mod:{error:D,"label-position":B,"without-labels":!s&&!r},...N("track"),children:[(0,b.jsx)(h.f,{component:"span",mod:{"reduce-motion":!0,"with-thumb-indicator":I&&!x},...N("thumb"),children:x}),(0,b.jsx)("span",{...N("trackLabel"),children:U?s:r})]})]})});function bR(a){return"string"!=typeof a?"":a.charAt(0).toUpperCase()+a.slice(1)}function bS(a){return bR(a.replace(/([a-z])([A-Z])/g,"$1 $2").toLowerCase())}bQ.classes={...bN,...bH},bQ.varsResolver=bP,bQ.displayName="@mantine/core/Switch",bQ.Group=bM;var bT=a.i(25739);function bU(a,b){let c,e;(0,d.useEffect)(a,(c=(0,d.useRef)([]),e=(0,d.useRef)(0),!function(a,b){if(!a||!b)return!1;if(a===b)return!0;if(a.length!==b.length)return!1;for(let c=0;c<a.length;c+=1)if(!function(a,b){if(a===b||Number.isNaN(a)&&Number.isNaN(b))return!0;if(!(a instanceof Object)||!(b instanceof Object))return!1;let c=Object.keys(a),{length:d}=c;if(d!==Object.keys(b).length)return!1;for(let e=0;e<d;e+=1){let d=c[e];if(!Object.hasOwn(b,d)||a[d]!==b[d]&&!(Number.isNaN(a[d])&&Number.isNaN(b[d])))return!1}return!0}(a[c],b[c]))return!1;return!0}(c.current,b)&&(c.current=b,e.current+=1),[e.current]))}var bV=a.i(4862),bW=a.i(42144),bX=a.i(31301),bY=a.i(6089),bZ=a.i(61019),b$={root:"m_96b553a6"};let b_=(0,i.f)((a,{transitionDuration:b},{shouldReduceMotion:c})=>({root:{"--transition-duration":a.respectReducedMotion&&c?"0ms":"number"==typeof b?`${b}ms`:b||"150ms"}})),b0=(0,j.$)(a=>{let c=(0,p.f)("FloatingIndicator",null,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,target:l,parent:m,transitionDuration:n,mod:o,displayAfterTransitionEnd:r,onTransitionStart:s,onTransitionEnd:t,attributes:u,ref:v,...w}=c,x=(0,bV.f)(),y=(0,q.f)({name:"FloatingIndicator",classes:b$,props:c,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:u,vars:k,varsResolver:b_,stylesCtx:{shouldReduceMotion:x}}),z=(0,d.useRef)(null),{initialized:A,hidden:B}=function({target:a,parent:b,ref:c,displayAfterTransitionEnd:e,onTransitionStart:f,onTransitionEnd:g}){let h=(0,d.useRef)(-1),i=(0,d.useRef)(a),[j,k]=(0,d.useState)(!1),[l,m]=(0,d.useState)("boolean"==typeof e&&e),n=()=>{if(!a||!b||!c.current)return;let d=a.getBoundingClientRect(),e=b.getBoundingClientRect(),f=0===b.offsetWidth?1:e.width/b.offsetWidth,g=0===b.offsetHeight?1:e.height/b.offsetHeight,h=window.getComputedStyle(a),i=window.getComputedStyle(b),j=(0,bZ.f)(h.borderTopWidth)+(0,bZ.f)(i.borderTopWidth),k=(0,bZ.f)(h.borderLeftWidth)+(0,bZ.f)(i.borderLeftWidth),l={top:(d.top-e.top)/g-j,left:(d.left-e.left)/f-k,width:d.width/f,height:d.height/g};c.current.style.transform=`translateY(${l.top}px) translateX(${l.left}px)`,c.current.style.width=`${l.width}px`,c.current.style.height=`${l.height}px`},o=()=>{window.clearTimeout(h.current),c.current&&(c.current.style.transitionDuration="0ms"),n(),h.current=window.setTimeout(()=>{c.current&&(c.current.style.transitionDuration="")},30)},p=(0,d.useRef)(null),q=(0,d.useRef)(null),r=(0,d.useRef)(null);return(0,d.useEffect)(()=>{if(j&&i.current!==a&&f&&f(),i.current=a,n(),a)return p.current=new ResizeObserver(o),p.current.observe(a),b&&(q.current=new ResizeObserver(o),q.current.observe(b),r.current=new MutationObserver(()=>{b.contains(a)&&n()}),r.current.observe(b,{childList:!0,subtree:!0})),()=>{p.current?.disconnect(),q.current?.disconnect(),r.current?.disconnect()}},[b,a]),(0,d.useEffect)(()=>{if(b){let a=a=>{(function(a,b){if(!b||!a)return!1;let c=b.parentNode;for(;null!=c;){if(c===a)return!0;c=c.parentNode}return!1})(a.target,b)&&(o(),m(!1))};return b.addEventListener("transitionend",a),()=>{b.removeEventListener("transitionend",a)}}},[b]),(0,d.useEffect)(()=>{if(c.current&&g){let a=a=>{"transform"===a.propertyName&&g()};return c.current.addEventListener("transitionend",a),()=>{c.current?.removeEventListener("transitionend",a)}}},[g]),!function(a,b={autoInvoke:!1}){let c=(0,d.useRef)(null),e=(0,bX.f)(a),f=(0,d.useCallback)((...a)=>{c.current||(c.current=window.setTimeout(()=>{c.current=null,e(...a)},20))},[20]),g=(0,d.useCallback)(()=>{c.current&&(window.clearTimeout(c.current),c.current=null)},[]);(0,d.useEffect)(()=>{if(b.autoInvoke)return f(),g},[g,f]),(0,d.useEffect)(()=>g,[g])}(()=>{"test"!==(0,bY.f)()&&k(!0)},{autoInvoke:!0}),(0,bW.f)(a=>{a.forEach(a=>{"attributes"===a.type&&"dir"===a.attributeName&&o()})},{attributes:!0,attributeFilter:["dir"]},()=>document.documentElement),{initialized:j,hidden:l}}({target:l,parent:m,ref:z,displayAfterTransitionEnd:r,onTransitionStart:s,onTransitionEnd:t}),C=(0,bT.L)(v,z);return l&&m?(0,b.jsx)(h.f,{ref:C,mod:[{initialized:A,hidden:B},o],...y("root"),...w}):null});b0.displayName="@mantine/core/FloatingIndicator",b0.classes=b$,b0.varsResolver=b_;var b1={root:"m_cf365364",indicator:"m_9e182ccd",label:"m_1738fcb2",input:"m_1714d588",control:"m_69686b9b",innerLabel:"m_78882f40"};let b2={withItemsBorders:!0},b3=(0,i.f)((a,{radius:b,color:c,transitionDuration:d,size:e,transitionTimingFunction:f})=>({root:{"--sc-radius":void 0===b?void 0:(0,m.V)(b),"--sc-color":c?(0,o.f)(c,a):void 0,"--sc-shadow":c?void 0:"var(--mantine-shadow-xs)","--sc-transition-duration":void 0===d?void 0:`${d}ms`,"--sc-transition-timing-function":f,"--sc-padding":(0,m.K)(e,"sc-padding"),"--sc-font-size":(0,m.o)(e)}})),b4=(0,j.b)(a=>{let c=(0,p.f)("SegmentedControl",b2,a),{classNames:e,className:i,style:j,styles:k,unstyled:m,vars:n,data:o,value:r,defaultValue:s,onChange:t,size:u,name:v,disabled:w,readOnly:x,fullWidth:y,orientation:z,radius:A,color:B,transitionDuration:D,transitionTimingFunction:E,variant:F,autoContrast:G,withItemsBorders:H,mod:I,attributes:J,ref:K,...L}=c,M=(0,q.f)({name:"SegmentedControl",props:c,classes:b1,className:i,style:j,classNames:e,styles:k,unstyled:m,attributes:J,vars:n,varsResolver:b3}),N=(0,C.i)(),O=o.map(a=>"string"==typeof a||"number"==typeof a||"boolean"==typeof a||"bigint"==typeof a?{label:`${a}`,value:a}:a),P=function(){let[a,b]=(0,d.useState)(!1);return(0,d.useEffect)(()=>b(!0),[]),a}(),[Q,R]=(0,d.useState)(0),[S,T]=(0,d.useState)(null),[U,V]=(0,d.useState)({}),[W,X]=(0,g.f)({value:r,defaultValue:s,finalValue:Array.isArray(o)?O.find(a=>!a.disabled)?.value??o[0]?.value??null:null,onChange:t}),Y=(0,f.f)(v),Z=O.map(a=>`${a.value}`),$=O.map(a=>(0,d.createElement)(h.f,{...M("control"),mod:{active:W===a.value,orientation:z},key:`${a.value}`},(0,d.createElement)("input",{...M("input"),disabled:w||a.disabled,type:"radio",name:Y,value:`${a.value}`,id:`${Y}-${a.value}`,checked:W===a.value,onChange:()=>!x&&X(a.value),"data-focus-ring":N.focusRing,key:`${a.value}-input`}),(0,d.createElement)(h.f,{component:"label",...M("label"),mod:{active:W===a.value&&!(w||a.disabled),disabled:w||a.disabled,"read-only":x},htmlFor:`${Y}-${a.value}`,ref:b=>{var c;c=`${a.value}`,null!==b&&U[c]!==b&&(U[c]=b,V({...U}))},__vars:{"--sc-label-color":void 0!==B?(0,l.p)({color:B,theme:N,autoContrast:G}):void 0},key:`${a.value}-label`},(0,b.jsx)("span",{...M("innerLabel"),children:a.label})))),_=(0,bT.L)(K,T);return(bU(()=>{R(a=>a+1)},[o.length]),bU(()=>{V(a=>{let b={};return Z.forEach(c=>{c in a&&(b[c]=a[c])}),Object.keys(b).length===Object.keys(a).length?a:b})},[Z]),0===o.length)?null:(0,b.jsxs)(h.f,{...M("root"),variant:F,size:u,ref:_,mod:[{"full-width":y,orientation:z,initialized:P,"with-items-borders":H},I],...L,role:"radiogroup","data-disabled":w,children:[void 0!==W&&(0,b.jsx)(b0,{target:U[`${W}`],parent:S,component:"span",transitionDuration:"var(--sc-transition-duration)",...M("indicator")},Q),$]})});function b5(a){return a.map(a=>"string"==typeof a?{label:bR(a),value:a}:{value:a.value,label:bR(a.label)})}b4.classes=b1,b4.varsResolver=b3,b4.displayName="@mantine/core/SegmentedControl";var b6=a.i(3969),b7={root:"m_de3d2490",colorOverlay:"m_862f3d1b",shadowOverlay:"m_98ae7f22",alphaOverlay:"m_95709ac0",childrenOverlay:"m_93e74e3"};let b8={withShadow:!0},b9=(0,i.f)((a,{radius:b,size:c})=>({root:{"--cs-radius":void 0===b?void 0:(0,m.V)(b),"--cs-size":(0,_.t)(c)}})),ca=(0,P.f)(a=>{let c=(0,p.f)("ColorSwatch",b8,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,color:k,radius:l,withShadow:m,children:n,attributes:o,...r}=(0,p.f)("ColorSwatch",b8,c),s=(0,q.f)({name:"ColorSwatch",props:c,classes:b7,className:e,style:f,classNames:d,styles:g,unstyled:i,attributes:o,vars:j,varsResolver:b9});return(0,b.jsxs)(h.f,{...s("root",{focusable:!0}),...r,children:[(0,b.jsx)("span",{...s("alphaOverlay")}),m&&(0,b.jsx)("span",{...s("shadowOverlay")}),(0,b.jsx)("span",{...s("colorOverlay",{style:{backgroundColor:k}})}),(0,b.jsx)("span",{...s("childrenOverlay"),children:n})]})});ca.classes=b7,ca.varsResolver=b9,ca.displayName="@mantine/core/ColorSwatch";var cb=a.i(15878),cc=a.i(51351),cd=a.i(61549),ce=a.i(66713),cf=a.i(39485);function cg(a){return{x:(0,cf.f)(a.x,0,1),y:(0,cf.f)(a.y,0,1)}}function ch(a,b,c="ltr"){let e=(0,d.useRef)(!1),f=(0,d.useRef)(!1),g=(0,d.useRef)(0),h=(0,d.useRef)(null),[i,j]=(0,d.useState)(!1),k=(0,bX.f)(a),l=(0,bX.f)(b?.onScrubStart),m=(0,bX.f)(b?.onScrubEnd);return(0,d.useEffect)(()=>(e.current=!0,()=>{h.current?.()}),[]),{ref:(0,d.useCallback)(a=>{let b=({x:b,y:d})=>{cancelAnimationFrame(g.current),g.current=requestAnimationFrame(()=>{if(e.current&&a){a.style.userSelect="none";let e=a.getBoundingClientRect();if(e.width&&e.height){let a=(0,cf.f)((b-e.left)/e.width,0,1);k({x:"ltr"===c?a:1-a,y:(0,cf.f)((d-e.top)/e.height,0,1)})}}})},d=()=>{document.removeEventListener("mousemove",p),document.removeEventListener("mouseup",n),document.removeEventListener("touchmove",r),document.removeEventListener("touchend",n),document.removeEventListener("touchcancel",n)},i=()=>{!f.current&&e.current&&(f.current=!0,l?.(),j(!0),document.addEventListener("mousemove",p),document.addEventListener("mouseup",n),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",n),document.addEventListener("touchcancel",n))},n=()=>{f.current&&e.current&&(f.current=!1,j(!1),d(),setTimeout(()=>{m?.()},0))},o=a=>{i(),a.preventDefault(),p(a)},p=a=>b({x:a.clientX,y:a.clientY}),q=a=>{a.cancelable&&a.preventDefault(),i(),r(a)},r=a=>{a.cancelable&&a.preventDefault(),b({x:a.changedTouches[0].clientX,y:a.changedTouches[0].clientY})};return a?.addEventListener("mousedown",o),a?.addEventListener("touchstart",q,{passive:!1}),h.current=()=>{d(),cancelAnimationFrame(g.current)},()=>{a&&(a.removeEventListener("mousedown",o),a.removeEventListener("touchstart",q))}},[c,k,l,m]),active:i}}let ci=(0,d.createContext)(null);function cj({position:a,...c}){return(0,b.jsx)(h.f,{__vars:{"--thumb-y-offset":`${100*a.y}%`,"--thumb-x-offset":`${100*a.x}%`},...c})}cj.displayName="@mantine/core/ColorPickerThumb";var ck={wrapper:"m_fee9c77",preview:"m_9dddfbac",body:"m_bffecc3e",sliders:"m_3283bb96",thumb:"m_40d572ba",swatch:"m_d8ee6fd8",swatches:"m_5711e686",saturation:"m_202a296e",saturationOverlay:"m_11b3db02",slider:"m_d856d47d",sliderOverlay:"m_8f327113"};let cl=(0,j.$)(a=>{let c=(0,p.f)("ColorSlider",null,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,onChange:l,onChangeEnd:m,maxValue:n,round:o,size:r="md",focusable:s=!0,value:t,overlays:u,thumbColor:v="transparent",onScrubStart:w,onScrubEnd:x,__staticSelector:y="ColorPicker",attributes:z,ref:A,...B}=c,D=(0,q.f)({name:y,classes:ck,props:c,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:z,rootSelector:"slider"}),E=(0,d.use)(ci)?.getStyles||D,F=(0,C.i)(),[G,H]=(0,d.useState)({y:0,x:t/n}),I=(0,d.useRef)(G),J=a=>o?Math.round(a*n):a*n,{ref:K}=ch(({x:a,y:b})=>{I.current={x:a,y:b},l?.(J(a))},{onScrubEnd:()=>{let{x:a}=I.current;m?.(J(a)),x?.()},onScrubStart:w});(0,ce.f)(()=>{H({y:0,x:t/n})},[t]);let L=(a,b)=>{a.preventDefault();let c=cg(b);l?.(J(c.x)),m?.(J(c.x))},M=u.map((a,b)=>(0,d.createElement)("div",{...E("sliderOverlay"),style:a,key:b}));return(0,b.jsxs)(h.f,{...B,ref:(0,bT.L)(K,A),...E("slider"),size:r,role:"slider","aria-valuenow":t,"aria-valuemax":n,"aria-valuemin":0,tabIndex:s?0:-1,onKeyDown:a=>{switch(a.key){case"ArrowRight":L(a,{x:G.x+.05,y:G.y});break;case"ArrowLeft":L(a,{x:G.x-.05,y:G.y})}},"data-focus-ring":F.focusRing,__vars:{"--cp-thumb-size":`var(--cp-thumb-size-${r})`},children:[M,(0,b.jsx)(cj,{position:G,...E("thumb",{style:{top:(0,_.t)(1),background:v}})})]})});function cm(a,b=0,c=10**b){return Math.round(c*a)/c}cl.displayName="@mantine/core/ColorSlider",cl.classes=ck;let cn={grad:.9,turn:360,rad:360/(2*Math.PI)},co=/hsla?\(?\s*(-?\d*\.?\d+)(deg|rad|grad|turn)?[,\s]+(-?\d*\.?\d+)%?[,\s]+(-?\d*\.?\d+)%?,?\s*[/\s]*(-?\d*\.?\d+)?(%)?\s*\)?/i;function cp(a){let b=co.exec(a);return b?function({h:a,s:b,l:c,a:d}){let e=(c<50?c:100-c)/100*b;return{h:a,s:e>0?2*e/(c+e)*100:0,v:c+e,a:d}}({h:function(a,b="deg"){return Number(a)*(cn[b]||1)}(b[1],b[2]),s:Number(b[3]),l:Number(b[4]),a:void 0===b[5]?1:Number(b[5])/(b[6]?100:1)}):{h:0,s:0,v:0,a:1}}function cq({r:a,g:b,b:c,a:d}){let e=Math.max(a,b,c),f=e-Math.min(a,b,c),g=f?e===a?(b-c)/f:e===b?2+(c-a)/f:4+(a-b)/f:0;return{h:cm(60*(g<0?g+6:g),3),s:cm(e?f/e*100:0,3),v:cm(e/255*100,3),a:d}}function cr(a){let b="#"===a[0]?a.slice(1):a;return 3===b.length?cq({r:parseInt(b[0]+b[0],16),g:parseInt(b[1]+b[1],16),b:parseInt(b[2]+b[2],16),a:1}):cq({r:parseInt(b.slice(0,2),16),g:parseInt(b.slice(2,4),16),b:parseInt(b.slice(4,6),16),a:1})}let cs=/rgba?\(?\s*(-?\d*\.?\d+)(%)?[,\s]+(-?\d*\.?\d+)(%)?[,\s]+(-?\d*\.?\d+)(%)?,?\s*[/\s]*(-?\d*\.?\d+)?(%)?\s*\)?/i;function ct(a){let b=cs.exec(a);return b?cq({r:Number(b[1])/(b[2]?100/255:1),g:Number(b[3])/(b[4]?100/255:1),b:Number(b[5])/(b[6]?100/255:1),a:void 0===b[7]?1:Number(b[7])/(b[8]?100:1)}):{h:0,s:0,v:0,a:1}}let cu={hex:/^#?([0-9A-F]{3}){1,2}$/i,hexa:/^#?([0-9A-F]{4}){1,2}$/i,rgb:/^rgb\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+(?:\.\d+)?))?\)$/i,rgba:/^rgba\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+(?:\.\d+)?))?\)$/i,hsl:/^hsl\(\s*(\d+)\s*,\s*(\d+(?:\.\d+)?%)\s*,\s*(\d+(?:\.\d+)?%)\)$/i,hsla:/^hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*(\d*(?:\.\d+)?)\)$/i},cv={hex:cr,hexa:function(a){let b="#"===a[0]?a.slice(1):a,c=a=>cm(parseInt(a,16)/255,3);if(4===b.length){let a=b.slice(0,3),d=c(b[3]+b[3]);return{...cr(a),a:d}}let d=b.slice(0,6),e=c(b.slice(6,8));return{...cr(d),a:e}},rgb:ct,rgba:ct,hsl:cp,hsla:cp};function cw(a){if("string"!=typeof a)return{h:0,s:0,v:0,a:1};if("transparent"===a)return{h:0,s:0,v:0,a:0};let b=a.trim();for(let[a,c]of Object.entries(cu))if(c.test(b))return cv[a](b);return{h:0,s:0,v:0,a:1}}let cx={__staticSelector:"AlphaSlider"},cy=(0,j.$)(a=>{let{value:c,onChange:d,onChangeEnd:e,color:f,...g}=(0,p.f)("AlphaSlider",cx,a);return(0,b.jsx)(cl,{...g,value:c,onChange:a=>d?.(cm(a,2)),onChangeEnd:a=>e?.(cm(a,2)),maxValue:1,round:!1,"data-alpha":!0,overlays:[{backgroundImage:"linear-gradient(45deg, var(--slider-checkers) 25%, transparent 25%), linear-gradient(-45deg, var(--slider-checkers) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--slider-checkers) 75%), linear-gradient(-45deg, var(--mantine-color-body) 75%, var(--slider-checkers) 75%)",backgroundSize:`${(0,_.t)(8)} ${(0,_.t)(8)}`,backgroundPosition:`0 0, 0 ${(0,_.t)(4)}, ${(0,_.t)(4)} ${(0,_.t)(-4)}, ${(0,_.t)(-4)} 0`},{backgroundImage:`linear-gradient(90deg, transparent, ${f})`},{boxShadow:`rgba(0, 0, 0, .1) 0 0 0 ${(0,_.t)(1)} inset, rgb(0, 0, 0, .15) 0 0 ${(0,_.t)(4)} inset`}]})});function cz({h:a,s:b,v:c,a:d}){let e=a/360*6,f=b/100,g=c/100,h=Math.floor(e),i=g*(1-f),j=g*(1-(e-h)*f),k=g*(1-(1-e+h)*f),l=h%6;return{r:cm(255*[g,j,i,i,k,g][l]),g:cm(255*[k,g,g,j,i,i][l]),b:cm(255*[i,i,k,g,g,j][l]),a:cm(d,2)}}function cA(a,b){let{r:c,g:d,b:e,a:f}=cz(a);return b?`rgba(${c}, ${d}, ${e}, ${cm(f,2)})`:`rgb(${c}, ${d}, ${e})`}function cB({h:a,s:b,v:c,a:d},e){let f=(200-b)*c/100,g={h:Math.round(a),s:Math.round(f>0&&f<200?b*c/100/(f<=100?f:200-f)*100:0),l:Math.round(f/2)};return e?`hsla(${g.h}, ${g.s}%, ${g.l}%, ${cm(d,2)})`:`hsl(${g.h}, ${g.s}%, ${g.l}%)`}function cC(a){let b=a.toString(16);return b.length<2?`0${b}`:b}function cD(a){let{r:b,g:c,b:d}=cz(a);return`#${cC(b)}${cC(c)}${cC(d)}`}cy.displayName="@mantine/core/AlphaSlider",cy.classes=cl.classes;let cE={hex:cD,hexa:a=>{let b;return b=Math.round(255*a.a),`${cD(a)}${cC(b)}`},rgb:a=>cA(a,!1),rgba:a=>cA(a,!0),hsl:a=>cB(a,!1),hsla:a=>cB(a,!0)};function cF(a,b){return b?a in cE?cE[a](b):cE.hex(b):"#000000"}let cG={__staticSelector:"HueSlider"},cH=(0,j.$)(a=>{let{value:c,onChange:d,onChangeEnd:e,color:f,...g}=(0,p.f)("HueSlider",cG,a);return(0,b.jsx)(cl,{...g,value:c,onChange:d,onChangeEnd:e,maxValue:360,thumbColor:`hsl(${c}, 100%, 50%)`,round:!0,"data-hue":!0,overlays:[{backgroundImage:"linear-gradient(to right,hsl(0,100%,50%),hsl(60,100%,50%),hsl(120,100%,50%),hsl(170,100%,50%),hsl(240,100%,50%),hsl(300,100%,50%),hsl(360,100%,50%))"},{boxShadow:`rgba(0, 0, 0, .1) 0 0 0 ${(0,_.t)(1)} inset, rgb(0, 0, 0, .15) 0 0 ${(0,_.t)(4)} inset`}]})});function cI({className:a,onChange:c,onChangeEnd:e,value:f,saturationLabel:g,focusable:i=!0,size:j,color:k,onScrubStart:l,onScrubEnd:m,...n}){let{getStyles:o}=(0,d.use)(ci),[p,q]=(0,d.useState)({x:f.s/100,y:1-f.v/100}),r=(0,d.useRef)(p),{ref:s}=ch(({x:a,y:b})=>{r.current={x:a,y:b},c({s:Math.round(100*a),v:Math.round((1-b)*100)})},{onScrubEnd:()=>{let{x:a,y:b}=r.current;e({s:Math.round(100*a),v:Math.round((1-b)*100)}),m?.()},onScrubStart:l});(0,d.useEffect)(()=>{q({x:f.s/100,y:1-f.v/100})},[f.s,f.v]);let t=(a,b)=>{a.preventDefault();let d=cg(b);c({s:Math.round(100*d.x),v:Math.round((1-d.y)*100)}),e({s:Math.round(100*d.x),v:Math.round((1-d.y)*100)})};return(0,b.jsxs)(h.f,{...o("saturation"),ref:s,...n,role:"slider","aria-label":g,"aria-valuenow":p.x,"aria-valuetext":cF("rgba",f),tabIndex:i?0:-1,onKeyDown:a=>{switch(a.key){case"ArrowUp":t(a,{y:p.y-.05,x:p.x});break;case"ArrowDown":t(a,{y:p.y+.05,x:p.x});break;case"ArrowRight":t(a,{x:p.x+.05,y:p.y});break;case"ArrowLeft":t(a,{x:p.x-.05,y:p.y})}},children:[(0,b.jsx)("div",{...o("saturationOverlay",{style:{backgroundColor:`hsl(${f.h}, 100%, 50%)`}})}),(0,b.jsx)("div",{...o("saturationOverlay",{style:{backgroundImage:"linear-gradient(90deg, #fff, transparent)"}})}),(0,b.jsx)("div",{...o("saturationOverlay",{style:{backgroundImage:"linear-gradient(0deg, #000, transparent)"}})}),(0,b.jsx)(cj,{position:p,...o("thumb",{style:{backgroundColor:k}})})]})}cH.displayName="@mantine/core/HueSlider",cH.classes=cl.classes,cI.displayName="@mantine/core/Saturation";var cJ=a.i(75847);function cK({className:a,datatype:c,setValue:e,onChangeEnd:f,size:g,focusable:i,data:j,swatchesPerRow:k,value:l,...m}){let n=(0,d.use)(ci),o=j.map((a,c)=>(0,d.createElement)(ca,{...n.getStyles("swatch"),unstyled:n.unstyled,component:"button",type:"button",color:a,key:c,radius:"sm",onClick:()=>{e(a),f?.(a)},"aria-label":a,tabIndex:i?0:-1,"data-swatch":!0},l===a&&(0,b.jsx)(cb._,{size:"35%",color:.5>(0,cJ.E)(a)?"white":"black"})));return(0,b.jsx)(h.f,{...n.getStyles("swatches"),...m,children:o})}cK.displayName="@mantine/core/Swatches";let cL={swatchesPerRow:7,withPicker:!0,focusable:!0,size:"md",__staticSelector:"ColorPicker"},cM=(0,i.f)((a,{size:b,swatchesPerRow:c})=>({wrapper:{"--cp-preview-size":(0,m.K)(b,"cp-preview-size"),"--cp-width":(0,m.K)(b,"cp-width"),"--cp-body-spacing":(0,m.m)(b),"--cp-swatch-size":`${100/c}%`,"--cp-thumb-size":(0,m.K)(b,"cp-thumb-size"),"--cp-saturation-height":(0,m.K)(b,"cp-saturation-height")}})),cN=(0,j.$)(a=>{let c=(0,p.f)("ColorPicker",cL,a),{classNames:e,className:f,style:i,styles:j,unstyled:k,vars:l,format:m="hex",value:n,defaultValue:o,onChange:r,onChangeEnd:s,withPicker:t,size:u,saturationLabel:v,hueLabel:w,alphaLabel:x,focusable:y,swatches:z,swatchesPerRow:A,fullWidth:B,onColorSwatchClick:C,__staticSelector:D,mod:E,attributes:F,name:G,hiddenInputProps:H,...I}=c,J=(0,q.f)({name:D,props:c,classes:ck,className:f,style:i,classNames:e,styles:j,unstyled:k,attributes:F,rootSelector:"wrapper",vars:l,varsResolver:cM}),K=(0,d.useRef)(m||"hex"),L=(0,d.useRef)(-1),M=(0,d.useRef)(!1),N="hexa"===m||"rgba"===m||"hsla"===m,[O,P,Q]=(0,g.f)({value:n,defaultValue:o,finalValue:"#FFFFFF",onChange:r}),[R,S]=(0,d.useState)(cw(O)),T=(0,d.useRef)(R),U=a=>{T.current=a,S(a)},V=()=>{window.clearTimeout(L.current),M.current=!0},W=()=>{window.clearTimeout(L.current),L.current=window.setTimeout(()=>{M.current=!1},200)},X=a=>{let b={...T.current,...a};U(b),P(cF(K.current,b))};return(0,ce.f)(()=>{"string"==typeof n&&function(a){for(let[,b]of Object.entries(cu))if(b.test(a))return!0;return!1}(n)&&!M.current&&U(cw(n))},[n]),(0,ce.f)(()=>{K.current=m||"hex",P(cF(K.current,R))},[m]),(0,b.jsx)(ci,{value:{getStyles:J,unstyled:k},children:(0,b.jsxs)(h.f,{...J("wrapper"),size:u,mod:[{"full-width":B},E],...I,children:[G&&(0,b.jsx)("input",{type:"hidden",name:G,value:O,...H}),t&&(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(cI,{value:R,onChange:X,onChangeEnd:({s:a,v:b})=>s?.(cF(K.current,{...R,s:a,v:b})),color:O,size:u,focusable:y,saturationLabel:v,onScrubStart:V,onScrubEnd:W}),(0,b.jsxs)("div",{...J("body"),children:[(0,b.jsxs)("div",{...J("sliders"),children:[(0,b.jsx)(cH,{value:R.h,onChange:a=>X({h:a}),onChangeEnd:a=>s?.(cF(K.current,{...R,h:a})),size:u,focusable:y,"aria-label":w,onScrubStart:V,onScrubEnd:W}),N&&(0,b.jsx)(cy,{value:R.a,onChange:a=>X({a}),onChangeEnd:a=>{s?.(cF(K.current,{...R,a}))},size:u,color:cF("hex",R),focusable:y,"aria-label":x,onScrubStart:V,onScrubEnd:W})]}),N&&(0,b.jsx)(ca,{color:O,radius:"sm",size:"var(--cp-preview-size)",...J("preview")})]})]}),Array.isArray(z)&&(0,b.jsx)(cK,{data:z,swatchesPerRow:A,focusable:y,setValue:P,value:O,onChangeEnd:a=>{let b=cF(m,cw(a));C?.(b),s?.(b),Q||U(cw(a))}})]})})});function cO(){return(0,b.jsxs)("svg",{xmlns:"http://www.w3.org/2000/svg",fill:"none",viewBox:"0 0 200 200",style:{width:(0,_.t)(18),height:(0,_.t)(18)},children:[(0,b.jsx)("path",{fill:"#FF5178",d:"M100 0a100 100 0 00-50 13.398l30 51.961A40 40 0 01100 60V0z"}),(0,b.jsx)("path",{fill:"#FF9259",d:"M49.982 13.408a99.999 99.999 0 00-36.595 36.61l51.968 29.99a40 40 0 0114.638-14.645l-30.01-51.955z"}),(0,b.jsx)("path",{fill:"#FFD23B",d:"M13.386 50.02A100 100 0 000 100.025l60-.014a40 40 0 015.354-20.002L13.386 50.021z"}),(0,b.jsx)("path",{fill:"#89C247",d:"M0 100a99.999 99.999 0 0013.398 50l51.961-30A40.001 40.001 0 0160 100H0z"}),(0,b.jsx)("path",{fill:"#49B296",d:"M13.39 149.989a100.001 100.001 0 0036.599 36.607l30.006-51.958a39.99 39.99 0 01-14.639-14.643l-51.965 29.994z"}),(0,b.jsx)("path",{fill:"#2897B1",d:"M49.989 186.596A99.995 99.995 0 0099.987 200l.008-60a39.996 39.996 0 01-20-5.362l-30.007 51.958z"}),(0,b.jsx)("path",{fill:"#3EC3FF",d:"M100 200c17.554 0 34.798-4.621 50-13.397l-30-51.962A40 40 0 01100 140v60z"}),(0,b.jsx)("path",{fill:"#09A1E5",d:"M150.003 186.601a100.001 100.001 0 0036.601-36.604l-51.962-29.998a40 40 0 01-14.641 14.641l30.002 51.961z"}),(0,b.jsx)("path",{fill:"#077CCC",d:"M186.607 149.992A99.993 99.993 0 00200 99.99l-60 .006a39.998 39.998 0 01-5.357 20.001l51.964 29.995z"}),(0,b.jsx)("path",{fill:"#622876",d:"M200 100c0-17.554-4.621-34.798-13.397-50l-51.962 30A39.997 39.997 0 01140 100h60z"}),(0,b.jsx)("path",{fill:"#962B7C",d:"M186.597 49.99a99.994 99.994 0 00-36.606-36.598l-29.995 51.965a40 40 0 0114.643 14.64l51.958-30.006z"}),(0,b.jsx)("path",{fill:"#CB2E81",d:"M149.976 13.384A99.999 99.999 0 0099.973 0l.016 60a40.001 40.001 0 0120.002 5.353l29.985-51.97z"})]})}cN.classes=ck,cN.varsResolver=cM,cN.displayName="@mantine/core/ColorPicker";var cP={dropdown:"m_88b62a41",search:"m_985517d8",options:"m_b2821a6e",option:"m_92253aa5",empty:"m_2530cd1d",header:"m_858f94bd",footer:"m_82b967cb",group:"m_254f3e4f",groupLabel:"m_2bb2e9e5",chevron:"m_2943220b",optionsDropdownOption:"m_390b5f4",optionsDropdownCheckIcon:"m_8ee53fc2",optionsDropdownCheckPlaceholder:"m_a530ee0a"};let cQ={error:null},cR=(0,i.f)((a,{size:b,color:c})=>({chevron:{"--combobox-chevron-size":(0,m.K)(b,"combobox-chevron-size"),"--combobox-chevron-color":c?(0,o.f)(c,a):void 0}})),cS=(0,j.$)(a=>{let c=(0,p.f)("ComboboxChevron",cQ,a),{size:d,error:e,style:f,className:g,classNames:i,styles:j,unstyled:k,vars:l,attributes:m,mod:n,...o}=c,r=(0,q.f)({name:"ComboboxChevron",classes:cP,props:c,style:f,className:g,classNames:i,styles:j,unstyled:k,vars:l,varsResolver:cR,attributes:m,rootSelector:"chevron"});return(0,b.jsx)(h.f,{component:"svg",...o,...r("chevron"),size:d,viewBox:"0 0 15 15",fill:"none",xmlns:"http://www.w3.org/2000/svg",mod:["combobox-chevron",{error:e},n],children:(0,b.jsx)("path",{d:"M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z",fill:"currentColor",fillRule:"evenodd",clipRule:"evenodd"})})});function cT(a){return a?a.map(a=>(function a(b){return"string"==typeof b?{value:b,label:b}:"object"==typeof b&&"value"in b&&!("label"in b)?{value:b.value,label:`${b.value}`,disabled:b.disabled}:"object"==typeof b&&"group"in b?{group:b.group,items:b.items.map(b=>a(b))}:"number"==typeof b||"bigint"==typeof b||"boolean"==typeof b?{value:b,label:`${b}`}:b})(a)):[]}function cU({data:a}){if("group"in a){let c=a.items.map(a=>(0,b.jsx)(cU,{data:a},a.value));return(0,b.jsx)("optgroup",{label:a.group,children:c})}let{value:c,label:d,...e}=a;return(0,b.jsx)("option",{value:a.value,...e,children:a.label})}cS.classes=cP,cS.varsResolver=cR,cS.displayName="@mantine/core/ComboboxChevron",cU.displayName="@mantine/core/NativeSelectOption";let cV={size:"sm",rightSectionPointerEvents:"none"},cW=(0,j.$)(a=>{let{data:c,children:d,size:e,error:f,rightSection:g,unstyled:h,...i}=(0,p.f)(["Input","InputWrapper","NativeSelect"],cV,a),j=cT(c).map((a,c)=>(0,b.jsx)(cU,{data:a},c));return(0,b.jsx)(a1,{component:"select",...i,__staticSelector:"NativeSelect",size:e,pointer:!0,error:f,unstyled:h,rightSection:g||(0,b.jsx)(cS,{size:e,error:f,unstyled:h}),children:d||j})});function cX(a,b){return 0===b.length?a:b.reduce((b,c)=>Math.abs(c-a)<Math.abs(b-a)?c:b)}cW.classes=a1.classes,cW.displayName="@mantine/core/NativeSelect";let[cY,cZ]=(0,r.f)("SliderProvider was not found in tree");function c$({size:a,disabled:c,variant:d,color:e,thumbSize:f,radius:g,orientation:i,...j}){let{getStyles:k}=cZ();return(0,b.jsx)(h.f,{tabIndex:-1,variant:d,size:a,...k("root"),mod:{orientation:i},...j})}c$.displayName="@mantine/core/SliderRoot";var c_=a.i(89463);function c0({max:a,min:c,value:e,position:f,label:g,dragging:i,onMouseDown:j,onKeyDownCapture:k,labelTransitionProps:l,labelAlwaysOn:m,thumbLabel:n,thumbValueText:o,onFocus:p,onBlur:q,showLabelOnHover:r,isHovered:s,children:t=null,disabled:u,orientation:v="horizontal",className:w,style:x,ref:y,...z}){let{getStyles:A}=cZ(),[B,C]=(0,d.useState)(!1),D=m||i||B||r&&s,E="function"==typeof o?o(e):o;return(0,b.jsxs)(h.f,{...z,tabIndex:u?-1:0,role:"slider","aria-label":n,"aria-valuemax":a,"aria-valuemin":c,"aria-valuenow":e,"aria-valuetext":E,"aria-disabled":u,"aria-orientation":v,ref:y,__vars:{"--slider-thumb-offset":`${f}%`},...A("thumb",{focusable:!0,className:w,style:x}),mod:{dragging:i,disabled:u},onFocus:a=>{C(!0),"function"==typeof p&&p(a)},onBlur:a=>{C(!1),"function"==typeof q&&q(a)},onTouchStart:j,onMouseDown:j,onKeyDownCapture:k,onClick:a=>a.stopPropagation(),children:[t,(0,b.jsx)(c_.f,{mounted:null!=g&&!!D,transition:"fade",duration:0,...l,children:a=>(0,b.jsx)("div",{...A("label",{style:a}),children:g})})]})}function c1({value:a,min:b,max:c}){return Math.min(Math.max((a-b)/(c-b)*100,0),100)}function c2({marks:a,min:c,max:d,disabled:e,value:f,offset:g,inverted:i,startPointValue:j}){let{getStyles:k}=cZ();if(!a)return null;let l=a.map((a,l)=>a.hidden?null:(0,b.jsxs)(h.f,{...k("markWrapper"),__vars:{"--mark-offset":`${c1({value:a.value,min:c,max:d})}%`},children:[(0,b.jsx)(h.f,{...k("mark"),mod:{filled:function({mark:a,offset:b,value:c,inverted:d=!1,startPointValue:e}){return"number"!=typeof e||d?d?"number"==typeof b&&a.value<=b||a.value>=c:"number"==typeof b?a.value>=b&&a.value<=c:a.value<=c:a.value>=e&&a.value<=c||a.value<=e&&a.value>=c}({mark:a,value:f,offset:g,inverted:i,startPointValue:j}),disabled:e}}),a.label&&(0,b.jsx)("div",{...k("markLabel"),children:a.label})]},l));return(0,b.jsx)("div",{children:l})}function c3({filled:a,children:c,offset:d,disabled:e,marksOffset:f,inverted:g,startPointValue:i,containerProps:j,...k}){let{getStyles:l}=cZ();return(0,b.jsx)(h.f,{...l("trackContainer"),mod:{disabled:e},...j,children:(0,b.jsxs)(h.f,{...l("track"),mod:{inverted:g,disabled:e},children:[(0,b.jsx)(h.f,{mod:{inverted:g,disabled:e},__vars:{"--slider-bar-width":`calc(${a}% + 2 * var(--slider-size))`,"--slider-bar-offset":`calc(${d}% - var(--slider-size))`},...l("bar")}),c,(0,b.jsx)(c2,{...k,offset:f,disabled:e,inverted:g,startPointValue:i})]})})}function c4(a,b){return parseFloat(a.toFixed(b))}function c5(a){if(!a)return 0;let b=a.toString().split(".");return b.length>1?b[1].length:0}function c6(a,b){let c=[...b].sort((a,b)=>a.value-b.value).find(b=>b.value>a);return c?c.value:a}function c7(a,b){let c=[...b].sort((a,b)=>b.value-a.value).find(b=>b.value<a);return c?c.value:a}function c8(a){let b=[...a].sort((a,b)=>a.value-b.value);return b.length>0?b[0].value:0}function c9(a){let b=[...a].sort((a,b)=>a.value-b.value);return b.length>0?b[b.length-1].value:100}c0.displayName="@mantine/core/SliderThumb",c2.displayName="@mantine/core/SliderMarks",c3.displayName="@mantine/core/SliderTrack";var da={root:"m_dd36362e",label:"m_c9357328",thumb:"m_c9a9a60a",trackContainer:"m_a8645c2",track:"m_c9ade57f",bar:"m_38aeed47",markWrapper:"m_b7b0423a",mark:"m_dd33bc19",markLabel:"m_68c77a5b"};let db={radius:"xl",min:0,max:100,step:1,marks:[],label:a=>a,labelTransitionProps:{transition:"fade",duration:0},thumbLabel:"",showLabelOnHover:!0,scale:a=>a,size:"md"},dc=(0,i.f)((a,{size:b,color:c,thumbSize:d,radius:e})=>({root:{"--slider-size":(0,m.K)(b,"slider-size"),"--slider-color":c?(0,o.f)(c,a):void 0,"--slider-radius":void 0===e?void 0:(0,m.V)(e),"--slider-thumb-size":void 0!==d?(0,_.t)(d):"calc(var(--slider-size) * 2)"}})),dd=(0,j.$)(a=>{let c=(0,p.f)("Slider",db,a),{classNames:e,styles:f,value:h,onChange:i,onChangeEnd:j,size:k,min:l,max:m,domain:n,step:o,largeStep:r,precision:s,defaultValue:t,name:u,marks:v,label:w,labelTransitionProps:x,labelAlwaysOn:y,thumbLabel:z,thumbValueText:A,showLabelOnHover:C,thumbChildren:D,disabled:E,unstyled:F,scale:G,inverted:H,startPointValue:I,orientation:J,className:K,style:L,vars:M,hiddenInputProps:N,restrictToMarks:O,thumbProps:P,attributes:Q,ref:R,...S}=c,T=(0,q.f)({name:"Slider",props:c,classes:da,classNames:e,className:K,styles:f,style:L,attributes:Q,vars:M,varsResolver:dc,unstyled:F}),{dir:U}=(0,B.f)(),[V,W]=(0,d.useState)(!1),[X,Y]=(0,g.f)({value:"number"==typeof h?(0,cf.f)(h,l,m):h,defaultValue:"number"==typeof t?(0,cf.f)(t,l,m):t,finalValue:(0,cf.f)(0,l,m),onChange:i}),Z=(0,d.useRef)(X),$=(0,d.useRef)(j);(0,d.useEffect)(()=>{$.current=j},[j]);let _=(0,d.useRef)(null),aa=(0,d.useRef)(null),[ab,ac]=n||[l,m],ad=Math.max(l,ab),ae=Math.min(m,ac),af=c1({value:X,min:ab,max:ac}),ag=G(X),ah="function"==typeof w?w(ag):w,ai=r??10*o,aj=s??Math.max(c5(o),c5(ai)),ak="number"==typeof I&&!H,al=ak?c1({value:I,min:ab,max:ac}):0,am=ak?Math.min(af,al):0,an=ak?Math.abs(af-al):af,ao=(0,d.useCallback)(({x:a})=>{if(!E){let b=function({value:a,containerWidth:b,min:c,max:d,step:e,precision:f}){let g=(b?Math.min(Math.max(a,0),b)/b:a)*(d-c),h=Math.max((0!==g?Math.round(g/e)*e:0)+c,c);return void 0!==f?Number(h.toFixed(f)):h}({value:a,min:ab,max:ac,step:o,precision:aj}),c=(0,cf.f)(b,l,m);Y(O&&v?.length?cX(c,v.map(a=>a.value)):c),Z.current=c}},[E,l,m,ab,ac,o,aj,Y,v,O]),{ref:ap,active:aq}=ch(({x:a,y:b})=>ao({x:"vertical"===J?1-b:a}),{onScrubEnd:(0,d.useCallback)(()=>{if(!E&&$.current){let a=O&&v?.length?cX(Z.current,v.map(a=>a.value)):Z.current;$.current(a)}},[E,v,O])},U),ar=(0,d.useCallback)(a=>{!E&&$.current&&$.current(a)},[E]);return(0,b.jsx)(cY,{value:{getStyles:T},children:(0,b.jsxs)(c$,{...S,ref:(0,bT.L)(R,_),onKeyDownCapture:a=>{if(!E)switch(a.key){case"ArrowUp":{if(a.preventDefault(),aa.current?.focus(),O&&v){let a=c6(X,v);Y(a),ar(a);break}let b=c4(Math.min(Math.max(X+(a.shiftKey?ai:o),ad),ae),aj);Y(b),ar(b);break}case"ArrowRight":{if(a.preventDefault(),aa.current?.focus(),O&&v){let a="rtl"===U?c7(X,v):c6(X,v);Y(a),ar(a);break}let b=a.shiftKey?ai:o,c=c4(Math.min(Math.max("rtl"===U?X-b:X+b,ad),ae),aj);Y(c),ar(c);break}case"ArrowDown":{if(a.preventDefault(),aa.current?.focus(),O&&v){let a=c7(X,v);Y(a),ar(a);break}let b=c4(Math.min(Math.max(X-(a.shiftKey?ai:o),ad),ae),aj);Y(b),ar(b);break}case"ArrowLeft":{if(a.preventDefault(),aa.current?.focus(),O&&v){let a="rtl"===U?c6(X,v):c7(X,v);Y(a),ar(a);break}let b=a.shiftKey?ai:o,c=c4(Math.min(Math.max("rtl"===U?X+b:X-b,ad),ae),aj);Y(c),ar(c);break}case"PageUp":{if(a.preventDefault(),aa.current?.focus(),O&&v){let a=c6(X,v);Y(a),ar(a);break}let b=c4(Math.min(Math.max(X+ai,ad),ae),aj);Y(b),ar(b);break}case"PageDown":{if(a.preventDefault(),aa.current?.focus(),O&&v){let a=c7(X,v);Y(a),ar(a);break}let b=c4(Math.min(Math.max(X-ai,ad),ae),aj);Y(b),ar(b);break}case"Home":if(a.preventDefault(),aa.current?.focus(),O&&v){Y(c8(v)),ar(c8(v));break}Y(ad),ar(ad);break;case"End":if(a.preventDefault(),aa.current?.focus(),O&&v){Y(c9(v)),ar(c9(v));break}Y(ae),ar(ae)}},onMouseDownCapture:()=>_.current?.focus(),size:k,disabled:E,orientation:J,children:[(0,b.jsx)(c3,{inverted:H,offset:am,filled:an,marks:v,min:ab,max:ac,value:ag,startPointValue:ak?I:void 0,disabled:E,containerProps:{ref:ap,onMouseEnter:C?()=>W(!0):void 0,onMouseLeave:C?()=>W(!1):void 0},children:(0,b.jsx)(c0,{max:ac,min:ab,value:ag,position:af,dragging:aq,label:ah,ref:aa,labelTransitionProps:x,labelAlwaysOn:y,thumbLabel:z,thumbValueText:A,showLabelOnHover:C,isHovered:V,disabled:E,orientation:J,...P,children:D})}),(0,b.jsx)("input",{type:"hidden",name:u,value:ag,...N})]})})});dd.classes=da,dd.varsResolver=dc,dd.displayName="@mantine/core/Slider";let de=[{value:0,label:"xs"},{value:25,label:"sm"},{value:50,label:"md"},{value:75,label:"lg"},{value:100,label:"xl"}];function df(a,b){let c=a.reduce((a,b)=>(a[b.prop]=b.libraryValue,a),{});return Object.keys(b).reduce((a,d)=>(b[d]!==c[d]&&(a[d]=b[d]),a),{})}function dg({code:a,controls:b,state:c}){return"function"==typeof a?a(df(b,c)):function(a,b){let c,d=[],e=(c=b.split("\n").find(a=>a.includes("{{props}}")))&&c.trim().startsWith("{{props}}"),f=b.replace("{{children}}",a.children||"");for(let[b,c]of Object.entries(a))"children"!==b&&("string"==typeof c?d.push(`${b}="${c}"`):"number"==typeof c?d.push(`${b}={${c}}`):"boolean"==typeof c&&(c?d.push(b):d.push(`${b}={false}`)));if(!e){let a=d.join(" ");return a.length>0?f.replace(/{{props}}/g,` ${a}`):f.replace(/{{props}}/g,"")}return f.replace(/^(\s*){{props}}(\s*)$/gm,(a,b,c)=>{let e=d.map((a,c)=>`${b}${a}${c!==d.length-1?"\n":""}`).join("");return`${e}${c}`}).trim().replace("\n\n","\n")}(df(b,c),a)}let dh={boolean:function({value:a,onChange:c,prop:d,...e}){return(0,b.jsx)(bQ,{checked:a,onChange:a=>c(a.currentTarget.checked),label:bS(d),...e})},segmented:function({data:a,value:c,onChange:d,prop:e,transformLabel:f=!0,...g}){return(0,b.jsx)(a_.Wrapper,{labelElement:"div",label:bS(e),...g,children:(0,b.jsx)(b4,{data:f?b5(a):a,value:c,onChange:d,fullWidth:!0,transitionDuration:150})})},color:function({value:a,onChange:c,prop:e,...f}){let[g,h]=(0,d.useState)("#fff"),i=a=>{h(a),c(a)},j=Object.keys(b6.f.colors).filter(a=>"dark"!==a).map(d=>(0,b.jsx)(ca,{color:`var(--mantine-color-${d}-filled)`,component:"button",onClick:()=>c(d),radius:"sm",className:"m_5e1a038c","aria-label":d,children:a===d&&(0,b.jsx)(cb._,{className:"m_f9decbb8"})},d));return(0,b.jsx)(a_.Wrapper,{labelElement:"div",label:bS(e),...f,children:(0,b.jsxs)(cc.f,{gap:2,mt:2,wrap:"wrap",children:[j,(0,b.jsxs)(cd.f,{radius:"md",position:"bottom-end",shadow:"md",children:[(0,b.jsx)(cd.f.Target,{children:(0,b.jsx)(D.f,{className:"m_2f5f7bca","aria-label":"Pick color",children:(0,b.jsx)(cO,{})})}),(0,b.jsxs)(cd.f.Dropdown,{p:8,children:[(0,b.jsx)(cN,{value:g,onChange:i,format:"rgba"}),(0,b.jsx)(a2,{value:g,onChange:a=>i(a.currentTarget.value),placeholder:"Enter color",radius:"md",size:"xs",mt:"xs"})]})]})]})})},string:function({value:a,onChange:c,prop:d,...e}){return(0,b.jsx)(a2,{value:a,onChange:a=>c(a.currentTarget.value),label:bS(d),placeholder:"Enter prop value",...e})},select:function({value:a,onChange:c,prop:d,data:e,...f}){return(0,b.jsx)(cW,{value:a,onChange:a=>c(a.currentTarget.value),label:bS(d),data:b5(e),...f})},size:function({value:a,onChange:c,prop:d,...e}){let f=de.find(b=>b.label===a).value;return(0,b.jsx)(a_.Wrapper,{labelElement:"div",label:bS(d),...e,children:(0,b.jsx)(dd,{value:f,onChange:a=>c(de.find(b=>b.value===a).label),label:a=>de.find(b=>b.value===a).label,step:25,marks:de,styles:{markLabel:{display:"none"}},thumbLabel:"Size"})})},number:function({value:a,onChange:c,prop:d,step:e,min:f,max:g,...h}){return(0,b.jsx)(a_.Wrapper,{labelElement:"div",label:bS(d),...h,children:(0,b.jsx)(dd,{value:a,onChange:c,step:e,min:f,max:g,thumbLabel:"Size"})})}};function di({code:a,controls:c,children:e,centered:f,maxWidth:g,minHeight:h,withPadding:i,dimmed:j,striped:k,overflow:l}){let m=c.reduce((a,b)=>(a[b.prop]=b.initialValue,a),{}),[n,o]=(0,d.useState)(m),p=c.map(a=>{let c=dh[a.type],{initialValue:d,libraryValue:e,...f}=a;return(0,b.jsx)(c,{value:n[a.prop],onChange:b=>{let c;return c=a.prop,o(a=>({...a,[c]:b}))},...f},a.prop)});return(0,b.jsxs)(bD,{children:[(0,b.jsx)(bG,{controls:p,centered:f,withPadding:i,maxWidth:g,minHeight:h,dimmed:j,striped:k,overflow:l,withGrid:!0,children:(0,d.cloneElement)(e,n)}),(0,b.jsx)(bC,{code:function({code:a,controls:b,state:c}){if("string"==typeof a||"function"==typeof a)return[{fileName:"Demo.tsx",language:"tsx",code:dg({code:a,controls:b,state:c})}];if(Array.isArray(a))return a.map(a=>({fileName:a.fileName||"Demo.tsx",language:a.language||"tsx",code:dg({code:a.code,controls:b,state:c})}));throw Error("Unexpected code format in configurator")}({code:a,controls:c,state:n})})]})}function dj(a){return a?`.${a} {
+  outline: 2px solid #fe0d45;
+  outline-offset: -2px; 
+}
+`:"/*\n * Hover over selectors to apply outline styles\n *\n */"}function dk({data:a,code:c,withPadding:e,maxWidth:f,centered:g,children:h,dimmed:i,striped:j}){let[k,l]=(0,d.useState)(null),m=Object.keys(a.selectors),n=m.map(c=>(0,b.jsxs)(D.f,{className:"m_22105db1",onMouseEnter:()=>l(c),onMouseLeave:()=>l(null),children:[(0,b.jsx)(W.f,{mb:2,children:c}),(0,b.jsx)(W.f,{fz:11,c:"dimmed",children:a.selectors[c]})]},c)),o=k?` classNames={{ ${k}: classes.${k} }}`:"";return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("style",{dangerouslySetInnerHTML:{__html:dj(k)}}),(0,b.jsxs)(bD,{children:[(0,b.jsx)(bG,{withPadding:e,maxWidth:f,centered:g,controls:n,dimmed:i,striped:j,title:"Component Styles API",description:"Hover over selectors to highlight corresponding elements",children:(0,d.cloneElement)(h,{classNames:m.reduce((a,b)=>(a[b]=b,a),{})})}),(0,b.jsx)(bC,{code:[{fileName:"Demo.module.css",language:"scss",code:dj(k)},{fileName:"Demo.tsx",language:"tsx",code:c.replace("{{props}}",o)}]})]})]})}function dl({data:a,demoProps:c}){switch(a.type){case"code":return(0,b.jsx)(bE,{...a,...c,children:(0,b.jsx)(a.component,{})});case"configurator":return(0,b.jsx)(di,{...a,...c,children:(0,b.jsx)(a.component,{})});case"styles-api":return(0,b.jsx)(dk,{...a,...c,children:(0,b.jsx)(a.component,{})});default:return null}}var dm=a.i(1573),dn={root:"m_ddec01c0",icon:"m_dde7bd57",cite:"m_dde51a35"};let dp={iconSize:48},dq=(0,i.f)((a,{color:b,iconSize:c,radius:d,textWrap:e})=>{let f=(0,Q.f)({color:b||a.primaryColor,theme:a,colorScheme:"dark"}),g=(0,Q.f)({color:b||a.primaryColor,theme:a,colorScheme:"light"});return{root:{"--bq-bg-light":(0,dm.p)(g.value,.07),"--bq-bg-dark":(0,dm.p)(f.value,.06),"--bq-bd":(0,o.f)(b,a),"--bq-icon-size":(0,_.t)(c),"--bq-radius":(0,m.V)(d),"--bq-text-wrap":e}}}),dr=(0,j.$)(a=>{let c=(0,p.f)("Blockquote",dp,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,children:k,icon:l,iconSize:m,cite:n,textWrap:o,attributes:r,...s}=c,t=(0,q.f)({name:"Blockquote",classes:dn,props:c,className:e,style:f,classNames:d,styles:g,unstyled:i,attributes:r,vars:j,varsResolver:dq});return(0,b.jsxs)(h.f,{component:"blockquote",...t("root"),...s,children:[l&&(0,b.jsx)("span",{...t("icon"),children:l}),k,n&&(0,b.jsx)("cite",{...t("cite"),children:n})]})});dr.classes=dn,dr.varsResolver=dq,dr.displayName="@mantine/core/Blockquote";let ds=(0,J.f)("outline","info-circle","InfoCircle",[["path",{d:"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0",key:"svg-0"}],["path",{d:"M12 9h.01",key:"svg-1"}],["path",{d:"M11 12h1v4h1",key:"svg-2"}]]);var dt=a.i(25181);function du({className:a,...c}){let d=(0,C.i)();return(0,b.jsx)(dr,{className:(0,av.f)(dt.default.root,a),icon:(0,b.jsx)(ds,{className:dt.default.icon}),radius:"md",__vars:{"--docs-bq-code-bg-light":(0,dm.p)(d.colors.blue[6],.2),"--docs-bq-code-bg-dark":(0,dm.p)(d.colors.blue[4],.2)},...c})}var dv=a.i(10674);function dw({id:a,children:c,order:d=2,...e}){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("div",{id:a,"data-heading":c,"data-order":d,className:dv.default.titleOffset}),(0,b.jsx)(a3.f,{order:d,className:dv.default.title,...e,children:(0,b.jsx)("a",{className:(0,av.f)(dv.default.titleLink,"mantine-focus-auto"),href:`#${a}`,children:c})})]})}let dx=a=>c=>(0,b.jsx)(dw,{order:a,...c});function dy({children:a}){let c;return(0,b.jsx)(bu,{className:dv.default.code,code:a.props.children,language:(c=(a.props.className||"").match(/language-(?<lang>.*)/))&&c.groups&&c.groups.lang?c.groups.lang:"tsx"})}function dz(a){return(0,b.jsx)("p",{className:dv.default.paragraph,...a})}function dA(a){return(0,b.jsx)("ul",{className:dv.default.ul,...a})}function dB(a){return(0,b.jsx)("li",{className:dv.default.li,...a})}function dC({href:a,...c}){return(0,b.jsx)(at.f,{className:dv.default.link,href:a,...c})}function dD(a){return{img:bv.f,ul:dA,li:dB,p:dz,a:dC,code:bf,blockquote:du,h1:dx(1),h2:dx(2),h3:dx(3),h4:dx(4),h5:dx(5),h6:dx(6),pre:dy,Demo:dl,...a}}function dE({components:a,data:c,componentPrefix:d}){let e=a.map(a=>(0,b.jsx)("div",{className:bb.default.group,children:(0,b.jsx)(bc,{component:a,componentPrefix:d,data:c[a]})},a));return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)("div",{className:bb.default.groupsHeader,children:[(0,b.jsx)(dw,{style:{marginTop:0},children:"Styles API"}),(0,b.jsxs)(dz,{style:{marginTop:0},children:[(0,b.jsx)(bf,{children:a[0]})," component supports"," ",(0,b.jsx)(dC,{href:"https://mantine.dev/styles/styles-api",target:"_blank",children:"Styles API"}),". With Styles API, you can customize styles of any inner element. Follow"," ",(0,b.jsx)(dC,{href:"https://mantine.dev/styles/styles-api",target:"_blank",children:"the documentation"})," ","to learn how to use CSS modules, CSS variables and inline styles to get full control over component styles."]})]}),e]})}let dF=(0,j.$)(a=>{let{w:c,h:d,miw:e,mih:f,...g}=(0,p.f)("Space",null,a);return(0,b.jsx)(h.f,{...g,w:c,miw:e??c,h:d,mih:f??d})});dF.displayName="@mantine/core/Space";var dG=a.i(56425);function dH(a,b=0){return 0===a.length?-1:a.reduce((a,c,d)=>Math.abs(a.position-b)<Math.abs(c.y-b)?a:{index:d,position:c.y},{index:0,position:a[0].y}).index}function dI(a){return Number(a.tagName[1])}function dJ(a){return a.textContent||""}var dK=a.i(67275);function dL({withTabs:a}){let c=(0,O.useRouter)(),e=function({selector:a="h1, h2, h3, h4, h5, h6",getDepth:b=dI,getValue:c=dJ,offset:e=0,scrollHost:f}={}){let[g,h]=(0,d.useState)(-1),[i,j]=(0,d.useState)(!1),[k,l]=(0,d.useState)([]),m=(0,d.useRef)([]),n=(0,d.useEffectEvent)(()=>{h(dH(m.current.map(a=>a.getNode().getBoundingClientRect()),e))}),o=()=>{let d=function(a,b,c,d){let e=[];for(let f=0;f<a.length;f+=1){let g=a[f];e.push({depth:b(g),value:c(g),id:g.id||(0,dG.f)(),getNode:()=>(function(a,b,c){if(a.isConnected)return a;let d=a.id?document.getElementById(a.id):null;return d||document.querySelectorAll(b)[c]||a})(g,d,f)})}return e}(Array.from(document.querySelectorAll(a)),b,c,a);m.current=d,j(!0),l(d),h(dH(d.map(a=>a.getNode().getBoundingClientRect()),e))};return(0,d.useEffect)(()=>{o();let a=f?"current"in f?f.current||window:f:window;return a.addEventListener("scroll",n),()=>a.removeEventListener("scroll",n)},[f,a,e]),{reinitialize:o,active:g,initialized:i,data:k}}({selector:"#mdx [data-heading]",getDepth:a=>Number(a.getAttribute("data-order")),getValue:a=>a.getAttribute("data-heading")||""}),f=e.data.filter(a=>a.depth>1);if(0===f.length)return null;let g=f.map((a,d)=>(0,b.jsx)(W.f,{component:"a",className:dK.default.link,mod:{active:e.active===d},href:`#${a.id}`,__vars:{"--toc-link-offset":`${a.depth-1}`},onClick:b=>{b.preventDefault(),c.replace(`${c.pathname}#${a.id}`)},children:a.value},a.id));return(0,b.jsx)(h.f,{component:"nav",mod:{"with-tabs":a},className:dK.default.wrapper,children:(0,b.jsx)("div",{className:dK.default.inner,children:(0,b.jsxs)("div",{children:[(0,b.jsx)(W.f,{className:dK.default.title,children:"Table of contents"}),(0,b.jsxs)(am.f.Autosize,{mah:"calc(100vh - 172px)",type:"never",children:[(0,b.jsx)("div",{className:dK.default.items,children:g}),(0,b.jsx)(dF,{h:"xl"})]})]})})})}var dM=a.i(62248);let dN=["docs","props","styles-api","migrations"];function dO({children:a,docgen:e,componentsProps:f,componentsStyles:g,stylesApiData:h,componentPrefix:i,migrations:j}){let k=(0,O.useRouter)(),[l,m]=(0,d.useState)("docs"),n=Array.isArray(f),o=Array.isArray(g),p=!!j;return((0,d.useEffect)(()=>{let a=new URLSearchParams(window.location.search).get("t");m(a&&dN.includes(a)?a:"docs")},[]),n||o)?(0,b.jsxs)(I,{variant:"pills",value:l,classNames:{root:dM.default.root,list:dM.default.tabsList,tab:dM.default.tab},keepMounted:!1,radius:"md",onChange:a=>{k.replace("docs"===a?k.pathname:`${k.pathname}?t=${a}`),m(a)},children:[(0,b.jsx)("div",{className:dM.default.tabsWrapper,children:(0,b.jsx)(c.f,{size:"lg",children:(0,b.jsxs)(I.List,{children:[(0,b.jsx)(I.Tab,{value:"docs",children:(0,b.jsxs)("div",{className:dM.default.tabInner,children:[(0,b.jsx)(N,{size:20,stroke:1.5,className:dM.default.tabIcon}),"Documentation"]})}),n&&(0,b.jsx)(I.Tab,{value:"props",children:(0,b.jsxs)("div",{className:dM.default.tabInner,children:[(0,b.jsx)(M,{size:20,stroke:1.5,className:dM.default.tabIcon}),"Props"]})}),o&&(0,b.jsx)(I.Tab,{value:"styles-api",children:(0,b.jsxs)("div",{className:dM.default.tabInner,children:[(0,b.jsx)(K,{size:20,stroke:1.5,className:dM.default.tabIcon}),"Styles API"]})}),p&&(0,b.jsx)(I.Tab,{value:"migrations",children:(0,b.jsxs)("div",{className:dM.default.tabInner,children:[(0,b.jsx)(L,{size:20,stroke:1.5,className:dM.default.tabIcon}),"Upgrade guide"]})})]})})}),(0,b.jsxs)(c.f,{size:"lg",children:[(0,b.jsx)(I.Panel,{value:"docs",children:(0,b.jsxs)("div",{className:dM.default.tabContent,"data-main":!0,children:[(0,b.jsx)("div",{className:dM.default.main,id:"mdx",children:a}),(0,b.jsx)("div",{className:dM.default.tableOfContents,children:(0,b.jsx)(dL,{withTabs:!0})})]})}),(0,b.jsx)(I.Panel,{value:"props",children:(0,b.jsx)("div",{className:dM.default.tabContent,"data-secondary":!0,children:(0,b.jsx)(a7,{components:f,componentPrefix:i,data:e})})}),(0,b.jsx)(I.Panel,{value:"styles-api",children:(0,b.jsx)("div",{className:dM.default.tabContent,"data-secondary":!0,children:h&&(0,b.jsx)(dE,{data:h,components:g,componentPrefix:i})})}),p&&(0,b.jsx)(I.Panel,{value:"migrations",children:(0,b.jsxs)("div",{className:dM.default.tabContent,"data-main":!0,"data-migrations":!0,children:[(0,b.jsx)("div",{className:dM.default.main,id:"mdx",children:j}),(0,b.jsx)("div",{className:dM.default.tableOfContents,children:(0,b.jsx)(dL,{withTabs:!0})})]})})]})]}):null}var dP=a.i(35629),dQ=a.i(5378);function dR({size:a,style:c,...d}){return(0,b.jsxs)(h.f,{component:"svg",...d,preserveAspectRatio:"xMidYMid",viewBox:"0 0 256 256",xmlns:"http://www.w3.org/2000/svg",style:[{width:(0,_.t)(a),height:(0,_.t)(a)},c],children:[(0,b.jsx)("path",{d:"M0 256V0h256v256z",fill:"#C12127"}),(0,b.jsx)("path",{d:"M48 48h160v160h-32V80h-48v128H48z",fill:"#FFF"})]})}let dS=(0,J.f)("outline","edit","Edit",[["path",{d:"M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1",key:"svg-0"}],["path",{d:"M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415",key:"svg-1"}],["path",{d:"M16 5l3 3",key:"svg-2"}]]);var dT=a.i(72316);let dU=(0,J.f)("outline","license","License",[["path",{d:"M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11",key:"svg-0"}],["path",{d:"M9 7l4 0",key:"svg-1"}],["path",{d:"M9 11l4 0",key:"svg-2"}]]),dV=(0,J.f)("outline","package","Package",[["path",{d:"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5",key:"svg-0"}],["path",{d:"M12 12l8 -4.5",key:"svg-1"}],["path",{d:"M12 12l0 9",key:"svg-2"}],["path",{d:"M12 12l-8 -4.5",key:"svg-3"}],["path",{d:"M16 5.25l-8 4.5",key:"svg-4"}]]),dW=(0,J.f)("outline","user-code","UserCode",[["path",{d:"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0",key:"svg-0"}],["path",{d:"M6 21v-2a4 4 0 0 1 4 -4h3.5",key:"svg-1"}],["path",{d:"M20 21l2 -2l-2 -2",key:"svg-2"}],["path",{d:"M17 17l-2 2l2 2",key:"svg-3"}]]),dX=(0,J.f)("outline","versions","Versions",[["path",{d:"M10 7a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -10",key:"svg-0"}],["path",{d:"M7 7l0 10",key:"svg-1"}],["path",{d:"M4 8l0 8",key:"svg-2"}]]);var dY=a.i(58966),dZ=a.i(86156);function d$({label:a,icon:c,children:d,link:e}){let f=e?.startsWith("#")??!1,g=e?(0,b.jsxs)("a",{href:e,target:f?void 0:"_blank",rel:f?void 0:"noreferrer",onClick:f?a=>{e&&(a.preventDefault(),document.querySelector(e)?.scrollIntoView({behavior:"smooth"}))}:void 0,className:dZ.default.body,children:[(0,b.jsx)("div",{className:dZ.default.icon,children:c}),(0,b.jsx)("div",{className:dZ.default.content,children:d})]}):(0,b.jsxs)("div",{className:dZ.default.body,children:[(0,b.jsx)("div",{className:dZ.default.icon,children:c}),(0,b.jsx)("div",{className:dZ.default.content,children:d})]});return(0,b.jsxs)("div",{className:dZ.default.root,children:[(0,b.jsx)("div",{className:dZ.default.label,children:a}),g]})}var d_=a.i(4469);function d0({data:a}){return(0,b.jsx)("header",{className:d_.default.root,children:(0,b.jsxs)(c.f,{size:"lg",children:[(0,b.jsx)(a3.f,{className:d_.default.title,children:a.packageName}),(0,b.jsx)(W.f,{className:d_.default.description,children:a.packageDescription}),(0,b.jsxs)("div",{className:d_.default.links,children:[(0,b.jsx)(d$,{label:"Version",icon:(0,b.jsx)(dX,{size:18,stroke:1.5}),children:(0,b.jsxs)(dP.f,{children:["v",dY.default.version]})}),(0,b.jsx)(d$,{label:"Changelog",icon:(0,b.jsx)(dQ.f,{size:16}),link:`${a.repositoryUrl}/releases/tag/${dY.default.version}`,children:"View the Changelog"}),(0,b.jsx)(d$,{label:"Source",icon:(0,b.jsx)(dQ.f,{size:16}),link:a.repositoryUrl,children:"View source code"}),(0,b.jsx)(d$,{label:"Package",icon:(0,b.jsx)(dR,{size:16}),link:`https://npmjs.com/package/${a.packageName}`,children:a.packageName}),(0,b.jsx)(d$,{label:"See More",icon:(0,b.jsx)(dV,{size:16}),link:"https://mantine-extensions.vercel.app/",children:"Mantine Extensions"}),(0,b.jsx)(d$,{label:"Docs",icon:(0,b.jsx)(dS,{size:18,stroke:1.5}),link:a.mdxFileUrl,children:"Edit this page"}),(0,b.jsxs)(d$,{label:"Built by",icon:(0,b.jsx)(dW,{size:18,stroke:1.5}),link:`https://github.com/${a.author.githubUsername}`,children:[a.author.name," ",(0,b.jsxs)(W.f,{span:!0,c:"dimmed",inherit:!0,children:["(@",a.author.githubUsername,")"]})]}),(0,b.jsx)(d$,{label:"License",icon:(0,b.jsx)(dU,{size:18,stroke:1.5}),link:a.licenseUrl,children:"MIT"}),(0,b.jsx)(d$,{label:"Support",icon:(0,b.jsx)(dT.f,{color:"red",size:18,stroke:1.5}),link:"#sponsors",children:"Become a sponsor"})]})]})})}a.i(87090);var d1=a.i(75842),d2=a.i(86233),d3=a.i(79826),d4=a.i(50461),d5=a.i(67324),d6=a.i(93299);function d7(a){try{return a&&JSON.parse(a)}catch{return a}}function d8(a){return{getItem:b=>{try{return window[a].getItem(b)}catch(a){return console.warn("use-local-storage: Failed to get value from storage, localStorage is blocked"),null}},setItem:(b,c)=>{try{window[a].setItem(b,c)}catch(a){console.warn("use-local-storage: Failed to set value to storage, localStorage is blocked")}},removeItem:b=>{try{window[a].removeItem(b)}catch(a){console.warn("use-local-storage: Failed to remove value from storage, localStorage is blocked")}}}}function d9({size:a,style:c,...d}){return(0,b.jsxs)(h.f,{component:"svg",xmlns:"http://www.w3.org/2000/svg",preserveAspectRatio:"xMidYMid",viewBox:"0 0 256 256",style:[{width:(0,_.t)(a),height:(0,_.t)(a)},c],...d,children:[(0,b.jsx)("path",{fill:"#368FB9",d:"M128 0C57.328 0 0 57.328 0 128s57.328 128 128 128 128-57.328 128-128S198.672 0 128 0"}),(0,b.jsx)("path",{fill:"#FFF",d:"M203.317 174.06c-7.907 1.878-11.91 3.608-21.695 9.983-15.271 9.884-31.976 14.48-31.976 14.48s-1.383 2.076-5.387 3.015c-6.918 1.68-32.963 3.114-35.335 3.163-6.376.05-10.28-1.63-11.367-4.25-3.311-7.907 4.744-11.367 4.744-11.367s-1.779-1.087-2.817-2.076c-.939-.939-1.927-2.816-2.224-2.125-1.235 3.015-1.878 10.379-5.189 13.69-4.547 4.596-13.146 3.064-18.236.395-5.585-2.965.395-9.933.395-9.933s-3.015 1.779-5.436-1.878c-2.175-3.36-4.2-9.094-3.657-16.16.593-8.056 9.587-15.865 9.587-15.865s-1.581-11.91 3.608-24.117c4.695-11.12 17.347-20.065 17.347-20.065s-10.626-11.762-6.672-22.338c2.57-6.92 3.608-6.87 4.448-7.166 2.965-1.137 5.831-2.373 7.957-4.695 10.625-11.466 24.166-9.292 24.166-9.292s6.425-19.52 12.356-15.715c1.828 1.186 8.401 15.814 8.401 15.814s7.018-4.102 7.809-2.57c4.25 8.254 4.744 24.019 2.866 33.607-3.163 15.814-11.07 24.315-14.233 29.652-.741 1.236 8.5 5.14 14.332 21.3 5.387 14.777.593 27.182 1.433 28.566.148.247.198.346.198.346s6.177.494 18.582-7.166c6.622-4.102 14.48-8.698 23.425-8.797 8.65-.149 9.094 9.983 2.57 11.564zm11.763-7.265c-.89-7.017-6.82-11.86-14.431-11.762-11.367.148-20.905 6.03-27.231 9.934-2.471 1.532-4.596 2.669-6.425 3.509.395-5.733.05-13.245-2.916-21.498-3.608-9.885-8.45-15.963-11.91-19.472 4.003-5.832 9.489-14.332 12.058-27.478 2.224-11.219 1.533-28.664-3.558-38.45-1.038-1.976-2.767-3.41-4.942-4.003-.89-.247-2.57-.741-5.881.198-4.991-10.329-6.721-11.416-8.056-12.306-2.767-1.779-6.029-2.174-9.093-1.038-4.102 1.483-7.61 5.437-10.922 12.454a51.47 51.47 0 00-1.334 3.015c-6.277.445-16.161 2.718-24.513 11.762-1.038 1.137-3.064 1.977-5.19 2.768h.05c-4.349 1.532-6.326 5.09-8.747 11.515-3.361 8.994.098 17.84 3.508 23.574-4.645 4.151-10.823 10.773-14.084 18.532-4.053 9.588-4.498 18.978-4.35 24.068-3.459 3.658-8.796 10.527-9.39 18.237-.79 10.773 3.114 18.088 4.844 20.756.494.791 1.038 1.434 1.63 2.076-.197 1.334-.246 2.768.05 4.25.643 3.46 2.817 6.277 6.128 8.056 6.524 3.46 15.617 4.942 22.635 1.433 2.52 2.669 7.117 5.239 15.469 5.239h.494c2.125 0 29.109-1.433 36.967-3.36 3.509-.841 5.93-2.324 7.512-3.658 5.04-1.582 18.977-6.326 32.123-14.826 9.291-6.03 12.504-7.315 19.423-8.995 6.72-1.63 10.922-7.759 10.082-14.53z"})]})}!function(a){let{getItem:b}=d8(a)}("localStorage");var ea=a.i(29801);function eb({yarnScript:a,npmScript:c}){var e;let[f,g]=(e={key:"script-tab-value",defaultValue:"yarn"},(function(a,b){let c="localStorage"===a?"mantine-local-storage":"mantine-session-storage",{getItem:e,setItem:f,removeItem:g}=d8(a);return function({key:h,defaultValue:i,getInitialValueInEffect:j=!0,sync:k=!0,deserialize:l=d7,serialize:m=a=>(function(a,b="use-local-storage"){try{return JSON.stringify(a)}catch(a){throw Error(`@mantine/hooks ${b}: Failed to serialize the value`)}})(a,b)}){let n=(0,d.useMemo)(()=>({current:m}),[h]);(0,d.useInsertionEffect)(()=>{n.current=m},[m,n]);let o=(0,d.useCallback)(b=>{let c;try{c="u"<typeof window||!(a in window)||null===window[a]||!!b}catch(a){c=!0}if(c)return i;let d=e(h);return null!==d?l(d):i},[h,i,l]),[p,q]=(0,d.useState)(()=>o(j)),r=(0,d.useCallback)(a=>{a instanceof Function?q(b=>{let d=a(b);return f(h,n.current(d)),queueMicrotask(()=>{window.dispatchEvent(new CustomEvent(c,{detail:{key:h,value:d}}))}),d}):(f(h,n.current(a)),window.dispatchEvent(new CustomEvent(c,{detail:{key:h,value:a}})),q(a))},[h]),s=(0,d.useCallback)(()=>{g(h),q(i),window.dispatchEvent(new CustomEvent(c,{detail:{key:h,value:i}}))},[h,i]);return(0,d6.f)("storage",b=>{k&&b.storageArea===window[a]&&b.key===h&&q(l(b.newValue??void 0))}),(0,d6.f)(c,a=>{k&&a.detail.key===h&&q(a.detail.value)}),(0,d.useEffect)(()=>{void 0!==i&&void 0===p&&r(i)},[i,p,r]),(0,d.useEffect)(()=>{let a=o();void 0!==a?r(a):q(a)},[h]),[void 0===p?i:p,r,s]}})("localStorage","use-local-storage")(e));return(0,b.jsxs)(I,{value:f,onChange:a=>g(a),variant:"pills",classNames:ea.default,children:[(0,b.jsxs)(I.List,{children:[(0,b.jsx)(I.Tab,{value:"yarn",children:(0,b.jsxs)(cc.f,{gap:5,children:[(0,b.jsx)(d9,{className:ea.default.icon,size:16}),(0,b.jsx)("span",{children:"yarn"})]})}),(0,b.jsx)(I.Tab,{value:"npm",children:(0,b.jsxs)(cc.f,{gap:5,children:[(0,b.jsx)(dR,{className:ea.default.icon,size:16}),(0,b.jsx)("span",{children:"npm"})]})})]}),(0,b.jsx)(I.Panel,{value:"yarn",children:(0,b.jsx)(bu,{className:ea.default.code,code:a,language:"bash","data-without-radius":!0})}),(0,b.jsx)(I.Panel,{value:"npm",children:(0,b.jsx)(bu,{className:ea.default.code,code:c,language:"bash"})})]})}function ec({packages:a,dev:c}){return(0,b.jsx)(eb,{yarnScript:`yarn add ${c?"--dev ":""}${a}`,npmScript:`npm install ${c?"--save-dev ":""}${a}`})}let ed=(0,J.f)("outline","check","Check",[["path",{d:"M5 12l5 5l10 -10",key:"svg-0"}]]),ee=(0,J.f)("outline","external-link","ExternalLink",[["path",{d:"M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6",key:"svg-0"}],["path",{d:"M11 13l9 -9",key:"svg-1"}],["path",{d:"M15 4h5v5",key:"svg-2"}]]),ef=(0,J.f)("outline","x","X",[["path",{d:"M18 6l-12 12",key:"svg-0"}],["path",{d:"M6 6l12 12",key:"svg-1"}]]);a.i(22661);var eg=a.i(25085),eh=a.i(5369),ei=a.i(18512),ej=a.i(62232),ek=a.i(55332),el=a.i(11383);let em={type:"configurator",component:function(a){let[c,{close:d,open:e}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"A simple example of the Focus Reveal component"}),(0,b.jsx)(W.f,{children:"👉 Scroll up the page to remove the focus"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:e,children:"Set the Focus to the below component"})}),(0,b.jsx)(ei.f,{my:256}),(0,b.jsxs)(cc.f,{justify:"center",children:[(0,b.jsx)(el.g,{testimonial:0}),(0,b.jsx)(eg.f.FocusReveal,{focused:c,...a,onBlur:d,children:(0,b.jsx)(el.g,{testimonial:1})})]})]})},code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour, type OnboardingTourFocusRevealProps} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>A simple example of the Focus Reveal component</Title>
+      <Text>👉 Scroll up the page to remove the focus</Text>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={256} />
+
+      <Group justify="center">
+        <Testimonials testimonial={0} />
+        <OnboardingTour.FocusReveal focused={focused} {{props}} onBlur={close}>
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+    </Stack>
+  );
+}
+`,language:"tsx"}],controls:[{prop:"withReveal",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"withOverlay",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"focusedMode",type:"select",initialValue:"none",libraryValue:"none",data:[{label:"None",value:"none"},{label:"Pulse",value:"pulse"},{label:"Glow",value:"glow"},{label:"Border",value:"border"},{label:"Elastic",value:"elastic"},{label:"Glow Blue",value:"glow-blue"},{label:"Glow Green",value:"glow-green"},{label:"Glow Red",value:"glow-red"},{label:"Rotate",value:"rotate"},{label:"Scale",value:"scale"},{label:"Shake",value:"shake"},{label:"Zoom",value:"zoom"}]}]};var en=a.i(66911);let eo={type:"code",component:function(){let[a,c]=(0,d.useState)(-1);return(0,en.f)(a>=0?[["ArrowRight",()=>c(a+1<3?a+1:0)],["ArrowLeft",()=>c(a-1>=0?a-1:2)]]:[]),(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:1,children:"Cycle Example"}),(0,b.jsx)(W.f,{fs:"italic",children:"Use the arrow keys to cycle through the testimonials"}),(0,b.jsx)(d5.f,{onClick:()=>c(0),children:"Start"}),(0,b.jsx)(cc.f,{justify:"center",children:el.o.map((d,e)=>e<3&&(0,b.jsx)(eg.f.FocusReveal,{focused:a===e,transitionProps:{duration:0,exitDuration:0},onBlur:()=>c(-1),focusedMode:"zoom",children:(0,b.jsx)(el.g,{testimonial:0,children:(0,b.jsx)(cc.f,{justify:"center",children:(0,b.jsx)(d5.f,{size:"xs",variant:"gradient",onClick:()=>c(e+1<3?e+1:0),children:"Next"})})},`box-${e}`)},`focus-reveal-${e}`))})]})},code:`
+import { useState } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Stack, Text, Title } from '@mantine/core';
+import { useHotkeys } from '@mantine/hooks';
+
+function Demo() {
+  const [focusIndex, setFocusIndex] = useState(-1);
+  const MAX_TESTIMONIALS = 3;
+
+  // Listen to the arrows only while cycling: a registered hotkey calls preventDefault on every
+  // press, and would take the arrows from the rest of the page even when it has nothing to do
+  useHotkeys(
+    focusIndex >= 0
+      ? [
+          ['ArrowRight', () => setFocusIndex(focusIndex + 1 < MAX_TESTIMONIALS ? focusIndex + 1 : 0)],
+          [
+            'ArrowLeft',
+            () => setFocusIndex(focusIndex - 1 >= 0 ? focusIndex - 1 : MAX_TESTIMONIALS - 1),
+          ],
+        ]
+      : []
+  );
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={1}>Cycle Example</Title>
+      <Text fs="italic">Use the arrow keys to cycle through the testimonials</Text>
+      <Button onClick={() => setFocusIndex(0)}>Start</Button>
+
+      <Group justify="center">
+        {testimonials.map(
+          (_, index) =>
+            index < MAX_TESTIMONIALS && (
+              <OnboardingTour.FocusReveal
+                key={\`focus-reveal-$\{index}\`}
+                focused={focusIndex === index}
+                transitionProps={{ duration: 0, exitDuration: 0 }}
+                onBlur={() => setFocusIndex(-1)}
+                focusedMode="zoom"
+              >
+                <Testimonials key={\`box-$\{index}\`} testimonial={0}>
+                  <Group justify="center">
+                    <Button
+                      size="xs"
+                      variant="gradient"
+                      onClick={() => setFocusIndex(index + 1 < MAX_TESTIMONIALS ? index + 1 : 0)}
+                    >
+                      Next
+                    </Button>
+                  </Group>
+                </Testimonials>
+              </OnboardingTour.FocusReveal>
+            )
+        )}
+      </Group>
+    </Stack>
+  );
+}
+`,defaultExpanded:!1};var ep=a.i(1281);let eq={type:"code",component:function(){let[a,c]=(0,d.useState)(-1);return(0,en.f)(a>=0?[["ArrowRight",()=>c(a+1<3?a+1:0)],["ArrowLeft",()=>c(a-1>=0?a-1:2)]]:[]),(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:1,children:"Multiple components Example"}),(0,b.jsx)(W.f,{fs:"italic",children:"Use the arrow keys to cycle through the testimonials"}),(0,b.jsx)(d5.f,{onClick:()=>c(0),children:"Start"}),(0,b.jsx)(cc.f,{justify:"center",children:el.o.map((d,e)=>e<3&&(0,b.jsx)(eg.f.FocusReveal,{focused:a===e,transitionProps:{duration:0,exitDuration:0},onBlur:()=>c(-1),focusedMode:"zoom",children:(0,b.jsx)(el.g,{testimonial:0,children:(0,b.jsx)(cc.f,{justify:"center",children:(0,b.jsx)(d5.f,{size:"xs",variant:"gradient",onClick:()=>c(e+1<3?e+1:0),children:"Next"})})},`box-${e}`)},`focus-reveal-${e}`))}),a>=0&&(0,b.jsx)(eg.f.FocusReveal,{defaultFocused:!0,withReveal:!1,children:(0,b.jsx)(ep.f,{withBorder:!0,shadow:"sm",p:16,mt:32,children:(0,b.jsxs)(cc.f,{children:[(0,b.jsx)(W.f,{children:["This is the first description.","This is the second description.","This is the third description.","This is the fourth description."][a]}),(0,b.jsx)(d5.f,{size:"xs",onClick:()=>c(-1),children:"Stop"})]})})})]})},code:`
+import { useState } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { useHotkeys } from '@mantine/hooks';
+
+function Demo() {
+  const [focusIndex, setFocusIndex] = useState(-1);
+  const MAX_TESTIMONIALS = 3;
+
+  // Listen to the arrows only while cycling: a registered hotkey calls preventDefault on every
+  // press, and would take the arrows from the rest of the page even when it has nothing to do
+  useHotkeys(
+    focusIndex >= 0
+      ? [
+          ['ArrowRight', () => setFocusIndex(focusIndex + 1 < MAX_TESTIMONIALS ? focusIndex + 1 : 0)],
+          [
+            'ArrowLeft',
+            () => setFocusIndex(focusIndex - 1 >= 0 ? focusIndex - 1 : MAX_TESTIMONIALS - 1),
+          ],
+        ]
+      : []
+  );
+
+  const descriptions = [
+    'This is the first description.',
+    'This is the second description.',
+    'This is the third description.',
+    'This is the fourth description.',
+  ];
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={1}>Multiple components Example</Title>
+      <Text fs="italic">Use the arrow keys to cycle through the testimonials</Text>
+      <Button onClick={() => setFocusIndex(0)}>Start</Button>
+
+      <Group justify="center">
+        {testimonials.map(
+          (_, index) =>
+            index < MAX_TESTIMONIALS && (
+              <OnboardingTour.FocusReveal
+                key={\`focus-reveal-$\{index}\`}
+                focused={focusIndex === index}
+                transitionProps={{ duration: 0, exitDuration: 0 }}
+                onBlur={() => setFocusIndex(-1)}
+                focusedMode="zoom"
+              >
+                <Testimonials key={\`box-$\{index}\`} testimonial={0}>
+                  <Group justify="center">
+                    <Button
+                      size="xs"
+                      variant="gradient"
+                      onClick={() => setFocusIndex(index + 1 < MAX_TESTIMONIALS ? index + 1 : 0)}
+                    >
+                      Next
+                    </Button>
+                  </Group>
+                </Testimonials>
+              </OnboardingTour.FocusReveal>
+            )
+        )}
+      </Group>
+      {focusIndex >= 0 && (
+        <OnboardingTour.FocusReveal defaultFocused={true} withReveal={false}>
+          <Paper withBorder shadow="sm" p={16} mt={32}>
+            <Group>
+              <Text>{descriptions[focusIndex]}</Text>
+              <Button size="xs" onClick={() => setFocusIndex(-1)}>
+                Stop
+              </Button>
+            </Group>
+          </Paper>
+        </OnboardingTour.FocusReveal>
+      )}
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},er={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),[e,f]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Disable target interactions"}),(0,b.jsx)(eh.f,{children:(0,b.jsxs)(cc.f,{children:[(0,b.jsx)(d5.f,{onClick:c,children:"Focus the component"}),(0,b.jsx)(bQ,{label:"Disable target interactions",checked:e,onChange:()=>f.toggle()})]})}),(0,b.jsx)(ei.f,{my:100}),(0,b.jsx)(cc.f,{justify:"center",children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:d,disableTargetInteraction:e,withOverlay:!0,children:(0,b.jsxs)(ej.f,{align:"center",children:[(0,b.jsx)(el.g,{testimonial:1,withButton:!0}),(0,b.jsx)(d5.f,{children:"Click inside (will not fire when focused)"}),(0,b.jsx)(W.f,{size:"sm",c:"dimmed",children:"Interaction disabled while focused: pointer events are blocked."})]})})}),(0,b.jsx)(ei.f,{my:100})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Switch, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { open, close }] = useDisclosure(false);
+  const [disableTargetInteraction, setDisableTargetInteraction] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Disable target interactions</Title>
+
+      <Center>
+        <Group>
+          <Button onClick={open}>Focus the component</Button>
+          <Switch
+            label="Disable target interactions"
+            checked={disableTargetInteraction}
+            onChange={() => setDisableTargetInteraction.toggle()}
+          />
+        </Group>
+      </Center>
+
+      <Divider my={100} />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          disableTargetInteraction={disableTargetInteraction}
+          withOverlay
+        >
+          <Stack align="center">
+            <Testimonials testimonial={1} withButton />
+            <Button>Click inside (will not fire when focused)</Button>
+            <Text size="sm" c="dimmed">
+              Interaction disabled while focused: pointer events are blocked.
+            </Text>
+          </Stack>
+        </OnboardingTour.FocusReveal>
+      </Group>
+
+      <Divider my={100} />
+    </Stack>
+  );
+}
+`,defaultExpanded:!1};var es=a.i(92106);let et={type:"code",component:function(){let[a,{close:c,open:d}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Custom Focused Mode Example"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:d,children:"Set the Focus to the below component"})}),(0,b.jsx)(ei.f,{my:100,label:"Divider"}),(0,b.jsx)(cc.f,{justify:"center",children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:c,className:es.default.custom,children:(0,b.jsx)(el.g,{testimonial:1})})})]})},code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import classes from './CustomMode.module.css';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Custom Focused Mode Example</Title>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={100} label="Divider" />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal focused={focused} onBlur={close} className={classes.custom}>
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+    </Stack>
+  );
+}
+`,language:"tsx"},{fileName:"Custom.module.css",code:`
+.custom {
+  &[data-onboarding-tour-focus-reveal-focused='true'] {
+    border: 4px solid red;
+    transform: rotateZ(2deg);
+  }
+}
+`}],defaultExpanded:!1},eu={type:"code",component:function(){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Group Example"}),(0,b.jsx)(eh.f,{children:(0,b.jsxs)(W.f,{children:["The ",(0,b.jsx)(bf,{children:"defaultFocused"})," props is set to ",(0,b.jsx)(bf,{children:"true"}),", card below is focused by default"]})}),(0,b.jsx)(ei.f,{mb:600,label:(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(W.f,{fz:48,children:"👇"}),(0,b.jsx)(W.f,{children:"Scroll down"})]})})]}),(0,b.jsx)(eg.f.FocusReveal.Group,{focusedMode:"scale",children:(0,b.jsxs)(ej.f,{children:[(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{children:(0,b.jsx)(el.g,{testimonial:0})})}),(0,b.jsx)(ei.f,{my:200}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{children:(0,b.jsx)(el.g,{testimonial:1})})}),(0,b.jsx)(ei.f,{my:200}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{children:(0,b.jsx)(el.g,{testimonial:2})})}),(0,b.jsx)(ei.f,{my:200})]})})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
+
+function Demo() {
+  return (
+    <>
+      <Stack justify="center" align="center">
+        <Title order={4}>Group Example</Title>
+
+        <Center>
+          <Text>
+            The <Code>defaultFocused</Code> props is set to <Code>true</Code>, card below is focused
+            by default
+          </Text>
+        </Center>
+
+        <Divider mb={600}
+          label={
+            <>
+              <Text fz={48}>👇</Text>
+              <Text>Scroll down</Text>
+            </>
+          }
+        />
+      </Stack>
+
+      <OnboardingTour.FocusReveal.Group focusedMode="scale">
+        <Stack>
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={0} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={200} />
+
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={1} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={200} />
+
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={2} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={200} />
+        </Stack>
+      </OnboardingTour.FocusReveal.Group>
+    </>
+  );
+}
+`,defaultExpanded:!1},ev=["border","elastic","glow","glow-blue","glow-green","glow-red","none","pulse","rotate","scale","shake","zoom"],[ew,ex]=(0,r.f)("Combobox component was not found in tree");function ey({onMouseDown:a,onClick:c,onClear:d,...e}){return(0,b.jsx)(a_.ClearButton,{tabIndex:-1,"aria-hidden":!0,...e,onMouseDown:b=>{b.preventDefault(),a?.(b)},onClick:a=>{d(),c?.(a)}})}ey.displayName="@mantine/core/ComboboxClearButton";let ez=(0,j.$)(a=>{let{classNames:c,styles:d,className:e,style:f,hidden:g,...h}=(0,p.f)("ComboboxDropdown",null,a),i=ex();return(0,b.jsx)(cd.f.Dropdown,{...h,role:"presentation","data-hidden":g||void 0,"data-floating-height":i.floatingHeight||void 0,...i.getStyles("dropdown",{className:e,style:f,classNames:c,styles:d})})});ez.classes=cP,ez.displayName="@mantine/core/ComboboxDropdown";var eA=a.i(84126);let eB={refProp:"ref"},eC=(0,j.$)(a=>{let{children:c,refProp:d,ref:e}=(0,p.f)("ComboboxDropdownTarget",eB,a);if(ex(),!(0,eA.f)(c))throw Error("Combobox.DropdownTarget component children should be an element or a component that accepts ref. Fragments, strings, numbers and other primitive values are not supported");return(0,b.jsx)(cd.f.Target,{ref:e,refProp:d,children:c})});eC.displayName="@mantine/core/ComboboxDropdownTarget";let eD=(0,j.$)(a=>{let{classNames:c,className:d,style:e,styles:f,vars:g,...i}=(0,p.f)("ComboboxEmpty",null,a),j=ex();return(0,b.jsx)(h.f,{...j.getStyles("empty",{className:d,classNames:c,styles:f,style:e}),...i})});eD.classes=cP,eD.displayName="@mantine/core/ComboboxEmpty";var eE=a.i(86364),eF=a.i(95357);function eG({onKeyDown:a,onClick:b,withKeyboardNavigation:c,withAriaAttributes:e,withExpandedAttribute:f,targetType:g,autoComplete:h}){let i=ex(),[j,k]=(0,d.useState)(null);return{...e?{...f?{role:"combobox"}:{},"aria-haspopup":"listbox","aria-expanded":f?!!(i.store.listId&&i.store.dropdownOpened):void 0,"aria-controls":i.store.dropdownOpened&&i.store.listId?i.store.listId:void 0,"aria-activedescendant":i.store.dropdownOpened&&j||void 0,autoComplete:h,"data-expanded":i.store.dropdownOpened||void 0,"data-mantine-stop-propagation":i.store.dropdownOpened||void 0}:{},onKeyDown:b=>{if((a?.(b),!i.readOnly&&c)&&!b.nativeEvent.isComposing){if("ArrowDown"===b.nativeEvent.code&&(b.preventDefault(),i.store.dropdownOpened?k(i.store.selectNextOption()):(i.store.openDropdown("keyboard"),k(i.store.selectActiveOption()),i.store.updateSelectedOptionIndex("selected",{scrollIntoView:!0}))),"ArrowUp"===b.nativeEvent.code&&(b.preventDefault(),i.store.dropdownOpened?k(i.store.selectPreviousOption()):(i.store.openDropdown("keyboard"),k(i.store.selectActiveOption()),i.store.updateSelectedOptionIndex("selected",{scrollIntoView:!0}))),"Enter"===b.nativeEvent.code||"NumpadEnter"===b.nativeEvent.code){if(229===b.nativeEvent.keyCode)return;let a=i.store.getSelectedOptionIndex();i.store.dropdownOpened&&-1!==a?(b.preventDefault(),i.store.clickSelectedOption()):"button"===g&&(b.preventDefault(),i.store.openDropdown("keyboard"))}"Escape"===b.key&&i.store.closeDropdown("keyboard"),"Space"===b.nativeEvent.code&&"button"===g&&(b.preventDefault(),i.store.toggleDropdown("keyboard"))}},onClick:a=>{"button"===g&&a.currentTarget.focus(),b?.(a)}}}let eH={refProp:"ref",targetType:"input",withKeyboardNavigation:!0,withAriaAttributes:!0,withExpandedAttribute:!1,autoComplete:"off"},eI=(0,j.$)(a=>{let{children:b,refProp:c,withKeyboardNavigation:e,withAriaAttributes:f,withExpandedAttribute:g,targetType:h,autoComplete:i,ref:j,...k}=(0,p.f)("ComboboxEventsTarget",eH,a),l=(0,eF.f)(b);if(!l)throw Error("Combobox.EventsTarget component children should be an element or a component that accepts ref. Fragments, strings, numbers and other primitive values are not supported");let m=ex(),n=eG({targetType:h,withAriaAttributes:f,withKeyboardNavigation:e,withExpandedAttribute:g,onKeyDown:l.props.onKeyDown,onClick:l.props.onClick,autoComplete:i});return(0,d.cloneElement)(l,{...n,...k,[c]:(0,bT.L)(j,m.store.targetRef,(0,eE.f)(l))})});eI.displayName="@mantine/core/ComboboxEventsTarget";let eJ=(0,j.$)(a=>{let{classNames:c,className:d,style:e,styles:f,vars:g,...i}=(0,p.f)("ComboboxFooter",null,a),j=ex();return(0,b.jsx)(h.f,{...j.getStyles("footer",{className:d,classNames:c,style:e,styles:f}),...i,onMouseDown:a=>{a.preventDefault()}})});eJ.classes=cP,eJ.displayName="@mantine/core/ComboboxFooter";let eK=(0,j.$)(a=>{let{classNames:c,className:d,style:e,styles:g,vars:i,children:j,label:k,id:l,...m}=(0,p.f)("ComboboxGroup",null,a),n=ex(),o=(0,f.f)(l),q=null!=k&&!1!==k&&""!==k;return(0,b.jsxs)(h.f,{role:"group","aria-labelledby":q?o:void 0,...n.getStyles("group",{className:d,classNames:c,style:e,styles:g}),...m,children:[q&&(0,b.jsx)("div",{id:o,...n.getStyles("groupLabel",{classNames:c,styles:g}),children:k}),j]})});eK.classes=cP,eK.displayName="@mantine/core/ComboboxGroup";let eL=(0,j.$)(a=>{let{classNames:c,className:d,style:e,styles:f,vars:g,...i}=(0,p.f)("ComboboxHeader",null,a),j=ex();return(0,b.jsx)(h.f,{...j.getStyles("header",{className:d,classNames:c,style:e,styles:f}),...i,onMouseDown:a=>{a.preventDefault()}})});function eM({value:a,valuesDivider:c=",",...d}){return(0,b.jsx)("input",{type:"hidden",value:Array.isArray(a)?a.join(c):null==a?"":`${a}`,...d})}eL.classes=cP,eL.displayName="@mantine/core/ComboboxHeader",eM.displayName="@mantine/core/ComboboxHiddenInput";let eN=(0,j.$)(a=>{let c=(0,p.f)("ComboboxOption",null,a),{classNames:e,className:f,style:g,styles:i,vars:j,onClick:k,id:l,active:m,onMouseDown:n,onMouseOver:o,disabled:q,selected:r,mod:s,...t}=c,u=ex(),v=(0,d.useId)();return(0,b.jsx)(h.f,{...u.getStyles("option",{className:f,classNames:e,styles:i,style:g}),"aria-disabled":q||void 0,...t,id:l||v,mod:["combobox-option",{"combobox-active":m,"combobox-disabled":q,"combobox-selected":r},s],role:"option",onClick:a=>{q?a.preventDefault():(u.onOptionSubmit?.(c.value,c),k?.(a))},onMouseDown:a=>{a.preventDefault(),n?.(a)},onMouseOver:a=>{u.resetSelectionOnOptionHover&&u.store.resetSelectedOption(),o?.(a)}})});eN.classes=cP,eN.displayName="@mantine/core/ComboboxOption";let eO=(0,j.$)(a=>{let{classNames:c,className:e,style:g,styles:i,id:j,onMouseDown:k,labelledBy:l,...m}=(0,p.f)("ComboboxOptions",null,a),n=ex(),o=(0,f.f)(j);return(0,d.useEffect)(()=>{n.store.setListId(o)},[o]),(0,b.jsx)(h.f,{...n.getStyles("options",{className:e,style:g,classNames:c,styles:i}),...m,id:o,role:"listbox","aria-labelledby":l,onMouseDown:a=>{a.preventDefault(),k?.(a)}})});eO.classes=cP,eO.displayName="@mantine/core/ComboboxOptions";let eP={withAriaAttributes:!0,withKeyboardNavigation:!0},eQ=(0,j.$)(a=>{let{classNames:c,styles:d,unstyled:e,vars:f,withAriaAttributes:g,onKeyDown:h,onClick:i,withKeyboardNavigation:j,size:k,ref:l,...m}=(0,p.f)("ComboboxSearch",eP,a),n=ex(),o=n.getStyles("search"),q=eG({targetType:"input",withAriaAttributes:g,withKeyboardNavigation:j,withExpandedAttribute:!1,onKeyDown:h,onClick:i,autoComplete:"off"});return(0,b.jsx)(a_,{ref:(0,bT.L)(l,n.store.searchRef),classNames:[{input:o.className},c],styles:[{input:o.style},d],size:k||n.size,...q,...m,__staticSelector:"Combobox"})});eQ.classes=cP,eQ.displayName="@mantine/core/ComboboxSearch";let eR={refProp:"ref",targetType:"input",withKeyboardNavigation:!0,withAriaAttributes:!0,withExpandedAttribute:!1,autoComplete:"off"},eS=(0,j.$)(a=>{let{children:c,refProp:e,withKeyboardNavigation:f,withAriaAttributes:g,withExpandedAttribute:h,targetType:i,autoComplete:j,ref:k,...l}=(0,p.f)("ComboboxTarget",eR,a),m=(0,eF.f)(c);if(!m)throw Error("Combobox.Target component children should be an element or a component that accepts ref. Fragments, strings, numbers and other primitive values are not supported");let n=ex(),o=eG({targetType:i,withAriaAttributes:g,withKeyboardNavigation:f,withExpandedAttribute:h,onKeyDown:m.props.onKeyDown,onClick:m.props.onClick,autoComplete:j}),q=(0,d.cloneElement)(m,{...o,...l});return(0,b.jsx)(cd.f.Target,{refProp:e,ref:(0,bT.L)(k,n.store.targetRef),children:q})});function eT(a,b=document){let c=b.querySelector(a);if(c)return c;let d=b.querySelectorAll("*");for(let b=0;b<d.length;b+=1){let c=d[b];if(c.shadowRoot){let b=eT(a,c.shadowRoot);if(b)return b}}return null}function eU(a,b=document){let c=[],d=b.querySelectorAll(a);c.push(...Array.from(d));let e=b.querySelectorAll("*");for(let b=0;b<e.length;b+=1){let d=e[b];if(d.shadowRoot){let b=eU(a,d.shadowRoot);c.push(...b)}}return c}function eV(a){if(!a)return document;let b=a.getRootNode(),c=b.nodeType===Node.DOCUMENT_NODE,d=b.nodeType===Node.DOCUMENT_FRAGMENT_NODE&&"host"in b;return c||d?b:document}function eW({defaultOpened:a,opened:b,onOpenedChange:c,onDropdownClose:e,onDropdownOpen:f,loop:h=!0,scrollBehavior:i="instant"}={}){let[j,k]=(0,g.f)({value:b,defaultValue:a,finalValue:!1,onChange:c}),l=(0,d.useRef)(null),m=(0,d.useRef)(-1),n=(0,d.useRef)(null),o=(0,d.useRef)(null),p=(0,d.useRef)(-1),q=(0,d.useRef)(-1),r=(0,d.useRef)(-1),s=(0,d.useCallback)((a="unknown")=>{j||(k(!0),f?.(a))},[k,f,j]),t=(0,d.useCallback)((a="unknown")=>{j&&(k(!1),e?.(a))},[k,e,j]),u=(0,d.useCallback)((a="unknown")=>{j?t(a):s(a)},[t,s,j]),v=(0,d.useCallback)(()=>{let a=eV(o.current);eT(`#${l.current} [data-combobox-selected]`,a)?.removeAttribute("data-combobox-selected")},[]),w=(0,d.useCallback)(a=>{let b=eV(o.current),c=eT(`#${l.current}`,b),d=c?eU("[data-combobox-option]",c):null;if(!d)return null;let e=a>=d.length?0:a<0?d.length-1:a;return(m.current=e,d?.[e]&&!d[e].hasAttribute("data-combobox-disabled"))?(v(),d[e].setAttribute("data-combobox-selected","true"),d[e].scrollIntoView({block:"nearest",behavior:i}),d[e].id):null},[i,v]),x=(0,d.useCallback)(()=>{let a=eV(o.current),b=eT(`#${l.current} [data-combobox-active]`,a);return b?w(eU(`#${l.current} [data-combobox-option]`,a).findIndex(a=>a===b)):w(0)},[w]),y=(0,d.useCallback)(()=>{let a=eV(o.current),b=eU(`#${l.current} [data-combobox-option]`,a);return w(function(a,b,c){for(let c=a+1;c<b.length;c+=1)if(!b[c].hasAttribute("data-combobox-disabled"))return c;if(c){for(let a=0;a<b.length;a+=1)if(!b[a].hasAttribute("data-combobox-disabled"))return a}return a}(m.current,b,h))},[w,h]),z=(0,d.useCallback)(()=>{let a=eV(o.current),b=eU(`#${l.current} [data-combobox-option]`,a);return w(function(a,b,c){for(let c=a-1;c>=0;c-=1)if(!b[c].hasAttribute("data-combobox-disabled"))return c;if(c){for(let a=b.length-1;a>-1;a-=1)if(!b[a].hasAttribute("data-combobox-disabled"))return a}return a}(m.current,b,h))},[w,h]),A=(0,d.useCallback)(()=>{let a=eV(o.current);return w(function(a){for(let b=0;b<a.length;b+=1)if(!a[b].hasAttribute("data-combobox-disabled"))return b;return -1}(eU(`#${l.current} [data-combobox-option]`,a)))},[w]),B=(0,d.useCallback)((a="selected",b)=>{if("number"==typeof a){m.current=a;let c=eV(o.current),d=eU(`#${l.current} [data-combobox-option]`,c);b?.scrollIntoView&&d[a]?.scrollIntoView({block:"nearest",behavior:i});return}r.current=window.setTimeout(()=>{let c=eV(o.current),d=eU(`#${l.current} [data-combobox-option]`,c),e=d.findIndex(b=>b.hasAttribute(`data-combobox-${a}`));m.current=e,b?.scrollIntoView&&d[e]?.scrollIntoView({block:"nearest",behavior:i})},0)},[]),C=(0,d.useCallback)(()=>{m.current=-1,v()},[v]),D=(0,d.useCallback)(()=>{let a=eV(o.current);eU(`#${l.current} [data-combobox-option]`,a)?.[m.current]?.click()},[]),E=(0,d.useCallback)(a=>{l.current=a},[]),F=(0,d.useCallback)(()=>{p.current=window.setTimeout(()=>n.current?.focus(),0)},[]),G=(0,d.useCallback)(()=>{q.current=window.setTimeout(()=>o.current?.focus(),0)},[]),H=(0,d.useCallback)(()=>m.current,[]);return(0,d.useEffect)(()=>()=>{window.clearTimeout(p.current),window.clearTimeout(q.current),window.clearTimeout(r.current)},[]),{dropdownOpened:j,openDropdown:s,closeDropdown:t,toggleDropdown:u,selectedOptionIndex:m.current,getSelectedOptionIndex:H,selectOption:w,selectFirstOption:A,selectActiveOption:x,selectNextOption:y,selectPreviousOption:z,resetSelectedOption:C,updateSelectedOptionIndex:B,listId:l.current,setListId:E,clickSelectedOption:D,searchRef:n,focusSearchInput:F,targetRef:o,focusTarget:G}}eS.displayName="@mantine/core/ComboboxTarget";let eX={keepMounted:!0,keepMountedMode:"display-none",withinPortal:!0,resetSelectionOnOptionHover:!1,width:"target",transitionProps:{transition:"fade",duration:0},size:"sm"},eY=(0,i.f)((a,{size:b,dropdownPadding:c})=>({options:{"--combobox-option-fz":(0,m.o)(b),"--combobox-option-padding":(0,m.K)(b,"combobox-option-padding")},dropdown:{"--combobox-padding":void 0===c?void 0:(0,_.t)(c),"--combobox-option-fz":(0,m.o)(b),"--combobox-option-padding":(0,m.K)(b,"combobox-option-padding")}})),eZ=a=>{let c=(0,p.f)("Combobox",eX,a),{classNames:d,styles:e,unstyled:f,children:g,store:h,vars:i,onOptionSubmit:j,onClose:k,size:l,dropdownPadding:m,resetSelectionOnOptionHover:n,__staticSelector:o,readOnly:r,attributes:s,floatingHeight:t,middlewares:u,...v}=c,w="viewport"===t?{...u,flip:!1,size:{..."object"==typeof u?.size?u.size:{},padding:"object"==typeof u?.size&&void 0!==u.size.padding?u.size.padding:10,apply:({availableHeight:a,availableWidth:b,elements:c,...d})=>{c.floating.style.setProperty("--combobox-floating-max-height",`${a}px`);let e=u?.size;"object"==typeof e&&e.apply?e.apply({availableHeight:a,availableWidth:b,elements:c,...d}):e&&Object.assign(c.floating.style,{maxWidth:`${b}px`,maxHeight:`${a}px`})}}}:u,x=eW(),y=h||x,z=(0,q.f)({name:o||"Combobox",classes:cP,props:c,classNames:d,styles:e,unstyled:f,attributes:s,vars:i,varsResolver:eY});return(0,b.jsx)(ew,{value:{getStyles:z,store:y,onOptionSubmit:j,size:l,resetSelectionOnOptionHover:n,readOnly:r,floatingHeight:t},children:(0,b.jsx)(cd.f,{opened:y.dropdownOpened,...v,middlewares:w,onChange:a=>!a&&void(k?.(),y.closeDropdown()),withRoles:!1,unstyled:f,children:g})})};function e$(a){return"group"in a}function e_({data:a,withCheckIcon:c,withAlignedLabels:d,value:e,checkIconPosition:f,unstyled:g,renderOption:h}){if(!e$(a)){var i;let j=(i=a.value,Array.isArray(e)?e.includes(i):e===i),k=c&&(j?(0,b.jsx)(cb._,{className:cP.optionsDropdownCheckIcon}):d?(0,b.jsx)("div",{className:cP.optionsDropdownCheckPlaceholder}):null),l=(0,b.jsxs)(b.Fragment,{children:["left"===f&&k,(0,b.jsx)("span",{children:a.label}),"right"===f&&k]});return(0,b.jsx)(eZ.Option,{value:a.value,disabled:a.disabled,className:(0,av.f)({[cP.optionsDropdownOption]:!g}),"data-reverse":"right"===f||void 0,"data-checked":j||void 0,"aria-selected":j,active:j,children:"function"==typeof h?h({option:a,checked:j}):l})}let j=a.items.map(a=>(0,b.jsx)(e_,{data:a,value:e,unstyled:g,withCheckIcon:c,withAlignedLabels:d,checkIconPosition:f,renderOption:h},`${a.value}`));return(0,b.jsx)(eZ.Group,{label:a.group,children:j})}function e0({data:a,hidden:c,hiddenWhenEmpty:d,filter:e,search:f,limit:g,maxDropdownHeight:h,floatingHeight:i,withScrollArea:j=!0,filterOptions:k=!0,withCheckIcon:l=!1,withAlignedLabels:m=!1,value:n,checkIconPosition:o,nothingFoundMessage:p,unstyled:q,labelId:r,renderOption:s,scrollAreaProps:t,"aria-label":u}){let v=ex();!function a(b,c=new Set){if(Array.isArray(b))for(let d of b)if(e$(d))a(d.items,c);else{if(void 0===d.value)throw Error("[@mantine/core] Each option must have value property");if(c.has(d.value))throw Error(`[@mantine/core] Duplicate options are not supported. Option with value "${d.value}" was provided more than once`);c.add(d.value)}}(a);let w="string"==typeof f?(e||function a({options:b,search:c,limit:d}){let e=c.trim().toLowerCase(),f=[];for(let g=0;g<b.length;g+=1){let h=b[g];if(f.length===d)break;if(e$(h)){let b=a({options:h.items,search:c,limit:d-f.length});b.length>0&&f.push({group:h.group,items:b})}!e$(h)&&h.label.toLowerCase().includes(e)&&f.push(h)}return f})({options:a,search:k?f:"",limit:g??1/0}):a,x=function(a){if(0===a.length)return!0;for(let b of a)if(!("group"in b)||b.items.length>0)return!1;return!0}(w),y=w.map((a,c)=>(0,b.jsx)(e_,{data:a,withCheckIcon:l,withAlignedLabels:m,value:n,checkIconPosition:o,unstyled:q,renderOption:s},e$(a)?`group-${"string"==typeof a.group?a.group:c}`:`${a.value}`));return(0,b.jsx)(eZ.Dropdown,{hidden:c||d&&x,"data-composed":!0,children:(0,b.jsxs)(eZ.Options,{labelledBy:r,"aria-label":u,children:[j?(0,b.jsx)(am.f.Autosize,{mah:(i??v.floatingHeight)==="viewport"?"var(--combobox-floating-options-max-height)":h??220,type:"scroll",scrollbarSize:"var(--combobox-padding)",offsetScrollbars:"y",...t,children:y}):y,x&&p&&(0,b.jsx)(eZ.Empty,{children:p})]})})}eZ.extend=a=>a,eZ.classes=cP,eZ.varsResolver=eY,eZ.displayName="@mantine/core/Combobox",eZ.Target=eS,eZ.Dropdown=ez,eZ.Options=eO,eZ.Option=eN,eZ.Search=eQ,eZ.Empty=eD,eZ.Chevron=cS,eZ.Footer=eJ,eZ.Header=eL,eZ.EventsTarget=eI,eZ.DropdownTarget=eC,eZ.Group=eK,eZ.ClearButton=ey,eZ.HiddenInput=eM;let e1={size:"sm",withCheckIcon:!0,allowDeselect:!0,checkIconPosition:"left",openOnFocus:!0},e2=(0,j.b)(a=>{let c,e=(0,p.f)(["Input","InputWrapper","Select"],e1,a),{classNames:h,styles:i,unstyled:j,vars:k,dropdownOpened:l,defaultDropdownOpened:m,onDropdownClose:n,onDropdownOpen:o,onFocus:q,onBlur:r,onClick:s,onChange:t,data:u,value:v,defaultValue:w,selectFirstOptionOnChange:x,selectFirstOptionOnDropdownOpen:y,onOptionSubmit:z,comboboxProps:A,readOnly:B,disabled:C,filter:D,limit:E,withScrollArea:F,maxDropdownHeight:G,floatingHeight:H,size:I,searchable:J,rightSection:K,checkIconPosition:L,withCheckIcon:M,withAlignedLabels:N,nothingFoundMessage:O,name:P,form:Q,searchValue:R,defaultSearchValue:S,onSearchChange:T,allowDeselect:U,error:V,rightSectionPointerEvents:W,id:X,clearable:Y,clearSectionMode:Z,clearButtonProps:$,hiddenInputProps:_,renderOption:aa,onClear:ab,autoComplete:ac,scrollAreaProps:ad,__defaultRightSection:ae,__clearSection:af,__clearable:ag,chevronColor:ah,autoSelectOnBlur:ai,openOnFocus:aj,attributes:ak,...al}=e,am=(0,d.useMemo)(()=>cT(u),[u]),an=(0,d.useRef)({}),ao=(0,d.useMemo)(()=>(function a(b){return b.reduce((b,c)=>"group"in c?{...b,...a(c.items)}:(b[`${c.value}`]=c,b),{})})(am),[am]),ap=(0,f.f)(X),aq=function({id:a,label:b,labelProps:c,inputWrapperOrder:d}){if(b&&(!d||d.includes("label")))return c?.id||`${a}-label`}({id:ap,label:al.label,labelProps:al.labelProps,inputWrapperOrder:al.inputWrapperOrder}),[ar,as,at]=(0,g.f)({value:v,defaultValue:w,finalValue:null,onChange:t}),au=null!=ar?`${ar}`in ao?ao[`${ar}`]:an.current[`${ar}`]:void 0,av=(c=(0,d.useRef)(void 0),(0,d.useEffect)(()=>{c.current=au},[au]),c.current),[aw,ax,ay]=(0,g.f)({value:R,defaultValue:S,finalValue:au?au.label:"",onChange:T}),az=eW({opened:l,defaultOpened:m,onDropdownOpen:()=>{o?.(),y?az.selectFirstOption():az.updateSelectedOptionIndex("active",{scrollIntoView:!0})},onDropdownClose:()=>{n?.(),setTimeout(az.resetSelectedOption,0)}}),aA=a=>{ax(a),az.resetSelectedOption()},{resolvedClassNames:aB,resolvedStyles:aD}=(0,aC.f)({props:e,styles:i,classNames:h});(0,d.useEffect)(()=>{x&&az.selectFirstOption()},[x,aw]),(0,d.useEffect)(()=>{null===v&&aA(""),null!=v&&au&&(av?.value!==au.value||av?.label!==au.label)&&aA(au.label)},[v,au]),(0,d.useEffect)(()=>{at||ay||aA(null!=ar?`${ar}`in ao?ao[`${ar}`]?.label:an.current[`${ar}`]?.label||"":"")},[ao,ar]),(0,d.useEffect)(()=>{ar&&`${ar}`in ao&&(an.current[`${ar}`]=ao[`${ar}`])},[ao,ar]);let aE=(0,b.jsx)(eZ.ClearButton,{...$,onClear:()=>{as(null,null),aA(""),ab?.()}}),aF=Y&&null!=ar&&!C&&!B,aG=!B&&!C;return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)(eZ,{store:az,__staticSelector:"Select",classNames:aB,styles:aD,unstyled:j,readOnly:B,size:I,attributes:ak,floatingHeight:H,keepMounted:ai,onOptionSubmit:a=>{z?.(a);let b=U&&`${ao[a].value}`==`${ar}`?null:ao[a],c=b?b.value:null;c!==ar&&as(c,b),at||aA(null!=c&&b?.label||""),az.closeDropdown()},...A,children:[(0,b.jsx)(eZ.Target,{targetType:J?"input":"button",autoComplete:ac,withExpandedAttribute:!0,children:(0,b.jsx)(a1,{id:ap,__defaultRightSection:(0,b.jsx)(eZ.Chevron,{size:I,error:V,unstyled:j,color:ah}),__clearSection:aE,__clearable:aF,__clearSectionMode:Z,rightSection:K,rightSectionPointerEvents:W||"none",...al,size:I,__staticSelector:"Select",disabled:C,readOnly:B||!J,value:aw,onChange:a=>{let b;if(eV(b=a.currentTarget).activeElement!==b){if(!B){let b=function(a,b){let c=b.trim().toLowerCase();if(""===c)return;let d=Object.values(a).filter(a=>!a.disabled&&a.label.trim().toLowerCase()===c);return 1===d.length?d[0]:void 0}(ao,a.currentTarget.value);b&&`${b.value}`!=`${ar}`&&(as(b.value,b),at||aA(b.label))}return}aA(a.currentTarget.value),az.openDropdown(),x&&az.selectFirstOption()},onFocus:a=>{aj&&J&&aG&&az.openDropdown(),q?.(a)},onBlur:a=>{ai&&az.clickSelectedOption(),az.closeDropdown();let b=null!=ar&&(`${ar}`in ao?ao[`${ar}`]:an.current[`${ar}`]);aA(b&&b.label||""),r?.(a)},onClick:a=>{aG&&(J?az.openDropdown():az.toggleDropdown()),s?.(a)},classNames:aB,styles:aD,unstyled:j,pointer:!J,error:V,attributes:ak})}),(0,b.jsx)(e0,{data:am,hidden:B||C,filter:D,search:aw,limit:E,hiddenWhenEmpty:!O,withScrollArea:F,maxDropdownHeight:G,filterOptions:!!J&&au?.label!==aw,value:ar,checkIconPosition:L,withCheckIcon:M,withAlignedLabels:N,nothingFoundMessage:O,unstyled:j,labelId:aq,"aria-label":aq?void 0:al["aria-label"],renderOption:aa,scrollAreaProps:ad})]}),(0,b.jsx)(eZ.HiddenInput,{value:ar,name:P,form:Q,disabled:C,..._})]})});e2.classes={...a1.classes,...eZ.classes},e2.displayName="@mantine/core/Select";let e3={type:"code",component:function(){let[a,c]=(0,d.useState)("scale");return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Group Example"}),(0,b.jsx)(cc.f,{justify:"left",children:(0,b.jsx)(e2,{data:ev,value:a,onChange:c,label:"Focused mode"})}),(0,b.jsx)(eh.f,{children:(0,b.jsxs)(W.f,{children:["The ",(0,b.jsx)(bf,{children:"defaultFocused"})," props is set to ",(0,b.jsx)(bf,{children:"true"}),", card below is focused by default"]})}),(0,b.jsx)(ei.f,{mb:600,label:(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(W.f,{fz:48,children:"👇"}),(0,b.jsx)(W.f,{children:"Scroll down"})]})})]}),(0,b.jsx)(eg.f.FocusReveal.Group,{focusedMode:a,children:(0,b.jsxs)(ej.f,{children:[(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{children:(0,b.jsx)(el.g,{testimonial:0})})}),(0,b.jsx)(ei.f,{my:100}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{defaultFocused:!1,children:(0,b.jsx)(el.g,{testimonial:1})})}),(0,b.jsx)(ei.f,{my:100}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{children:(0,b.jsx)(el.g,{testimonial:2})})}),(0,b.jsx)(ei.f,{my:100})]})})]})},code:`
+import { useState } from 'react';
+import { FocusRevealFocusedMode, focusRevealModes } from '@gfazioli/mantine-focus-reveal';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Center, Code, Divider, Group, Select, Stack, Text, Title } from '@mantine/core';
+
+function Demo() {
+  const [focusedMode, setFocusedMode] = useState<string | null>('scale');
+
+  return (
+    <>
+      <Stack justify="center" align="center">
+        <Title order={4}>Group Example</Title>
+
+        <Group justify="left">
+          <Select
+            data={[
+              'border',
+              'elastic',
+              'glow',
+              'glow-blue',
+              'glow-green',
+              'glow-red',
+              'none',
+              'pulse',
+              'rotate',
+              'scale',
+              'shake',
+              'zoom',
+            ]}
+            value={focusedMode}
+            onChange={setFocusedMode}
+            label="Focused mode"
+          />
+        </Group>
+
+        <Center>
+          <Text>
+            The <Code>defaultFocused</Code> props is set to <Code>true</Code>, card below is focused
+            by default
+          </Text>
+        </Center>
+
+        <Divider
+          mb={600}
+          label={
+            <>
+              <Text fz={48}>👇</Text>
+              <Text>Scroll down</Text>
+            </>
+          }
+        />
+      </Stack>
+
+      <OnboardingTour.FocusReveal.Group focusedMode={focusedMode as FocusRevealFocusedMode}>
+        <Stack>
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={0} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={100} />
+
+          <Center>
+            <OnboardingTour.FocusReveal defaultFocused={false}>
+              <Testimonials testimonial={1} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={100} />
+
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={2} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={100} />
+        </Stack>
+      </OnboardingTour.FocusReveal.Group>
+    </>
+  );
+}  
+`,defaultExpanded:!1},e4={type:"code",component:function(){let[a,{close:c,open:d}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Overlay Example"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:d,children:"Set the Focus to the below component"})}),(0,b.jsx)(ei.f,{my:200}),(0,b.jsx)(cc.f,{justify:"center",children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:c,overlayProps:{color:"rgba(255,0,0,1)",blur:0},children:(0,b.jsx)(el.g,{testimonial:1})})}),(0,b.jsx)(ei.f,{my:200})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Overlay Example</Title>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={200} />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          overlayProps={{
+            color: 'rgba(255,0,0,1)',
+            blur: 0,
+          }}
+        >
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+
+      <Divider my={200} />
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},e5={type:"code",component:function(){let[a,{close:c,open:e}]=(0,ek.f)(!1),f=(0,d.useRef)(null);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Paper container Example"}),(0,b.jsxs)(ep.f,{shadow:"sm",withBorder:!0,radius:16,p:16,ref:f,h:500,style:{overflow:"auto"},children:[(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:e,children:"Reveal the Bottom Card"})}),(0,b.jsx)(ei.f,{my:400,label:"Divider"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{scrollableRef:f,focused:a,onBlur:c,children:(0,b.jsx)(el.g,{testimonial:0})})})]})]})},code:`
+import { useRef } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Paper, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Paper container Example</Title>
+
+      <Paper
+        shadow="sm"
+        withBorder
+        radius={16}
+        p={16}
+        ref={scrollRef}
+        h={500}
+        style={{ overflow: 'auto' }}
+      >
+        <Center>
+          <Button onClick={open}>Reveal the Bottom Card</Button>
+        </Center>
+
+        <Divider my={400} label="Divider" />
+
+        <Center>
+          <OnboardingTour.FocusReveal
+            scrollableRef={scrollRef as React.RefObject<HTMLDivElement>}
+            focused={focused}
+            onBlur={close}
+          >
+            <Testimonials testimonial={0} />
+          </OnboardingTour.FocusReveal>
+        </Center>
+      </Paper>
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},e6={type:"code",component:function(){let[a,{close:c,open:d}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Popover example"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:d,children:"Reveal the Bottom Card"})}),(0,b.jsx)(ei.f,{my:200,label:"Divider"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:c,popoverContent:(0,b.jsx)("h1",{children:"Hello, World!"}),children:(0,b.jsx)(el.g,{testimonial:0})})})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Popover example</Title>
+
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={200} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal focused={focused} onBlur={close} popoverContent={<h1>Hello, World!</h1>}>
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},e7={type:"code",component:function(){let[a,{close:c,open:d}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Popover example"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:d,children:"Reveal the Bottom Card"})}),(0,b.jsx)(ei.f,{my:200,label:"Divider"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:c,popoverContent:(0,b.jsx)("h1",{children:"Hello, World!"}),popoverProps:{position:"top",withArrow:!1,shadow:"md",radius:256},children:(0,b.jsx)(el.g,{testimonial:0})})})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Popover example</Title>
+
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={200} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          popoverContent={<h1>Hello, World!</h1>}
+          popoverProps={{
+            position: 'top',
+            withArrow: false,
+            shadow: 'md',
+            radius: 256,
+          }}
+        >
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},e8={type:"code",component:function(){let[a,{close:c,open:d}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Popover width example"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:d,children:"Reveal the Bottom Card"})}),(0,b.jsx)(ei.f,{my:200,label:"Divider"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:c,popoverContent:(0,b.jsxs)(ej.f,{gap:"xs",children:[(0,b.jsx)(a3.f,{order:5,children:"A step with a lot of content"}),(0,b.jsx)(W.f,{size:"sm",children:"Without a width ceiling the dropdown grows to fit its content on a single line (width: max-content), so wide or non-wrapping content overflows the viewport. The default max-width of 400px keeps the popover readable and on-screen."})]}),popoverProps:{position:"top"},children:(0,b.jsx)(el.g,{testimonial:0})})})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Popover width example</Title>
+
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={200} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          popoverContent={
+            <Stack gap="xs">
+              <Title order={5}>A step with a lot of content</Title>
+              <Text size="sm">
+                Without a width ceiling the dropdown grows to fit its content on a single line
+                (width: max-content), so wide or non-wrapping content overflows the viewport. The
+                default max-width of 400px keeps the popover readable and on-screen.
+              </Text>
+            </Stack>
+          }
+          popoverProps={{
+            position: 'top',
+            // Default max-width is 400px. Uncomment to change it (use 'none' to remove the cap):
+            // styles: { dropdown: { maxWidth: 560 } },
+          }}
+        >
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},e9={type:"code",component:function(){let[a,{close:c,open:d}]=(0,ek.f)(!1);return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Custom Reveal Props Example"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:d,children:"Set the Focus to the below component"})}),(0,b.jsx)(ei.f,{my:200}),(0,b.jsx)(cc.f,{justify:"center",children:(0,b.jsx)(eg.f.FocusReveal,{focused:a,onBlur:c,revealProps:{duration:500},children:(0,b.jsx)(el.g,{testimonial:1})})}),(0,b.jsx)(ei.f,{my:200})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Custom Reveal Props Example</Title>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={200} />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          revealProps={{
+            duration: 500,
+          }}
+        >
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+
+      <Divider my={200} />
+    </Stack>
+  );
+}
+`,defaultExpanded:!1},fa={type:"code",component:function(){let[a,{close:c,open:e}]=(0,ek.f)(!1),f=(0,d.useRef)(null);return(0,b.jsxs)(am.f,{viewportRef:f,h:500,style:{position:"relative"},children:[(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{onClick:e,children:"Reveal the Bottom Card"})}),(0,b.jsx)(ei.f,{my:400,label:"Divider"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{scrollableRef:f,focused:a,onBlur:c,children:(0,b.jsx)(el.g,{testimonial:0})})})]})},code:`
+import { useRef } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, ScrollArea } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <ScrollArea viewportRef={scrollRef} h={500} style={{ position: 'relative' }}>
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={400} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal
+          scrollableRef={scrollRef as React.RefObject<HTMLDivElement>}
+          focused={focused}
+          onBlur={close}
+        >
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </ScrollArea>
+  );
+}
+`,defaultExpanded:!1},fb={type:"code",component:function(){return(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(a3.f,{order:4,children:"Simple (uncontrolled) Example"}),(0,b.jsx)(eh.f,{children:(0,b.jsxs)(W.f,{children:["The ",(0,b.jsx)(bf,{children:"defaultFocused"})," props is set to ",(0,b.jsx)(bf,{children:"true"}),", card below is focused by default"]})}),(0,b.jsx)(ei.f,{mb:600,label:(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(W.f,{fz:48,children:"👇"}),(0,b.jsx)(W.f,{children:"Scroll down"})]})}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(eg.f.FocusReveal,{defaultFocused:!0,withReveal:!1,children:(0,b.jsx)(el.g,{testimonial:0})})}),(0,b.jsx)(ei.f,{my:200})]})},code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
+
+function Demo() {
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Simple (uncontrolled) Example</Title>
+
+      <Center>
+        <Text>
+          The <Code>defaultFocused</Code> props is set to <Code>true</Code>, card below is focused
+          by default
+        </Text>
+      </Center>
+
+      <Divider mb={600}
+        label={
+          <>
+            <Text fz={48}>👇</Text>
+            <Text>Scroll down</Text>
+          </>
+        }
+      />
+
+      <Center>
+        <OnboardingTour.FocusReveal defaultFocused={true} withReveal={false}>
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+
+      <Divider my={200} />
+    </Stack>
+  );
+}
+`,defaultExpanded:!1};var fc=a.i(66992);let fd=(0,J.f)("outline","bell","Bell",[["path",{d:"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6",key:"svg-0"}],["path",{d:"M9 17v1a3 3 0 0 0 6 0v-1",key:"svg-1"}]]),fe=(0,J.f)("outline","settings","Settings",[["path",{d:"M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065",key:"svg-0"}],["path",{d:"M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0",key:"svg-1"}]]),ff={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1);return(0,b.jsx)(eg.f,{tour:[{id:"welcome",title:"Welcome aboard 👋",content:"No element has this id, so the step is shown in the middle of the screen."},{id:"settings",title:"Settings",content:"Use the arrow keys to move between the steps, or Escape to leave the tour."},{id:"notifications",title:"Notifications",content:"Every step popover is a dialog named by its title."},{id:"done",title:"You are all set",content:"A centered step works well to close the tour, too."}],started:a,onOnboardingTourEnd:d,withStepCounter:!0,withStepper:!1,maw:320,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"Start the Tour"}),(0,b.jsxs)(cc.f,{justify:"center",gap:"xl",children:[(0,b.jsx)(fc.f,{"data-onboarding-tour-id":"settings",variant:"light",radius:"xl",size:"xl",children:(0,b.jsx)(fe,{size:24})}),(0,b.jsx)(fc.f,{"data-onboarding-tour-id":"notifications",variant:"light",size:"xl",children:(0,b.jsx)(fd,{size:24})})]}),(0,b.jsx)(W.f,{size:"sm",c:"dimmed",ta:"center",maw:320,children:"The first and the last step have no element on the page."})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import {
+  OnboardingTour,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Stack, Text, ThemeIcon } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconBell, IconSettings } from '@tabler/icons-react';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      // No element has this id: the step is shown in the middle of the screen
+      id: 'welcome',
+      title: 'Welcome aboard 👋',
+      content: 'No element has this id, so the step is shown in the middle of the screen.',
+    },
+    {
+      id: 'settings',
+      title: 'Settings',
+      content: 'Use the arrow keys to move between the steps, or Escape to leave the tour.',
+    },
+    {
+      id: 'notifications',
+      title: 'Notifications',
+      content: 'Every step popover is a dialog named by its title.',
+    },
+    {
+      id: 'done',
+      title: 'You are all set',
+      content: 'A centered step works well to close the tour, too.',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      withStepCounter
+      withStepper={false}
+      maw={320}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          Start the Tour
+        </Button>
+
+        <Group justify="center" gap="xl">
+          <ThemeIcon
+            data-onboarding-tour-id="settings"
+            variant="light"
+            radius="xl"
+            size="xl"
+          >
+            <IconSettings size={24} />
+          </ThemeIcon>
+
+          <ThemeIcon
+            data-onboarding-tour-id="notifications"
+            variant="light"
+            size="xl"
+          >
+            <IconBell size={24} />
+          </ThemeIcon>
+        </Group>
+
+        <Text size="sm" c="dimmed" ta="center" maw={320}>
+          The first and the last step have no element on the page.
+        </Text>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fg={type:"configurator",component:function(a){let[c,{open:d,close:e}]=(0,ek.f)(!1),f=[{id:"welcome",title:"Welcome to the Onboarding Tour Component",content:"This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users."},{id:"subtitle",title:"Subtitle",content:(0,b.jsxs)(W.f,{children:["You can select any component by using the ",(0,b.jsx)(bf,{children:"data-onboarding-tour-id"})," attribute"]})},{id:"button-see-all",title:"New Features",content:'Now you can click on the button "See all" to display all the testimonials'},{id:"testimonial-2",title:"New Testimonial Layout",content:"We have improved the Testimonial layout"}];return(0,b.jsx)(eg.f,{tour:f,started:c,onOnboardingTourEnd:e,onOnboardingTourSkip:e,maw:400,header:a=>(0,b.jsx)(bv.f,{mah:150,radius:"md",src:`https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-${a.currentStepIndex||1}.png`}),...a,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:d,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsx)(a3.f,{"data-onboarding-tour-id":"welcome",order:4,children:"A simple example of the Onboarding Tour component"}),(0,b.jsx)(W.f,{"data-onboarding-tour-id":"subtitle",children:"👉 New amazing Mantine extension component"}),(0,b.jsx)(eh.f,{children:(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"button-see-all",children:"See all testimonials"})}),(0,b.jsxs)(cc.f,{justify:"center",children:[(0,b.jsx)(el.g,{testimonial:0}),(0,b.jsx)(el.g,{"data-onboarding-tour-id":"testimonial-2",testimonial:1})]})]})})},code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Code, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'welcome',
+      title: 'Welcome to the Onboarding Tour Component',
+      content:
+        'This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users.',
+    },
+    {
+      id: 'subtitle',
+      title: 'Subtitle',
+      content: (
+        <Text>
+          You can select any component by using the <Code>data-onboarding-tour-id</Code> attribute
+        </Text>
+      ),
+    },
+    {
+      id: 'button-see-all',
+      title: 'New Features',
+      content: 'Now you can click on the button "See all" to display all the testimonials',
+    },
+    {
+      id: 'testimonial-2',
+      title: 'New Testimonial Layout',
+      content: 'We have improved the Testimonial layout',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={400}
+      header={(tourController: OnboardingTourController) => (
+        <Image
+          mah={150}
+          radius="md"
+          src={\`https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-$\{tourController.currentStepIndex + 1}.png\`}
+        />
+      )}
+      {{props}}
+    >
+      <Stack justify="center" align="center">
+        <Title data-onboarding-tour-id="welcome" order={4}>
+          A simple example of the Onboarding Tour component
+        </Title>
+        <Text data-onboarding-tour-id="subtitle">👉 New amazing Mantine extension component</Text>
+
+        <Center>
+          <Button data-onboarding-tour-id="button-see-all">
+            See all testimonials
+          </Button>
+        </Center>
+
+        <Group justify="center">
+          <Testimonials testimonial={0} />
+          <Testimonials data-onboarding-tour-id="testimonial-2" testimonial={1} />
+        </Group>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}],controls:[{prop:"withSkipButton",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"withPrevButton",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"withNextButton",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"withStepper",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"withStepCounter",type:"boolean",initialValue:!1,libraryValue:!1},{prop:"withKeyboardNavigation",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"closeOnEscape",type:"boolean",initialValue:!0,libraryValue:!0},{prop:"closeOnOverlayClick",type:"boolean",initialValue:!1,libraryValue:!1},{prop:"header",type:"string",initialValue:"",libraryValue:""},{prop:"footer",type:"string",initialValue:"",libraryValue:""},{prop:"nextStepNavigation",type:"string",initialValue:"Next",libraryValue:"Next"},{prop:"endStepNavigation",type:"string",initialValue:"Finish",libraryValue:"Finish"},{prop:"prevStepNavigation",type:"string",initialValue:"Previous",libraryValue:"Previous"},{prop:"skipNavigation",type:"string",initialValue:"Skip",libraryValue:"Skip"},{prop:"cutoutPadding",type:"number",initialValue:8,libraryValue:8,min:0,max:32,step:1},{prop:"cutoutRadius",type:"number",initialValue:8,libraryValue:8,min:0,max:9999,step:1}]};var fh=a.i(88661);let fi={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1);return(0,b.jsx)(eg.f,{tour:[{id:"avatar",title:"Your Profile",content:"Click on your avatar to access profile settings.",cutoutPadding:4,cutoutRadius:9999},{id:"settings",title:"Settings",content:"This icon button uses a circular cutout too.",cutoutPadding:4,cutoutRadius:9999},{id:"notifications",title:"Notifications",content:"This step uses the default rectangular cutout."},{id:"action",title:"Get Started",content:"This button uses a pill-shaped cutout with a larger radius.",cutoutPadding:6,cutoutRadius:24}],started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,maw:350,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"Start the Tour"}),(0,b.jsx)(ei.f,{my:16,w:"100%"}),(0,b.jsxs)(cc.f,{justify:"center",gap:"xl",children:[(0,b.jsx)(fh.f,{"data-onboarding-tour-id":"avatar",src:"https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-1.png",radius:"xl",size:"lg"}),(0,b.jsx)(fc.f,{"data-onboarding-tour-id":"settings",variant:"light",radius:"xl",size:"xl",children:(0,b.jsx)(fe,{size:24})}),(0,b.jsx)(fc.f,{"data-onboarding-tour-id":"notifications",variant:"light",size:"xl",children:(0,b.jsx)(fd,{size:24})})]}),(0,b.jsxs)(W.f,{size:"sm",c:"dimmed",ta:"center",maw:300,children:["The avatar and settings icon use ",(0,b.jsx)("b",{children:"cutoutRadius: 9999"})," for a circular cutout. The notification icon uses the default rectangular cutout."]}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"action",radius:"xl",size:"md",children:"Get Started"})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import {
+  OnboardingTour,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Avatar, Button, Divider, Group, Stack, Text, ThemeIcon } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconBell, IconSettings } from '@tabler/icons-react';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'avatar',
+      title: 'Your Profile',
+      content: 'Click on your avatar to access profile settings.',
+      // Circular cutout for round elements
+      cutoutPadding: 4,
+      cutoutRadius: 9999,
+    },
+    {
+      id: 'settings',
+      title: 'Settings',
+      content: 'This icon button uses a circular cutout too.',
+      cutoutPadding: 4,
+      cutoutRadius: 9999,
+    },
+    {
+      id: 'notifications',
+      title: 'Notifications',
+      content: 'This step uses the default rectangular cutout.',
+      // Uses tour-level defaults (cutoutPadding: 8, cutoutRadius: 8)
+    },
+    {
+      id: 'action',
+      title: 'Get Started',
+      content: 'This button uses a pill-shaped cutout with a larger radius.',
+      cutoutPadding: 6,
+      cutoutRadius: 24,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={350}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          Start the Tour
+        </Button>
+
+        <Divider my={16} w="100%" />
+
+        <Group justify="center" gap="xl">
+          <Avatar
+            data-onboarding-tour-id="avatar"
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-1.png"
+            radius="xl"
+            size="lg"
+          />
+
+          <ThemeIcon
+            data-onboarding-tour-id="settings"
+            variant="light"
+            radius="xl"
+            size="xl"
+          >
+            <IconSettings size={24} />
+          </ThemeIcon>
+
+          <ThemeIcon
+            data-onboarding-tour-id="notifications"
+            variant="light"
+            size="xl"
+          >
+            <IconBell size={24} />
+          </ThemeIcon>
+        </Group>
+
+        <Button data-onboarding-tour-id="action" radius="xl" size="md">
+          Get Started
+        </Button>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fj={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1);return(0,b.jsx)(eg.f,{tour:[{id:"step-1",title:"Step-1",content:"Description of the Step 1",price:12},{id:"step-2",title:"Step-2",content:"Description of the Step 2"},{id:"step-3",title:"Step-3",content:"Description of the Step 3",price:32}],started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,footer:a=>a.currentStep?.price?(0,b.jsx)(eh.f,{children:(0,b.jsxs)(cc.f,{gap:4,children:[(0,b.jsx)(W.f,{size:"xs",children:"Price:"}),(0,b.jsxs)(dP.f,{color:"orange",children:["$",a.currentStep?.price]})]})}):(0,b.jsx)(cc.f,{grow:!0,children:(0,b.jsx)(dP.f,{color:"green",children:"Included in all plans"})}),maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Step 1"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",onClick:c,children:"Step 2"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",onClick:c,children:"Step 3"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep<{ price?: number }>[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Description of the Step 1',
+      price: 12,
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Description of the Step 2',
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Description of the Step 3',
+      price: 32,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      footer={(onboardingTour: OnboardingTourController) => {
+        if (onboardingTour.currentStep?.price) {
+          return (
+            <Center>
+              <Group gap={4}>
+                <Text size="xs">Price:</Text>
+                <Badge color="orange">$\{onboardingTour.currentStep?.price}</Badge>
+              </Group>
+            </Center>
+          );
+        }
+        return (
+          <Group grow>
+            <Badge color="green">Included in all plans</Badge>
+          </Group>
+        );
+      }}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]};var fk={root:"m_2ce0de02"};let fl=(0,i.f)((a,{radius:b})=>({root:{"--bi-radius":void 0===b?void 0:(0,m.V)(b)}})),fm=(0,P.f)(a=>{let c=(0,p.f)("BackgroundImage",null,a),{classNames:d,className:e,style:f,styles:g,unstyled:i,vars:j,radius:k,src:l,variant:m,attributes:n,...o}=c,r=(0,q.f)({name:"BackgroundImage",props:c,classes:fk,className:e,style:f,classNames:d,styles:g,unstyled:i,attributes:n,vars:j,varsResolver:fl});return(0,b.jsx)(h.f,{variant:m,...r("root",{style:{backgroundImage:`url(${l})`}}),...o})});fm.classes=fk,fm.varsResolver=fl,fm.displayName="@mantine/core/BackgroundImage";var fn=a.i(33573);let fo={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),e=[{id:"step-1",title:"Step-1",content:"Description of the Step 1",image:"https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png"},{id:"step-2",title:"Step-2",content:"Description of the Step 2",freeTrialBadge:(0,b.jsx)(eh.f,{children:(0,b.jsx)(dP.f,{color:"lime",children:"Free trial available"})}),image:"https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png"},{id:"step-3",title:"Step-3",content:"Description of the Step 3",image:"https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png"}];return(0,b.jsx)(eg.f,{tour:e,started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,title:()=>null,content:a=>{let{currentStepIndex:c,tour:d,nextStep:e,endTour:f}=a;if(void 0===c)return null;let{title:g,content:h,image:i,freeTrialBadge:j}=a.currentStep;return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(fm,{src:i,radius:"8px 8px 0 0",children:(0,b.jsx)(ej.f,{w:200,m:24,mb:24,children:(0,b.jsx)(a3.f,{c:"black",order:2,style:{textShadow:"1px 0 0 white, 0 1px 0 white, -1px 0 0 white, 0 -1px 0 white"},children:g})})}),(0,b.jsxs)(cc.f,{justify:"space-between",mx:16,children:[(0,b.jsx)(fn.f,{count:d.length,value:c+1,onChange:b=>a.setCurrentStepIndex(b-1)}),(0,b.jsx)(at.f,{size:"xs",onClick:f,children:"Skip"})]}),(0,b.jsxs)(ej.f,{mx:16,children:[(0,b.jsx)(cc.f,{justify:"right"}),(0,b.jsx)(W.f,{children:h}),(0,b.jsx)(d5.f,{size:"xs",onClick:e,children:"Next"})]}),j]})},withStepper:!1,withSkipButton:!1,withPrevButton:!1,withNextButton:!1,focusRevealProps:{popoverProps:{arrowSize:20,position:"right",styles:{dropdown:{padding:0}}}},maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",children:"Title"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",children:"Description"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",children:"Content"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+/** Your custom popover content */
+import { customPopoverContent } from './customPopoverContent';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Description of the Step 1',
+      image: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Description of the Step 2',
+      freeTrialBadge: (
+        <Center>
+          <Badge color="lime">Free trial available</Badge>
+        </Center>
+      ),
+      image: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png',
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Description of the Step 3',
+      image: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png',
+    },
+  ];  
+
+  /** Since we are using the FocusReveal component, here we can interact and set all its props. */
+  const focusRevealProps: FocusRevealProps = {
+    popoverProps: {
+      arrowSize: 20,
+      position: 'right',
+      styles: {
+        dropdown: {
+          padding: 0,
+        },
+      },
+    },
+  };
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title={() => null}
+      content={customPopoverContent}
+      withStepper={false}
+      withSkipButton={false}
+      withPrevButton={false}
+      withNextButton={false}
+      focusRevealProps={focusRevealProps}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1">Title</Button>
+          <Button data-onboarding-tour-id="step-2">Description</Button>
+          <Button data-onboarding-tour-id="step-3">Content</Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"},{fileName:"customPopoverContent.tsx",code:`
+import type {
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import {
+  Anchor,
+  BackgroundImage,
+  Button,
+  Group,
+  Rating,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+
+/**
+ * You can use this function to customize the content of the popover.
+ * As you can see you have the maximum access to the controller.
+ */
+export const customPopoverContent = (controller: OnboardingTourController) => {
+  const { currentStepIndex, tour, nextStep } = controller;
+
+  if (currentStepIndex === undefined) {
+    return null;
+  }
+
+    const { title, content, image, freeTrialBadge } = controller.currentStep as OnboardingTourStep;
+
+    return (
+      <>
+        <BackgroundImage src={image} radius="8px 8px 0 0">
+          <Stack w={200} m={24} mb={24}>
+            <Title
+              c="black"
+              order={2}
+              style={{
+                textShadow: '1px 0 0 white, 0 1px 0 white, -1px 0 0 white, 0 -1px 0 white',
+              }}
+            >
+              {title as string}
+            </Title>
+          </Stack>
+        </BackgroundImage>
+
+        <Group justify="space-between" mx={16}>
+          <Rating
+            count={tour.length}
+            value={currentStepIndex + 1}
+            onChange={(value) => controller.setCurrentStepIndex(value - 1)}
+          />
+          <Anchor size="xs" onClick={endTour}>
+            Skip
+          </Anchor>
+        </Group>
+        <Stack mx={16}>
+          <Group justify="right"></Group>
+          <Text>{content as string}</Text>
+          <Button size="xs" onClick={nextStep}>
+            Next
+          </Button>
+        </Stack>
+        {freeTrialBadge}
+      </>
+    );
+};
+}
+`,language:"tsx"}]},fp={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),e=[{id:"step-1",title:"Step-1",content:"Content of the Step 1"},{id:"step-2",title:"Step-2",content:"Content of the Step 2",freeTrialBadge:(0,b.jsx)(eh.f,{children:(0,b.jsx)(dP.f,{color:"lime",children:"Free trial available"})})},{id:"step-3",title:"Step-3",content:"Content of the Step 3"}];return(0,b.jsx)(eg.f,{tour:e,focusRevealProps:{popoverProps:{position:"top"}},started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,stepper:a=>(0,b.jsx)(eh.f,{children:(0,b.jsx)(fn.f,{count:a.tour.length,value:(a.currentStepIndex??0)+1,onChange:b=>a.setCurrentStepIndex(b-1)})}),maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(cc.f,{children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Step 1"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",onClick:c,children:"Step 2"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",onClick:c,children:"Step 3"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { FocusRevealProps } from '@gfazioli/mantine-focus-reveal';
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Center, Divider, Group, Rating, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const focusRevealProps: FocusRevealProps = {
+    popoverProps: {
+      position: 'top',
+    },
+  };
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Content of the Step 1',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Content of the Step 2',
+      freeTrialBadge: (
+        <Center>
+          <Badge color="lime">Free trial available</Badge>
+        </Center>
+      ),
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Content of the Step 3',
+    },
+  ];
+
+  const customStepper = (tourController: OnboardingTourController) => (
+    <Center>
+      <Rating
+        count={tourController.tour.length}
+        value={(tourController.currentStepIndex ?? 0) + 1}
+        onChange={(value) => tourController.setCurrentStepIndex(value - 1)}
+      />
+    </Center>
+  );
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      focusRevealProps={focusRevealProps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      stepper={customStepper}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Group>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Group>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fq={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),e=[{id:"step-1",title:"Step-1",content:"Content of the Step 1"},{id:"step-2",title:"Step-2",content:"Content of the Step 2",myCustomInfo:(0,b.jsx)(dP.f,{children:"Free trial available"})},{id:"step-3",title:"Step-3",content:"Content of the Step 3"}];return(0,b.jsx)(eg.f,{tour:e,started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,title:"The Title for all steps",maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Step 1"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",onClick:c,children:"Step 2"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",onClick:c,children:"Step 3"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Content of the Step 1',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Content of the Step 2',
+      myCustomInfo: <Badge>Free trial available</Badge>,
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Content of the Step 3',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title="The Title for all steps"
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fr=(0,d.createContext)(null),fs={hiddenInputValuesSeparator:","},ft=(0,j.b)(a=>{let{value:c,defaultValue:d,onChange:e,size:f,wrapperProps:h,children:i,readOnly:j,name:k,hiddenInputValuesSeparator:l,hiddenInputProps:m,maxSelectedValues:n,disabled:o,...q}=(0,p.f)("CheckboxGroup",fs,a),[r,s]=(0,g.f)({value:c,defaultValue:d,finalValue:[],onChange:e}),t=r.join(l);return(0,b.jsx)(fr,{value:{value:r,onChange:a=>{let b="string"==typeof a?a:a.currentTarget.value;if(j)return;let c=r.includes(b);!c&&n&&r.length>=n||s(c?r.filter(a=>a!==b):[...r,b])},size:f,isDisabled:a=>{if(o)return!0;if(!n)return!1;let b=r.includes(a),c=r.length>=n;return!b&&c}},children:(0,b.jsxs)(a_.Wrapper,{size:f,...h,...q,labelElement:"div",__staticSelector:"CheckboxGroup",children:[(0,b.jsx)(bJ,{role:"group",children:i}),(0,b.jsx)("input",{type:"hidden",name:k,value:t,...m})]})})});ft.classes=a_.Wrapper.classes,ft.displayName="@mantine/core/CheckboxGroup";var fu={card:"m_26775b0a"};let fv=(0,d.createContext)(null),fw={withBorder:!0},fx=(0,i.f)((a,{radius:b})=>({card:{"--card-radius":(0,m.V)(b)}})),fy=(0,j.$)(a=>{let c=(0,p.f)("CheckboxCard",fw,a),{classNames:e,className:f,style:h,styles:i,unstyled:j,vars:k,checked:l,mod:m,withBorder:n,value:o,onClick:r,defaultChecked:s,onChange:t,indeterminate:u,attributes:v,...w}=c,x=(0,q.f)({name:"CheckboxCard",classes:fu,props:c,className:f,style:h,classNames:e,styles:i,unstyled:j,attributes:v,vars:k,varsResolver:fx,rootSelector:"card"}),y=(0,d.use)(fr),z="boolean"==typeof l?l:y?y.value.includes(o||""):void 0,[A,B]=(0,g.f)({value:z,defaultValue:s,finalValue:!1,onChange:t});return(0,b.jsx)(fv,{value:{checked:A,indeterminate:u},children:(0,b.jsx)(D.f,{mod:[{"with-border":n,checked:A,indeterminate:u},m],...x("card"),...w,role:"checkbox","aria-checked":u?"mixed":A,onClick:a=>{r?.(a),y?.onChange(o||""),B(!A)}})})});fy.displayName="@mantine/core/CheckboxCard",fy.classes=fu,fy.varsResolver=fx;var fz={indicator:"m_5e5256ee",icon:"m_1b1c543a","indicator--light":"m_193e54c8","indicator--outline":"m_76e20374"};let fA={icon:cb.m,variant:"filled",radius:"sm"},fB=(0,i.f)((a,{radius:b,color:c,size:d,iconColor:e,variant:f,autoContrast:g})=>{let h=(0,Q.f)({color:c||a.primaryColor,theme:a}),i=h.isThemeColor&&void 0===h.shade?`var(--mantine-color-${h.color}-outline)`:h.color,j="light"===f?a.variantColorResolver({color:c||a.primaryColor,theme:a,variant:"light",autoContrast:g}):void 0,n="outline"===f?i:j?j.color:(0,o.f)(c,a);return{indicator:{"--checkbox-size":(0,m.K)(d,"checkbox-size"),"--checkbox-radius":void 0===b?void 0:(0,m.V)(b),"--checkbox-color":n,"--checkbox-bg":j?.background,"--checkbox-icon-color":e?(0,o.f)(e,a):j?j.color:(0,k.f)(g,a)?(0,l.p)({color:c,theme:a,autoContrast:g}):void 0}}}),fC=(0,j.$)(a=>{let c=(0,p.f)("CheckboxIndicator",fA,a),{classNames:e,className:f,style:g,styles:i,unstyled:j,vars:k,icon:l,indeterminate:m,radius:n,color:o,iconColor:r,autoContrast:s,checked:t,mod:u,variant:v,disabled:w,attributes:x,...y}=c,z=(0,q.f)({name:"CheckboxIndicator",classes:fz,props:c,className:f,style:g,classNames:e,styles:i,unstyled:j,attributes:x,vars:k,varsResolver:fB,rootSelector:"indicator"}),A=(0,d.use)(fv),B="boolean"==typeof m?m:A?.indeterminate,C="boolean"==typeof t||"boolean"==typeof m?t||m:A?.checked||A?.indeterminate||!1;return(0,b.jsx)(h.f,{...z("indicator",{variant:v}),variant:v,mod:[{checked:C,disabled:w},u],...y,children:(0,b.jsx)(l,{indeterminate:B,...z("icon")})})});fC.displayName="@mantine/core/CheckboxIndicator",fC.classes=fz,fC.varsResolver=fB;var fD={root:"m_bf2d988c",inner:"m_26062bec",input:"m_26063560",icon:"m_bf295423","input--light":"m_595ab216","input--outline":"m_215c4542"};let fE={labelPosition:"right",icon:cb.m,withErrorStyles:!0,variant:"filled",radius:"sm"},fF=(0,i.f)((a,{radius:b,color:c,size:d,iconColor:e,variant:f,autoContrast:g})=>{let h=(0,Q.f)({color:c||a.primaryColor,theme:a}),i=h.isThemeColor&&void 0===h.shade?`var(--mantine-color-${h.color}-outline)`:h.color,j="light"===f?a.variantColorResolver({color:c||a.primaryColor,theme:a,variant:"light",autoContrast:g}):void 0,n="outline"===f?i:j?j.color:(0,o.f)(c,a);return{root:{"--checkbox-size":(0,m.K)(d,"checkbox-size"),"--checkbox-radius":void 0===b?void 0:(0,m.V)(b),"--checkbox-color":n,"--checkbox-bg":j?.background,"--checkbox-icon-color":e?(0,o.f)(e,a):j?j.color:(0,k.f)(g,a)?(0,l.p)({color:c,theme:a,autoContrast:g}):void 0}}}),fG=(0,j.$)(a=>{let c=(0,p.f)("Checkbox",fE,a),{classNames:e,className:g,style:i,styles:j,unstyled:k,vars:l,color:m,label:n,id:o,size:r,radius:s,wrapperProps:t,checked:u,labelPosition:v,description:w,error:x,disabled:y,variant:z,indeterminate:A,icon:B,rootRef:C,iconColor:D,onChange:E,autoContrast:F,mod:G,attributes:H,readOnly:I,onClick:J,withErrorStyles:K,ref:L,...M}=c,N=(0,d.useRef)(null),O=(0,d.use)(fr),P=r||O?.size,Q=(0,q.f)({name:"Checkbox",props:c,classes:fD,className:g,style:i,classNames:e,styles:j,unstyled:k,attributes:H,vars:l,varsResolver:fF}),{styleProps:R,rest:S}=(0,az.f)(M),T=(0,f.f)(o),U=[w?`${T}-description`:void 0,x&&"boolean"!=typeof x?`${T}-error`:void 0,S["aria-describedby"]].filter(Boolean).join(" ")||void 0,V={checked:O?.value.includes(S.value)??u,onChange:a=>{I||(O?.onChange(a),E?.(a))}},W=O?.isDisabled?.(S.value)??!1,X=y||W;return(0,d.useEffect)(()=>{N.current&&(N.current.indeterminate=A||!1,A?N.current.setAttribute("data-indeterminate","true"):N.current.removeAttribute("data-indeterminate"))},[A]),(0,b.jsx)(bI,{...Q("root"),__staticSelector:"Checkbox",__stylesApiProps:c,id:T,size:P,labelPosition:v,label:n,description:w,error:x,disabled:X,classNames:e,styles:j,unstyled:k,"data-checked":V.checked||u||void 0,variant:z,ref:C,mod:G,attributes:H,inert:S.inert,...R,...t,children:(0,b.jsxs)(h.f,{...Q("inner"),mod:{labelPosition:v},children:[(0,b.jsx)(h.f,{component:"input",id:T,ref:(0,bT.L)(N,L),mod:{error:!!x,"with-error-styles":K},...Q("input",{focusable:!0,variant:z}),...S,...V,"aria-describedby":U,disabled:X,inert:S.inert,type:"checkbox",readOnly:I,onClick:a=>{I&&void 0===V.checked&&a.preventDefault(),J?.(a)}}),(0,b.jsx)(B,{indeterminate:A,...Q("icon")})]})})});fG.classes={...fD,...bH},fG.varsResolver=fF,fG.displayName="@mantine/core/Checkbox",fG.Group=ft,fG.Indicator=fC,fG.Card=fy;var fH={root:"m_f61ca620",input:"m_ccf8da4c",innerInput:"m_f2d85dd2",visibilityToggle:"m_b1072d44"};let fI={visibilityToggleIcon:function({reveal:a}){return(0,b.jsx)("svg",{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 256 256",style:{width:"var(--psi-icon-size)",height:"var(--psi-icon-size)"},children:a?(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("path",{fill:"none",d:"M0 0h256v256H0z"}),(0,b.jsx)("path",{fill:"none",stroke:"currentColor",strokeLinecap:"round",strokeLinejoin:"round",strokeWidth:"16",d:"M48 40l160 176M154.91 157.6a40 40 0 01-53.82-59.2M135.53 88.71a40 40 0 0132.3 35.53"}),(0,b.jsx)("path",{fill:"none",stroke:"currentColor",strokeLinecap:"round",strokeLinejoin:"round",strokeWidth:"16",d:"M208.61 169.1C230.41 149.58 240 128 240 128s-32-72-112-72a126 126 0 00-20.68 1.68M74 68.6C33.23 89.24 16 128 16 128s32 72 112 72a118.05 118.05 0 0054-12.6"})]}):(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("path",{fill:"none",d:"M0 0h256v256H0z"}),(0,b.jsx)("path",{fill:"none",stroke:"currentColor",strokeLinecap:"round",strokeLinejoin:"round",strokeWidth:"16",d:"M128 56c-80 0-112 72-112 72s32 72 112 72 112-72 112-72-32-72-112-72z"}),(0,b.jsx)("circle",{cx:"128",cy:"128",r:"40",fill:"none",stroke:"currentColor",strokeLinecap:"round",strokeLinejoin:"round",strokeWidth:"16"})]})})},visibilityToggleFocusable:!1,size:"sm"},fJ=(0,i.f)((a,{size:b})=>({root:{"--psi-icon-size":(0,m.K)(b,"psi-icon-size"),"--psi-button-size":(0,m.K)(b,"psi-button-size")}}));function fK(a){let c=(0,d.use)(aK);return(0,b.jsx)("input",{...a,"aria-describedby":c?.describedBy})}let fL=(0,j.$)(a=>{let c=(0,p.f)(["Input","InputWrapper","PasswordInput"],fI,a),{classNames:d,className:e,style:h,styles:i,unstyled:j,vars:k,required:l,error:m,success:n,leftSection:o,disabled:r,id:s,variant:t,inputContainer:u,description:v,label:w,size:x,errorProps:y,successProps:z,descriptionProps:A,labelProps:B,withAsterisk:C,inputWrapperOrder:D,wrapperProps:E,radius:F,rightSection:G,rightSectionWidth:H,rightSectionPointerEvents:I,leftSectionWidth:J,visible:K,defaultVisible:L,onVisibilityChange:M,visibilityToggleIcon:N,visibilityToggleButtonProps:O,visibilityToggleFocusable:P,rightSectionProps:Q,leftSectionProps:R,leftSectionPointerEvents:S,withErrorStyles:T,withSuccessStyles:U,loading:V,loadingPosition:W,loaderProps:X,mod:Y,attributes:Z,dir:$,..._}=c,aa=(0,f.f)(s),[ab,ac]=(0,g.f)({value:K,defaultValue:L,finalValue:!1,onChange:M}),ad=(0,q.f)({name:"PasswordInput",classes:fH,props:c,className:e,style:h,classNames:d,styles:i,unstyled:j,attributes:Z,vars:k,varsResolver:fJ}),{resolvedClassNames:ae,resolvedStyles:af}=(0,aC.f)({classNames:d,styles:i,props:c}),{styleProps:ag,rest:ah}=(0,az.f)(_),ai=y?.id||`${aa}-error`,aj=z?.id||`${aa}-success`,ak=A?.id||`${aa}-description`,al=(0,b.jsx)(bk.f,{...ad("visibilityToggle"),disabled:r,radius:F,"aria-pressed":ab,tabIndex:P?0:-1,"aria-label":"Toggle password visibility",...O,variant:O?.variant??"subtle",color:"gray",unstyled:j,onTouchEnd:a=>{a.preventDefault(),O?.onTouchEnd?.(a),ac(!ab)},onMouseDown:a=>{a.preventDefault(),O?.onMouseDown?.(a),ac(!ab)},onKeyDown:a=>{O?.onKeyDown?.(a),(" "===a.key||"Enter"===a.key)&&(a.preventDefault(),ac(!ab))},children:(0,b.jsx)(N,{reveal:ab})});return(0,b.jsx)(a_.Wrapper,{required:l,id:aa,label:w,error:m,success:n,description:v,size:x,classNames:ae,styles:af,__staticSelector:"PasswordInput",__stylesApiProps:c,unstyled:j,withAsterisk:C,inputWrapperOrder:D,inputContainer:u,variant:t,labelProps:{...B,htmlFor:aa},descriptionProps:{...A,id:ak},errorProps:{...y,id:ai},successProps:{...z,id:aj},mod:Y,attributes:Z,...ad("root"),...ag,...E,children:(0,b.jsx)(a_,{component:"div",dir:$,error:m,success:n,leftSection:o,size:x,classNames:{...ae,input:(0,av.f)(fH.input,ae?.input)},styles:af,radius:F,disabled:r,__staticSelector:"PasswordInput",__stylesApiProps:c,rightSectionWidth:H,rightSection:G??al,variant:t,unstyled:j,leftSectionWidth:J,rightSectionPointerEvents:I||"all",rightSectionProps:Q,leftSectionProps:R,leftSectionPointerEvents:S,loading:V,loadingPosition:W,loaderProps:X,withAria:!1,withErrorStyles:T,withSuccessStyles:U,attributes:Z,children:(0,b.jsx)(fK,{required:l,"data-invalid":!!m||void 0,"data-with-left-section":!!o||void 0,...ad("innerInput"),disabled:r,id:aa,dir:$,...ah,autoComplete:ah.autoComplete||"off",type:ab?"text":"password"})})})});fL.classes={...a1.classes,...fH},fL.varsResolver=fJ,fL.displayName="@mantine/core/PasswordInput";let fM=()=>(0,b.jsxs)(ep.f,{withBorder:!0,shadow:"md",p:30,radius:"md",children:[(0,b.jsx)(a2,{label:"Email",placeholder:"you@mantine.dev",required:!0}),(0,b.jsx)(fL,{label:"Password",placeholder:"Your password",required:!0,mt:"md"}),(0,b.jsxs)(cc.f,{justify:"space-between",mt:"lg",children:[(0,b.jsx)(fG,{label:"Remember me"}),(0,b.jsx)(at.f,{component:"button",size:"sm",children:"Forgot password?"})]}),(0,b.jsx)(d5.f,{fullWidth:!0,mt:"xl",children:"Sign in"})]}),fN={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),e=[{id:"step-1",title:(0,b.jsxs)(a3.f,{order:4,c:"lime",children:["Title in a ",(0,b.jsx)(bf,{children:"Title"})," component"]}),content:(0,b.jsxs)(W.f,{c:"red",children:["Content in a ",(0,b.jsx)(bf,{children:"Text"})," component with color red"]})},{id:"step-2",title:"Simple Title String",content:a=>(0,b.jsxs)(W.f,{children:["Content by using the function ",(0,b.jsx)(bf,{children:"(tourController: OnboardingTourController)"})," so we can get some more information such as the step: ",a.currentStepIndex]})},{id:"step-3",content:(0,b.jsx)(fM,{})}];return(0,b.jsx)(eg.f,{tour:e,started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Title"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",onClick:c,children:"Description"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",onClick:c,children:"Content"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: (
+        <Title order={4} c="lime">
+          Title in a <Code>Title</Code> component
+        </Title>
+      ),
+      content: (
+        <Text c="red">
+          Description in a <Code>Text</Code> component with color red
+        </Text>
+      ),
+    },
+    {
+      id: 'step-2',
+      title: 'Simple Title String',
+      content: (tourController: OnboardingTourController) => (
+        <Text>
+          Description by using the function <Code>(tourController: OnboardingTourController)</Code> so we can get some more information such as the step: {tourController.currentStepIndex}
+        </Text>
+      ),
+    },
+    {
+      id: 'step-3',
+      content: <LoginForm />,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Title
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Description
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Content
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fO={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1);return(0,b.jsx)(eg.f,{tour:[{id:"step-1",title:"Step 1 Title",content:"Content for step 1",focusRevealProps:{popoverProps:{position:"top"}}},{id:"step-2",title:"Step 2 Title",content:"Content for step 2",focusRevealProps:a=>({overlayProps:{color:"#f00"},popoverProps:{position:"left-end"}})},{id:"step-3",title:"Step 3 Title",content:"Content for step 3",focusRevealProps:{popoverProps:{position:"right",shadow:"0 0 16px 8px rgba(0, 0, 255, 1)"}}}],started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Title"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",onClick:c,children:"Description"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",onClick:c,children:"Content"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step 1 Title',
+      content: 'Content for step 1',
+      focusRevealProps: {
+        popoverProps: {
+          position: 'top',
+        },
+      },
+    },
+    {
+      id: 'step-2',
+      title: 'Step 2 Title',
+      content: 'Content for step 2',
+      focusRevealProps: (tourController: OnboardingTourController) => {
+        return {
+          overlayProps: {
+            color: '#f00',
+          },
+          popoverProps: {
+            position: 'bottom',
+          },
+        };
+      },
+    },
+    {
+      id: 'step-3',
+      title: 'Step 3 Title',
+      content: 'Content for step 3',
+      focusRevealProps: {
+        popoverProps: {
+          position: 'top',
+          shadow: '0 0 16px 8px rgba(0, 0, 255, 1)',
+        },
+      },
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Title
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Description
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Content
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]};function fP({open:a}){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(eg.f.Target,{id:"step-2",children:(0,b.jsx)(d5.f,{onClick:a,children:"Step 2"})}),(0,b.jsx)(eg.f.Target,{id:"step-3",children:(0,b.jsx)(d5.f,{onClick:a,children:"Step 3"})})]})}let fQ={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),e=[{id:"step-1",title:"Step-1",content:(0,b.jsx)(dP.f,{color:"lime",children:"I'm a direct child of OnboardingTour"})},{id:"step-2",title:"Step-2",content:(0,b.jsx)(dP.f,{color:"yellow",children:"I'm not a direct child of OnboardingTour"})},{id:"step-3",title:"Step-3",content:(0,b.jsx)(dP.f,{color:"yellow",children:"I'm not a direct child of OnboardingTour"})}];return(0,b.jsx)(eg.f,{tour:e,started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,title:"The Title for all steps",withSkipButton:!1,maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Step 1"}),(0,b.jsx)(fP,{open:c})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Divider, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function AnotherComponent({ open }: { open: () => void }) {
+  return (
+    <>
+      <OnboardingTour.Target id="step-2">
+        <Button onClick={open}>Step 2</Button>
+      </OnboardingTour.Target>
+      <OnboardingTour.Target id="step-3">
+        <Button onClick={open}>Step 3</Button>
+      </OnboardingTour.Target>
+    </>
+  );
+}
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: <Badge color="lime">I'm a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title="The Title for all steps"
+      withSkipButton={false}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <AnotherComponent open={open} />
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]};function fR({open:a}){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(eg.f.Target,{id:"step-2",focusRevealProps:{popoverProps:{position:"top-end"}},children:(0,b.jsx)(d5.f,{onClick:a,children:"Step 2"})}),(0,b.jsx)(eg.f.Target,{id:"step-3",focusRevealProps:a=>({popoverProps:{position:"right-end"},overlayProps:{blur:16}}),children:(0,b.jsx)(d5.f,{onClick:a,children:"Step 3"})})]})}let fS={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1),e=[{id:"step-1",title:"Step-1",content:(0,b.jsx)(dP.f,{color:"lime",children:"I'm a direct child of OnboardingTour"})},{id:"step-2",title:"Step-2",content:(0,b.jsx)(dP.f,{color:"yellow",children:"I'm not a direct child of OnboardingTour"})},{id:"step-3",title:"Step-3",content:(0,b.jsx)(dP.f,{color:"yellow",children:"I'm not a direct child of OnboardingTour"})}];return(0,b.jsx)(eg.f,{tour:e,started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,title:"The Title for all steps",withSkipButton:!1,maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(ej.f,{w:200,gap:32,children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Step 1"}),(0,b.jsx)(fR,{open:c})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Divider, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function AnotherComponent({ open }: { open: () => void }) {
+  return (
+    <>
+      <OnboardingTour.Target
+        id="step-2"
+        focusRevealProps={{ popoverProps: { position: 'top-end' } }}
+      >
+        <Button onClick={open}>Step 2</Button>
+      </OnboardingTour.Target>
+      <OnboardingTour.Target
+        id="step-3"
+        focusRevealProps={{ popoverProps: { position: 'right-end' }, overlayProps: { blur: 16 } }}
+      >
+        <Button onClick={open}>Step 3</Button>
+      </OnboardingTour.Target>
+    </>
+  );
+}
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: <Badge color="lime">I'm a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title="The Title for all steps"
+      withSkipButton={false}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <AnotherComponent open={open} />
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fT={type:"code",component:function(){let[a,{open:c,close:d}]=(0,ek.f)(!1);return(0,b.jsx)(eg.f,{tour:[{id:"step-1",title:"Step-1",content:"Content of the Step 1"},{id:"step-2",title:"Step-2",content:"Content of the Step 2"},{id:"step-3",title:"Step-3",content:"Content of the Step 3"}],focusRevealProps:{popoverProps:{position:"top"}},started:a,onOnboardingTourEnd:d,onOnboardingTourSkip:d,title:a=>(0,b.jsx)(a3.f,{c:"blue",order:4,children:a.currentStep?.title}),content:a=>(0,b.jsx)(W.f,{c:"lime",size:"lg",children:a.currentStep?.content}),maw:400,children:(0,b.jsxs)(ej.f,{justify:"center",align:"center",children:[(0,b.jsx)(d5.f,{size:"md",radius:256,variant:"gradient",onClick:c,children:"👉 Click here to Start the Tour 👈"}),(0,b.jsx)(ei.f,{my:32}),(0,b.jsxs)(cc.f,{children:[(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-1",onClick:c,children:"Step 1"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-2",onClick:c,children:"Step 2"}),(0,b.jsx)(d5.f,{"data-onboarding-tour-id":"step-3",onClick:c,children:"Step 3"})]})]})})},defaultExpanded:!1,code:[{fileName:"Demo.tsx",code:`
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Content of the Step 1',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Content of the Step 2',
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Content of the Step 3',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      focusRevealProps={{
+        popoverProps: {
+          position: 'top',
+        },
+      }}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title={(tourController: OnboardingTourController) => (
+        <Title c="blue" order={4}>
+          {tourController.currentStep?.title as string}
+        </Title>
+      )}
+      content={(tourController: OnboardingTourController) => (
+        <Text c="lime" size="lg">
+          {tourController.currentStep?.content as string}
+        </Text>
+      )}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Group>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Group>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+`,language:"tsx"}]},fU=()=>(0,b.jsx)(ed,{size:20,stroke:2.5,color:"var(--mantine-color-teal-6)","aria-label":"Supported"}),fV=()=>(0,b.jsx)(ef,{size:18,stroke:2,color:"var(--mantine-color-red-6)","aria-label":"Not available"}),fW=({title:a,note:c})=>(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(W.f,{size:"sm",fw:500,children:a}),c&&(0,b.jsx)(W.f,{size:"xs",c:"dimmed",children:c})]});function fX(a){let c={a:"a",blockquote:"blockquote",code:"code",h2:"h2",h3:"h3",li:"li",p:"p",pre:"pre",strong:"strong",ul:"ul",...dD(),...a.components},{Demo:d}=c;return d||fZ("Demo",!0),as||fZ("Table",!1),as.Tbody||fZ("Table.Tbody",!0),as.Td||fZ("Table.Td",!0),as.Th||fZ("Table.Th",!0),as.Thead||fZ("Table.Thead",!0),as.Tr||fZ("Table.Tr",!0),(0,b.jsxs)(b.Fragment,{children:[(0,b.jsxs)(c.blockquote,{children:["\n",(0,b.jsxs)(c.p,{children:[(0,b.jsx)(c.strong,{children:"Upgrading from an older major version?"})," See the ",(0,b.jsx)(c.a,{href:"/?t=migrations",children:"Upgrade guide"})," for breaking changes and step-by-step migration instructions."]}),"\n"]}),"\n",(0,b.jsx)(c.h2,{id:"installation",children:"Installation"}),"\n",(0,b.jsx)(ec,{packages:"@gfazioli/mantine-onboarding-tour"}),"\n",(0,b.jsx)(c.p,{children:"After installation import package styles at the root of your application:"}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"import '@gfazioli/mantine-onboarding-tour/styles.css';\n"})}),"\n",(0,b.jsxs)(c.p,{children:["You can import styles within a layer ",(0,b.jsx)(c.code,{children:"@layer mantine-onboarding-tour"})," by importing ",(0,b.jsx)(c.code,{children:"@gfazioli/mantine-onboarding-tour/styles.layer.css"})," file."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"import '@gfazioli/mantine-onboarding-tour/styles.layer.css';\n"})}),"\n",(0,b.jsx)(c.h2,{id:"comparison-with-mantine-core-tour",children:"Comparison with Mantine core Tour"}),"\n",(0,b.jsxs)(c.p,{children:["Since version 9.7, Mantine core ships a first-party ",(0,b.jsx)(c.a,{href:"https://mantine.dev/core/tour/",children:"Tour"})," component. The basics overlap — a spotlight overlay around each target, a step tooltip with Skip / Back / Next, keyboard navigation and focus management — but the two make different trade-offs."]}),"\n","\n","\n","\n",(0,b.jsxs)(as,{striped:!0,withTableBorder:!0,withColumnBorders:!0,verticalSpacing:"sm",my:"md",children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{children:"Capability"}),(0,b.jsx)(as.Th,{ta:"center",w:140,children:"OnboardingTour"}),(0,b.jsx)(as.Th,{ta:"center",w:140,children:"Core Tour"})]})}),(0,b.jsxs)(as.Tbody,{children:[(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Typed step data and render functions",note:"OnboardingTourStep<T> carries your own typed fields, and header, title, content and footer can be functions of the tour controller"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Focus effects on the target",note:"11 focusedMode effects — pulse, glow in four colors, border, shake, rotate, scale, elastic, zoom — or none"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Backdrop blur",note:"overlayProps.blur (2px by default) besides color and opacity — core sets overlayColor"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Built-in stepper",note:"Clickable step dots under the content (withStepper), or your own via stepper — core shows a text counter"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Responsive popover placement",note:"position, offset, width and arrowSize accept breakpoint maps, e.g. bottom on mobile and left from sm"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Loop mode",note:"loop wraps from the last step to the first and back"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Completion and skip told apart",note:"onOnboardingTourComplete and onOnboardingTourSkip, plus onOnboardingTourEnd for both — core reports onClose either way"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Standalone highlight",note:"OnboardingTour.FocusReveal and FocusReveal.Group highlight and reveal elements outside a tour"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Steps without a target",note:"Both show them in the middle of the screen, for a welcome or a closing step"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Keyboard navigation",note:"Both: ← / → between steps, mirrored in right-to-left layouts"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Close on Escape or overlay click",note:"Both: closeOnEscape (on by default) and closeOnOverlayClick (off by default)"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Accessible step dialog",note:"Both: a dialog named by the step title, focus moved in and given back at the end, step counter announced — core also traps the focus inside the tooltip while the overlay is shown"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Interactive target",note:"OnboardingTour leaves the highlighted element clickable (disableTargetInteraction blocks it) — core blocks it unless withOverlayInteraction"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Scroll the target into view",note:"OnboardingTour: eased scrolling inside any container (scrollableRef) that stops when the user scrolls — core: scrollIntoView when the target is not visible, or your scrollToHandler"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Spotlight padding and radius per step",note:"cutoutPadding / cutoutRadius here, spotlightPadding / spotlightRadius in core"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Target by selector or ref",note:"core points each step at a CSS selector or a ref, anywhere in the page, and waits for a selector that mounts later — OnboardingTour matches data-onboarding-tour-id on its children, or OnboardingTour.Target"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Beacon mode",note:'mode="beacon" puts a pulsing beacon on every target, opened in any order'})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Controlled current step",note:"step, defaultStep and onStepChange — OnboardingTour is started from outside and moves through its controller"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Per-step open and close callbacks",note:"onStepOpen / onStepClose on the tour and on each step — OnboardingTour reports every change with onOnboardingTourChange"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(fW,{title:"Animated move between steps",note:"Spotlight and tooltip glide to the next target (stepTransitionDuration) — OnboardingTour closes one popover and opens the next"})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fV,{})}),(0,b.jsx)(as.Td,{ta:"center",children:(0,b.jsx)(fU,{})})]})]})]}),"\n",(0,b.jsxs)(c.p,{children:[(0,b.jsx)(c.strong,{children:"When to use which."})," Reach for the core ",(0,b.jsx)(c.code,{children:"Tour"})," when steps should point at any element by selector or ref, when you want beacons the user opens in any order, or when the current step lives in your own state. Reach for ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," when the tour is part of the design — focus effects, a blurred backdrop, a stepper, popovers that move with the breakpoint — when steps carry their own typed data, when it loops, when you need to know whether the user finished or skipped, or when you want to highlight elements without a tour at all."]}),"\n",(0,b.jsx)(c.h2,{id:"example",children:"Example"}),"\n",(0,b.jsx)(c.p,{children:"Here is a full page example of an Onboarding Tour."}),"\n",(0,b.jsx)(d5.f,{component:"a",href:`${d4.default.env.NEXT_PUBLIC_BASE_PATH||""}/demo`,target:"_blank",rightSection:(0,b.jsx)(ee,{style:{width:(0,_.t)(18),height:(0,_.t)(18)},stroke:1.5}),fullWidth:!0,justify:"space-between",h:50,px:20,radius:"md",children:(0,b.jsx)(c.p,{children:"Open Onboarding Tour example page"})}),"\n",(0,b.jsx)(c.h2,{id:"usage",children:"Usage"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," component allows to create onboarding experiences for your users."]}),"\n",(0,b.jsx)(d,{data:fg}),"\n",(0,b.jsx)(c.h2,{id:"onboardingtourstep",children:"OnboardingTourStep"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," interface defines the structure of each step in the tour."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"export type OnboardingTourStep<\n  T extends Record<string, unknown> = Record<string, unknown>,\n> = {\n  /** Unique id of the tour. Will be use for the data-onboarding-tour-id attribute */\n  id: string;\n\n  /** Header of the tour. You can also pass a React component here */\n  header?:\n    | React.ReactNode\n    | ((\n        tourController: OnboardingTourController<T>\n      ) => React.ReactNode);\n\n  /** Title of the tour. You can also pass a React component here */\n  title?:\n    | React.ReactNode\n    | ((\n        tourController: OnboardingTourController<T>\n      ) => React.ReactNode);\n\n  /** Custom Content of the tour. You can also pass a React component here */\n  content?:\n    | React.ReactNode\n    | ((\n        tourController: OnboardingTourController<T>\n      ) => React.ReactNode);\n\n  /** Footer of the tour. You can also pass a React component here */\n  footer?:\n    | React.ReactNode\n    | ((\n        tourController: OnboardingTourController<T>\n      ) => React.ReactNode);\n\n  /** Props passed to FocusReveal */\n  focusRevealProps?:\n    | OnboardingTourFocusRevealProps\n    | ((\n        tourController: OnboardingTourController<T>\n      ) => OnboardingTourFocusRevealProps);\n\n  /** Padding around the cutout highlight area for this step (px). Overrides tour-level cutoutPadding. */\n  cutoutPadding?: number;\n\n  /** Border radius of the cutout highlight area for this step (px). Overrides tour-level cutoutRadius. */\n  cutoutRadius?: number;\n} & T;\n"})}),"\n",(0,b.jsxs)(c.p,{children:["The type is generic: custom properties are type-safe via the ",(0,b.jsx)(c.code,{children:"T"})," parameter (e.g., ",(0,b.jsx)(c.code,{children:"OnboardingTourStep<{ price: number }>"}),"). See the ",(0,b.jsx)(c.a,{href:"#custom-entry",children:"Custom entry"})," section for an example."]}),"\n",(0,b.jsxs)(c.p,{children:["Both ",(0,b.jsx)(c.code,{children:"header"}),", ",(0,b.jsx)(c.code,{children:"title"}),", ",(0,b.jsx)(c.code,{children:"content"}),", and ",(0,b.jsx)(c.code,{children:"footer"})," can be a string, a React component, or a function that receives ",(0,b.jsx)(c.code,{children:"tourController"})," and returns a React component.\nYou can use the ",(0,b.jsx)(c.code,{children:"OnboardingTourController"})," to access the current step and its properties, such as ",(0,b.jsx)(c.code,{children:"currentStep.id"}),", ",(0,b.jsx)(c.code,{children:"currentStep.title"}),", and so on."]}),"\n",(0,b.jsxs)(c.p,{children:["You may also set up the ",(0,b.jsx)(c.code,{children:"focusRevealProps"})," to customize the ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component for each step. This allows you to control the focus and reveal behavior of the tour step.\nIn this case, ",(0,b.jsx)(c.code,{children:"focusRevealProps"})," can be either an object of type ",(0,b.jsx)(c.code,{children:"OnboardingTourFocusRevealProps"})," or a function that receives ",(0,b.jsx)(c.code,{children:"tourController"})," and returns an object of type ",(0,b.jsx)(c.code,{children:"OnboardingTourFocusRevealProps"}),"."]}),"\n",(0,b.jsx)(d,{data:fO}),"\n",(0,b.jsx)(c.h2,{id:"onboardingtourcontroller",children:"OnboardingTourController"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTourController"})," interface provides the current state of the tour. It also provides a series of actions to interact with the tour, such as the action to go to the next step ",(0,b.jsx)(c.code,{children:"nextStep()"})," or to end the tour ",(0,b.jsx)(c.code,{children:"endTour()"}),"."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"export type OnboardingTourController = Readonly<{\n  /** List of tour steps */\n  tour: OnboardingTourStep[];\n\n  /** Current step */\n  currentStep: OnboardingTourStep | undefined;\n\n  /** Current step index of the tour. Zero-based index */\n  currentStepIndex: number | undefined;\n\n  /** ID of the selected tour */\n  selectedStepId: string | undefined;\n\n  /** Set the current index */\n  setCurrentStepIndex: (index: number) => void;\n\n  /** Start the tour */\n  startTour: () => void;\n\n  /** End the tour programmatically */\n  endTour: () => void;\n\n  /** Skip the tour (user dismissed) */\n  skipTour: () => void;\n\n  /** Go to the next tour */\n  nextStep: () => void;\n\n  /** Go to the previous tour */\n  prevStep: () => void;\n\n  /** Options of the tour */\n  options: OnboardingTourOptions;\n}>;\n"})}),"\n",(0,b.jsx)(c.h2,{id:"tour-lifecycle-callbacks",children:"Tour Lifecycle Callbacks"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," component provides callbacks to distinguish between different tour endings:"]}),"\n",(0,b.jsxs)(as,{striped:!0,highlightOnHover:!0,withTableBorder:!0,withColumnBorders:!0,children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{children:"Callback"}),(0,b.jsx)(as.Th,{children:"When it fires"})]})}),(0,b.jsxs)(as.Tbody,{children:[(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"onOnboardingTourStart"})}),(0,b.jsx)(as.Td,{children:"The tour starts"})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"onOnboardingTourChange"})}),(0,b.jsx)(as.Td,{children:"The active step changes"})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"onOnboardingTourComplete"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(c.p,{children:'The user finishes the last step (clicks "End")'})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"onOnboardingTourSkip"})}),(0,b.jsx)(as.Td,{children:'The user clicks the "Skip" button'})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"onOnboardingTourEnd"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(c.p,{children:"Always fires when the tour ends, whether completed or skipped"})})]})]})]}),"\n",(0,b.jsxs)(c.p,{children:["Use ",(0,b.jsx)(c.code,{children:"onOnboardingTourEnd"})," if you don't need to distinguish between completion and skip. Use ",(0,b.jsx)(c.code,{children:"onOnboardingTourComplete"})," and ",(0,b.jsx)(c.code,{children:"onOnboardingTourSkip"})," when you need different behavior (e.g., saving progress, showing a different message)."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"<OnboardingTour\n  tour={onboardingSteps}\n  started={started}\n  onOnboardingTourComplete={() => {\n    // User finished all steps\n    markTourAsCompleted();\n  }}\n  onOnboardingTourSkip={() => {\n    // User dismissed the tour early\n    markTourAsSkipped();\n  }}\n  onOnboardingTourEnd={() => {\n    // Always called — close the tour UI\n    close();\n  }}\n>\n  {/* Your content */}\n</OnboardingTour>\n"})}),"\n",(0,b.jsx)(c.h2,{id:"keyboard-navigation",children:"Keyboard navigation"}),"\n",(0,b.jsx)(c.p,{children:"The tour can be driven from the keyboard. The arrow keys are left to the highlighted element and to any field that uses them itself (inputs, sliders, tabs, menus…), and a key pressed with a modifier is ignored."}),"\n",(0,b.jsxs)(as,{striped:!0,highlightOnHover:!0,withTableBorder:!0,withColumnBorders:!0,children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{children:"Key"}),(0,b.jsx)(as.Th,{children:"Action"}),(0,b.jsx)(as.Th,{children:"Prop"})]})}),(0,b.jsxs)(as.Tbody,{children:[(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"→"})}),(0,b.jsx)(as.Td,{children:"Next step, completes the tour on the last step"}),(0,b.jsx)(as.Td,{children:(0,b.jsxs)(c.p,{children:[(0,b.jsx)(bf,{children:"withKeyboardNavigation"})," (default ",(0,b.jsx)(bf,{children:"true"}),")"]})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"←"})}),(0,b.jsx)(as.Td,{children:"Previous step, never ends the tour from the first step"}),(0,b.jsx)(as.Td,{children:(0,b.jsxs)(c.p,{children:[(0,b.jsx)(bf,{children:"withKeyboardNavigation"})," (default ",(0,b.jsx)(bf,{children:"true"}),")"]})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"Escape"})}),(0,b.jsx)(as.Td,{children:"Skips the tour, like the Skip button"}),(0,b.jsx)(as.Td,{children:(0,b.jsxs)(c.p,{children:[(0,b.jsx)(bf,{children:"closeOnEscape"})," (default ",(0,b.jsx)(bf,{children:"true"}),")"]})})]})]})]}),"\n",(0,b.jsxs)(c.p,{children:["In a right-to-left layout the arrows are mirrored. Set ",(0,b.jsx)(c.code,{children:"closeOnOverlayClick"})," to skip the tour with a click on the overlay around the highlighted element."]}),"\n",(0,b.jsx)(c.h2,{id:"step-counter",children:"Step counter"}),"\n",(0,b.jsxs)(c.p,{children:["Set ",(0,b.jsx)(c.code,{children:"withStepCounter"})," to show the position in the tour between the Skip and the navigation buttons. Use ",(0,b.jsx)(c.code,{children:"stepCounterLabel"})," to translate it: it receives the current step (starting from 1) and the number of steps."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"<OnboardingTour\n  tour={onboardingSteps}\n  started={started}\n  withStepCounter\n  stepCounterLabel={(current, total) => `Passo ${current} di ${total}`}\n/>\n"})}),"\n",(0,b.jsx)(c.h2,{id:"steps-without-a-target",children:"Steps without a target"}),"\n",(0,b.jsxs)(c.p,{children:["A step whose ",(0,b.jsx)(c.code,{children:"id"})," matches no element, neither a child with ",(0,b.jsx)(c.code,{children:"data-onboarding-tour-id"})," nor an ",(0,b.jsx)(c.code,{children:"OnboardingTour.Target"}),", is shown in the middle of the screen, over the overlay. Use it for a welcome or a closing step."]}),"\n",(0,b.jsx)(d,{data:ff}),"\n",(0,b.jsx)(c.h2,{id:"accessibility",children:"Accessibility"}),"\n",(0,b.jsxs)(c.ul,{children:["\n",(0,b.jsx)(c.li,{children:"Every step popover is a dialog named by the step title and described by the step content"}),"\n",(0,b.jsxs)(c.li,{children:["When a step opens, the focus moves into its popover (",(0,b.jsx)(c.code,{children:"withAutoFocus"}),", default ",(0,b.jsx)(c.code,{children:"true"}),"), so a keyboard or screen reader user lands on it"]}),"\n",(0,b.jsxs)(c.li,{children:["When the tour ends, the focus goes back to the element that had it when the tour started (",(0,b.jsx)(c.code,{children:"returnFocus"}),", default ",(0,b.jsx)(c.code,{children:"true"}),")"]}),"\n",(0,b.jsxs)(c.li,{children:["With ",(0,b.jsx)(c.code,{children:"withStepCounter"}),", each step change is announced (",(0,b.jsx)(c.code,{children:'aria-live="polite"'}),")"]}),"\n"]}),"\n",(0,b.jsx)(c.h2,{id:"define-the-onboarding-tour",children:"Define the onboarding tour"}),"\n",(0,b.jsxs)(c.p,{children:["You can define your onboarding tour by using the ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," array."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"const onboardingSteps: OnboardingTourStep[] = [\n  {\n    id: 'welcome',\n    // Simple string\n    title: 'Welcome to the Onboarding Tour Component',\n    // Component\n    content: <Text size=\"lg\">Hello world!</Text>,\n  },\n  {\n    id: 'subtitle',\n    title: 'Another title',\n    content: (tourController: OnboardingTourController) => (\n      <Text size=\"lg\">\n        Hello world! {tourController.currentStep.id}\n      </Text>\n    ),\n  },\n];\n"})}),"\n",(0,b.jsx)(d,{data:fN}),"\n",(0,b.jsxs)(c.p,{children:["You may also handle the ",(0,b.jsx)(c.code,{children:"header"}),", ",(0,b.jsx)(c.code,{children:"title"}),", ",(0,b.jsx)(c.code,{children:"content"}),", and ",(0,b.jsx)(c.code,{children:"footer"})," by using the ",(0,b.jsx)(c.code,{children:"OnBoardingTour"})," component props. In this case the ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," will be ignored."]}),"\n",(0,b.jsx)(d,{data:fq}),"\n",(0,b.jsxs)(c.p,{children:["Anyway, the ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," are always available in the ",(0,b.jsx)(c.code,{children:"OnboardingTourController"})," and you can use them to display any variant. Fo example,"]}),"\n",(0,b.jsx)(d,{data:fT}),"\n",(0,b.jsx)(c.h2,{id:"custom-entry",children:"Custom entry"}),"\n",(0,b.jsxs)(c.p,{children:["You may use any custom entry in the ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," list to customize the tour. For example, here we're going to display some extra information in the footer, by using a custom property ",(0,b.jsx)(c.code,{children:"price"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"const onboardingSteps: OnboardingTourStep[] = [\n  {\n    id: 'step-2',\n    title: 'Step-2',\n    description: 'Description of the Step 2',\n    price: 12,\n  },\n];\n"})}),"\n",(0,b.jsxs)(c.p,{children:["Then we can use the ",(0,b.jsx)(c.code,{children:"footer"})," prop to display the ",(0,b.jsx)(c.code,{children:"price"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"<OnboardingTour\n  footer={(onboardingTour: OnboardingTourController) => {\n    if (onboardingTour.currentStep?.price) {\n      return onboardingTour.currentStep?.price;\n    }\n    return null;\n  }}\n/>\n"})}),"\n",(0,b.jsx)(d,{data:fj}),"\n",(0,b.jsx)(c.h2,{id:"custom-popover-content",children:"Custom Popover Content"}),"\n",(0,b.jsx)(c.p,{children:"You may use the controller to override the default behavior of the tour or to add custom logic to the tour. For example, you could replace the default Popover content with a custom one:"}),"\n",(0,b.jsx)(d,{data:fo}),"\n",(0,b.jsx)(c.h2,{id:"custom-stepper",children:"Custom Stepper"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"stepper"})," prop allows you to customize the stepper of the tour. For example, you could use it to display a progress bar or a custom list of steps. Currently, the ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," component use the ",(0,b.jsx)(c.a,{href:"https://mantine.dev/core/stepper/",children:"Mantine Stepper"})," component. You can use the ",(0,b.jsx)(c.code,{children:"stepperProps"})," and ",(0,b.jsx)(c.code,{children:"stepperStepProps"})," props to customize the stepper. Of course, you can build your own using the ",(0,b.jsx)(c.code,{children:"stepper"})," prop."]}),"\n",(0,b.jsx)(d,{data:fp}),"\n",(0,b.jsx)(c.h2,{id:"onboardingtourtarget",children:"OnboardingTour.Target"}),"\n",(0,b.jsxs)(c.p,{children:["You have to use the ",(0,b.jsx)(c.code,{children:"OnboardingTour.Target"})," when your tour component are not visible as children of the ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," component.\nFor example, here is an example of a tour component that is not a child of the ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," component."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"function AnotherComponent() {\n  return (\n    <Group>\n      {/* ❌ This won't work */}\n      <Button data-onboarding-tour-id=\"my-button\">Click me</Button>\n      <Button>Cancel</Button>\n    </Group>\n  );\n}\n\nfunction Demo() {\n  const onboardingSteps: OnboardingTourStep[] = [\n    {\n      id: 'welcome',\n      title: 'Welcome to the Onboarding Tour Component',\n      content:\n        'This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users.',\n    },\n    {\n      id: 'my-button',\n      title: 'The New Action Button',\n      content: 'This is the content for my button',\n    },\n  ];\n\n  return (\n    <OnboardingTour tour={onboardingSteps} started={true}>\n      <div>\n        <Title data-onboarding-tour-id=\"welcome\">\n          Welcome to the Onboarding Tour Component\n        </Title>\n        <AnotherComponent />\n      </div>\n    </OnboardingTour>\n  );\n}\n"})}),"\n",(0,b.jsxs)(c.p,{children:["The above example won't work because we can't get the ",(0,b.jsx)(c.code,{children:"data-onboarding-tour-id"})," attribute of the ",(0,b.jsx)(c.code,{children:"AnotherComponent"})," component.\nIn this case you have to use the ",(0,b.jsx)(c.code,{children:"OnboardingTour.Target"})," component to make it work. In short, instead of using the ",(0,b.jsx)(c.code,{children:"data-onboarding-tour-id"})," attribute of the component, you have to wrap your component with ",(0,b.jsx)(c.code,{children:"OnboardingTour.Target"}),"."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"function AnotherComponent() {\n  return (\n    <Group>\n      {/* ✅ This will work */}\n      <OnboardingTour.Target id=\"my-button\">\n        <Button>Click me</Button>\n      </OnboardingTour.Target>\n      <Button>Cancel</Button>\n    </Group>\n  );\n}\n\nfunction Demo() {\n  const onboardingSteps: OnboardingTourStep[] = [\n    {\n      id: 'welcome',\n      title: 'Welcome to the Onboarding Tour Component',\n      content:\n        'This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users.',\n    },\n    {\n      id: 'my-button',\n      title: 'The New Action Button',\n      content: 'This is the content for my button',\n    },\n  ];\n\n  return (\n    <OnboardingTour tour={onboardingSteps} started={true}>\n      <div>\n        <Title data-onboarding-tour-id=\"welcome\">\n          Welcome to the Onboarding Tour Component\n        </Title>\n        <AnotherComponent />\n      </div>\n    </OnboardingTour>\n  );\n}\n"})}),"\n",(0,b.jsx)(d,{data:fQ}),"\n",(0,b.jsxs)(c.p,{children:["You may also set up the ",(0,b.jsx)(c.code,{children:"focusRevealProps"})," to customize the ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component for each target. This allows you to control the focus and reveal behavior of the tour step.\nIn this case, ",(0,b.jsx)(c.code,{children:"focusRevealProps"})," can be either an object of type ",(0,b.jsx)(c.code,{children:"OnboardingTourFocusRevealProps"})," or a function that receives ",(0,b.jsx)(c.code,{children:"tourController"})," and returns an object of type ",(0,b.jsx)(c.code,{children:"OnboardingTourFocusRevealProps"}),"."]}),"\n",(0,b.jsx)(d,{data:fS}),"\n",(0,b.jsx)(c.h2,{id:"onboardingtourfocusreveal",children:"OnboardingTour.FocusReveal"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component allows highlighting and making any component on your page more visible. The highlighting process can be controlled by three main properties:"]}),"\n",(0,b.jsxs)(c.ul,{children:["\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.code,{children:"withOverlay"}),": displays a dark overlay across the entire page except for the highlighted component"]}),"\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.code,{children:"withReveal"}),": scrolls the page to make the component to be highlighted visible"]}),"\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.code,{children:"focusEffect"}),": applies a series of predefined effects when the component is highlighted"]}),"\n"]}),"\n",(0,b.jsxs)(c.p,{children:["Naturally, we have the ",(0,b.jsx)(c.code,{children:"focused"})," prop that controls when the component should be highlighted."]}),"\n",(0,b.jsxs)(c.blockquote,{children:["\n",(0,b.jsxs)(c.p,{children:[(0,b.jsx)(c.strong,{children:"Note"}),": In all examples, we use the ",(0,b.jsx)(c.code,{children:"onBlur"})," event to remove focus from the component for demonstration purposes. In a real-world scenario, you might also use the ",(0,b.jsx)(c.code,{children:"focused"})," prop to control the focus state."]}),"\n"]}),"\n",(0,b.jsx)(d,{data:em}),"\n",(0,b.jsx)(c.h2,{id:"uncontrolled-mode",children:"Uncontrolled Mode"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component can also be used in an uncontrolled mode. In this mode, the component will automatically highlight the children."]}),"\n",(0,b.jsx)(d,{data:fb}),"\n",(0,b.jsx)(c.h2,{id:"disable-target-interaction",children:"Disable target interaction"}),"\n",(0,b.jsxs)(c.p,{children:["When the target is focused, you can prevent mouse/keyboard interaction with the highlighted element by setting ",(0,b.jsx)(c.code,{children:"disableTargetInteraction"}),". This is useful when you want users to read the popover content and navigate the tour without interacting with the underlying component."]}),"\n",(0,b.jsx)(d,{data:er}),"\n",(0,b.jsx)(c.h2,{id:"onboardingtourfocusrevealgroup",children:"OnboardingTour.FocusReveal.Group"}),"\n",(0,b.jsxs)(c.p,{children:["If you want to highlight multiple components, you can use the ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal.Group"})," component. This component allows you to highlight multiple components at the same time.\nThis also allows for controlling multiple ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," components simultaneously, setting some common properties for all the components."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"export interface OnboardingTourFocusRevealGroupProps {\n  /** FocusReveal mode/effects when focused */\n  focusedMode?: OnboardingTourFocusRevealFocusedMode;\n\n  /** Indicator if element should be revealed. Default `false` */\n  withReveal?: boolean;\n\n  /** Will render overlay if set to `true` */\n  withOverlay?: boolean;\n\n  /** Props passed down to `Overlay` component */\n  overlayProps?: OverlayProps & ElementProps<'div'>;\n\n  /** Props passed down to the `Transition` component that used to animate the Overlay, use to configure duration and animation type, `{ duration: 150, transition: 'fade' }` by default */\n  transitionProps?: TransitionOverride;\n\n  /** Content */\n  children?: React.ReactNode;\n}\n"})}),"\n",(0,b.jsxs)(c.blockquote,{children:["\n",(0,b.jsxs)(c.p,{children:[(0,b.jsx)(c.strong,{children:"Note"}),": The ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal.Group"})," component does not have the ",(0,b.jsx)(c.code,{children:"focused"})," prop. Instead, use the ",(0,b.jsx)(c.code,{children:"focused"})," prop in the ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component. In addition, the ",(0,b.jsx)(c.code,{children:"withReveal"})," prop is set to ",(0,b.jsx)(c.code,{children:"false"})," by default. The ",(0,b.jsx)(c.code,{children:"defaultFocused"})," prop is set to ",(0,b.jsx)(c.code,{children:"true"})," by default."]}),"\n"]}),"\n",(0,b.jsx)(d,{data:eu}),"\n",(0,b.jsxs)(c.p,{children:["Below another example of using the ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal.Group"})," component."]}),"\n",(0,b.jsx)(d,{data:e3}),"\n",(0,b.jsx)(c.h2,{id:"withreveal",children:"withReveal"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"withReveal"})," props scrolls the page to make the component to be highlighted visible. This is useful when the component is not visible on the screen. Internally, the component uses the ",(0,b.jsx)(c.code,{children:"scrollIntoView"})," method to make the component visible, from the Mantine ",(0,b.jsx)(c.code,{children:"useScrollIntoView()"})," hook."]}),"\n",(0,b.jsxs)(c.p,{children:["Of course, you can customize the scroll behavior by using the ",(0,b.jsx)(c.code,{children:"revealProps"})," prop. This prop accepts the same properties as the ",(0,b.jsx)(c.code,{children:"useScrollIntoView()"})," method."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"interface ScrollIntoViewParams {\n  /** callback fired after scroll */\n  // onScrollFinish?: () => void; // See below\n\n  /** duration of scroll in milliseconds */\n  duration?: number;\n\n  /** axis of scroll */\n  axis?: 'x' | 'y';\n\n  /** custom mathematical easing function */\n  easing?: (t: number) => number;\n\n  /** additional distance between nearest edge and element */\n  offset?: number;\n\n  /** indicator if animation may be interrupted by user scrolling */\n  cancelable?: boolean;\n\n  /** prevents content jumping in scrolling lists with multiple targets */\n  isList?: boolean;\n}\n"})}),"\n",(0,b.jsx)(d,{data:e9}),"\n",(0,b.jsxs)(c.blockquote,{children:["\n",(0,b.jsxs)(c.p,{children:[(0,b.jsx)(c.strong,{children:"Note"}),": The ",(0,b.jsx)(c.code,{children:"onScrollFinish"})," callback is not available in the ",(0,b.jsx)(c.code,{children:"revealsProps"})," prop. Instead, use the ",(0,b.jsx)(c.code,{children:"onRevealFinish"})," prop."]}),"\n"]}),"\n",(0,b.jsx)(c.h2,{id:"withoverlay",children:"withOverlay"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"withOverlay"})," prop displays a dark overlay across the entire page except for the highlighted component. This is useful when you want to focus the user's attention on a specific component. The overlay is customizable by using the ",(0,b.jsx)(c.code,{children:"overlayProps"})," prop."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"interface OverlayProps {\n  /** Controls overlay background-color opacity 0–1, disregarded when gradient prop is set, 0.6 by default */\n  backgroundOpacity?: number;\n\n  /** Overlay background blur, 0 by default */\n  blur?: string | number;\n\n  /** Determines whether content inside overlay should be vertically and horizontally centered, false by default */\n  center?: boolean;\n\n  /** Content inside overlay */\n  children?: React.ReactNode;\n\n  /** Overlay background-color, #000 by default */\n  color?: BackgroundColor;\n\n  /** Determines whether overlay should have fixed position instead of absolute, false by default */\n  fixed?: boolean;\n\n  /** Changes overlay to gradient. If set, color prop is ignored */\n  gradient?: string;\n\n  /** Key of theme.radius or any valid CSS value to set border-radius, 0 by default */\n  radius?: MantineRadius | number;\n\n  /** Overlay z-index, 200 by default */\n  zIndex?: string | number;\n}\n"})}),"\n",(0,b.jsx)(d,{data:e4}),"\n",(0,b.jsx)(c.h2,{id:"scrollableref",children:"scrollableRef"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"scrollableRef"})," prop allows you to specify a custom scrollable element. This is useful when the component to be highlighted is inside a scrollable container. The ",(0,b.jsx)(c.code,{children:"scrollableRef"})," prop accepts a ",(0,b.jsx)(c.code,{children:"React.RefObject<HTMLElement>"}),"."]}),"\n",(0,b.jsx)(c.h3,{id:"with-simple-paper-container",children:"With simple Paper container"}),"\n",(0,b.jsx)(d,{data:e5}),"\n",(0,b.jsxs)(c.p,{children:["Below, by using the ",(0,b.jsx)(c.code,{children:"ScrollArea"})," component, we can create a scrollable container."]}),"\n",(0,b.jsx)(c.h3,{id:"scrollarea",children:"ScrollArea"}),"\n",(0,b.jsx)(d,{data:fa}),"\n",(0,b.jsx)(c.h2,{id:"custom-focus-mode",children:"Custom Focus Mode"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component allows you to create a custom focus mode. This is useful when you want to create a custom focus effect."]}),"\n",(0,b.jsx)(d,{data:et}),"\n",(0,b.jsx)(c.h2,{id:"with-popover",children:"With Popover"}),"\n",(0,b.jsxs)(c.p,{children:["In addition to focus and reveal, you can add a ",(0,b.jsx)(c.code,{children:"Popover"})," display when the element gains focus by using the ",(0,b.jsx)(c.code,{children:"popoverContent"})," prop."]}),"\n",(0,b.jsx)(d,{data:e6}),"\n",(0,b.jsxs)(c.p,{children:["You can use the ",(0,b.jsx)(c.code,{children:"popoverProps"})," prop (are the same as the Mantine ",(0,b.jsx)(c.code,{children:"Popover"})," component. You can find the documentation ",(0,b.jsx)(c.a,{href:"https://mantine.dev/core/popover/?t=props",children:"here"}),") to manipulate the Mantine ",(0,b.jsx)(c.code,{children:"Popover"})," component."]}),"\n",(0,b.jsx)(d,{data:e7}),"\n",(0,b.jsx)(c.h3,{id:"popover-width",children:"Popover width"}),"\n",(0,b.jsxs)(c.p,{children:["The popover dropdown has a ",(0,b.jsxs)(c.strong,{children:["default ",(0,b.jsx)(c.code,{children:"max-width"})," of ",(0,b.jsx)(c.code,{children:"400px"})]}),", so wide or non-wrapping content (images, code blocks, fixed-width layouts) stays inside the viewport instead of overflowing. Note that ",(0,b.jsx)(c.code,{children:"maw"})," set on ",(0,b.jsx)(c.code,{children:"<OnboardingTour>"})," (or a step) sizes the ",(0,b.jsx)(c.strong,{children:"inner content box"}),", not the dropdown itself — to size the dropdown, use ",(0,b.jsx)(c.code,{children:"popoverProps"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"<OnboardingTour\n  focusRevealProps={{\n    popoverProps: {\n      // Size the dropdown *up to* the 400px cap:\n      width: 320,\n      // Go wider than 400px — raise or remove the cap (`width` alone cannot exceed max-width; use 'none' to remove it):\n      styles: { dropdown: { maxWidth: 560 } },\n    },\n  }}\n  tour={steps}\n>\n  {/* ... */}\n</OnboardingTour>\n"})}),"\n",(0,b.jsxs)(c.p,{children:[(0,b.jsx)(c.code,{children:"styles.dropdown.maxWidth"})," is applied after the internal ",(0,b.jsx)(c.code,{children:"width"}),", so it wins over the default ",(0,b.jsx)(c.code,{children:"width: 'max-content'"}),". Because the cap is a ",(0,b.jsx)(c.code,{children:"max-width"}),", ",(0,b.jsx)(c.code,{children:"popoverProps.width"})," can only make the dropdown ",(0,b.jsx)(c.strong,{children:"narrower"})," than ",(0,b.jsx)(c.code,{children:"400px"})," — to make it ",(0,b.jsx)(c.strong,{children:"wider"}),", raise (or remove) the cap via ",(0,b.jsx)(c.code,{children:"styles.dropdown.maxWidth"}),". Both accept per-tour and per-step values via ",(0,b.jsx)(c.code,{children:"focusRevealProps"}),"."]}),"\n",(0,b.jsxs)(c.p,{children:["Reveal the card below: the popover holds a long paragraph but stays capped at ",(0,b.jsx)(c.code,{children:"400px"})," and wraps instead of overflowing."]}),"\n",(0,b.jsx)(d,{data:e8}),"\n",(0,b.jsx)(c.h2,{id:"example-cycle",children:"Example: Cycle"}),"\n",(0,b.jsxs)(c.p,{children:["Here are some examples of how to use the ",(0,b.jsx)(c.code,{children:"OnboardingTour.FocusReveal"})," component in different scenarios."]}),"\n",(0,b.jsx)(d,{data:eo}),"\n",(0,b.jsx)(c.h2,{id:"example-multiple-focus-components",children:"Example: Multiple Focus components"}),"\n",(0,b.jsx)(d,{data:eq}),"\n",(0,b.jsx)(c.h2,{id:"responsive-behavior",children:"Responsive Behavior"}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"OnboardingTour"})," component is responsive by default. Popover ",(0,b.jsx)(c.code,{children:"position"}),", ",(0,b.jsx)(c.code,{children:"offset"}),", ",(0,b.jsx)(c.code,{children:"width"}),", and ",(0,b.jsx)(c.code,{children:"arrowSize"})," accept responsive objects that map Mantine breakpoints to values, powered by ",(0,b.jsx)(c.code,{children:"useMatches()"})," under the hood."]}),"\n",(0,b.jsxs)(c.p,{children:["By default, the popover appears at the ",(0,b.jsx)(c.strong,{children:"bottom"})," on mobile (",(0,b.jsx)(c.code,{children:"base"}),") and on the ",(0,b.jsx)(c.strong,{children:"left"})," on larger screens (",(0,b.jsx)(c.code,{children:"sm"}),"+):"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"// Default popover props (you don't need to set these explicitly)\npopoverProps: {\n  position: { base: 'bottom', sm: 'left' },\n  withArrow: true,\n  arrowSize: 16,\n  offset: -4,\n  middlewares: { shift: { padding: 20 }, flip: true },\n  preventPositionChangeWhenVisible: false,\n}\n// The dropdown is additionally capped at `max-width: 400px` by default (see \"Popover width\").\n"})}),"\n",(0,b.jsx)(c.h3,{id:"responsive-demo",children:"Responsive Demo"}),"\n",(0,b.jsx)(c.p,{children:"Try the full-page responsive demo to see the behavior at different screen sizes:"}),"\n",(0,b.jsx)(d5.f,{component:"a",href:`${d4.default.env.NEXT_PUBLIC_BASE_PATH||""}/responsive`,target:"_blank",rightSection:(0,b.jsx)(ee,{style:{width:(0,_.t)(18),height:(0,_.t)(18)},stroke:1.5}),fullWidth:!0,justify:"space-between",h:50,px:20,radius:"md",children:(0,b.jsx)(c.p,{children:"Open Responsive Onboarding Tour example page"})}),"\n",(0,b.jsx)(c.h3,{id:"responsive-props",children:"Responsive Props"}),"\n",(0,b.jsxs)(c.p,{children:["The following popover props accept responsive objects (",(0,b.jsx)(c.code,{children:"ResponsiveProp<T>"}),"):"]}),"\n",(0,b.jsxs)(c.ul,{children:["\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.strong,{children:(0,b.jsx)(c.code,{children:"position"})}),": ",(0,b.jsx)(c.code,{children:"FloatingPosition | { base: 'bottom', sm: 'left', lg: 'top' }"})]}),"\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.strong,{children:(0,b.jsx)(c.code,{children:"offset"})}),": ",(0,b.jsx)(c.code,{children:"number | { base: 8, sm: -4 }"})]}),"\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.strong,{children:(0,b.jsx)(c.code,{children:"width"})}),": ",(0,b.jsx)(c.code,{children:"PopoverWidth | { base: 'target', sm: 300 }"})]}),"\n",(0,b.jsxs)(c.li,{children:[(0,b.jsx)(c.strong,{children:(0,b.jsx)(c.code,{children:"arrowSize"})}),": ",(0,b.jsx)(c.code,{children:"number | { base: 12, sm: 16 }"})]}),"\n"]}),"\n",(0,b.jsxs)(c.p,{children:["All other ",(0,b.jsx)(c.code,{children:"PopoverProps"})," (e.g., ",(0,b.jsx)(c.code,{children:"withArrow"}),", ",(0,b.jsx)(c.code,{children:"radius"}),", ",(0,b.jsx)(c.code,{children:"shadow"}),", ",(0,b.jsx)(c.code,{children:"middlewares"}),") work as usual."]}),"\n",(0,b.jsx)(c.h3,{id:"per-step-responsive-configuration",children:"Per-Step Responsive Configuration"}),"\n",(0,b.jsxs)(c.p,{children:["Each step can define its own responsive positioning via ",(0,b.jsx)(c.code,{children:"focusRevealProps"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"const steps: OnboardingTourStep[] = [\n  {\n    id: 'step1',\n    title: 'Bottom on mobile, right on desktop',\n    content: 'Position adapts to screen size',\n    focusRevealProps: {\n      popoverProps: {\n        position: { base: 'bottom', sm: 'right' },\n        offset: { base: 8, sm: -4 },\n      },\n    },\n  },\n  {\n    id: 'step2',\n    title: 'Top on mobile, left on large screens',\n    content: 'Different breakpoints per step',\n    focusRevealProps: {\n      popoverProps: {\n        position: { base: 'top', lg: 'left' },\n        width: { base: 'target', md: 350 },\n      },\n    },\n  },\n];\n"})}),"\n",(0,b.jsx)(c.h2,{id:"scroll-behavior",children:"Scroll Behavior"}),"\n",(0,b.jsxs)(c.p,{children:["When a step activates, the target element is automatically scrolled into view and ",(0,b.jsx)(c.strong,{children:"centered"})," in the viewport. The Floating UI ",(0,b.jsx)(c.code,{children:"shift"})," and ",(0,b.jsx)(c.code,{children:"flip"})," middlewares then ensure the popover stays fully visible regardless of the resolved position."]}),"\n",(0,b.jsxs)(c.p,{children:["Because the tour keeps moving the target around, the popover keeps re-positioning ",(0,b.jsx)(c.strong,{children:"while a step is visible"})," by default — the library sets ",(0,b.jsx)(c.code,{children:"preventPositionChangeWhenVisible: false"})," in its default ",(0,b.jsx)(c.code,{children:"popoverProps"}),". Mantine 9.3 changed the ",(0,b.jsx)(c.code,{children:"Popover"})," default for this prop to ",(0,b.jsx)(c.code,{children:"true"})," (the popover picks its side on open and no longer flips or shifts while it stays visible); the tour opts out so its scroll-and-reposition behavior is identical across Mantine versions. To pin the popover's side on open instead, set it back to ",(0,b.jsx)(c.code,{children:"true"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"<OnboardingTour\n  focusRevealProps={{ popoverProps: { preventPositionChangeWhenVisible: true } }}\n  tour={steps}\n>\n  {/* ... */}\n</OnboardingTour>\n"})}),"\n",(0,b.jsx)(c.h2,{id:"cutout-highlight",children:"Cutout Highlight"}),"\n",(0,b.jsxs)(c.p,{children:["When the tour is active, a persistent overlay covers the page with a ",(0,b.jsx)(c.strong,{children:"cutout hole"})," around the focused element. By default the cutout has ",(0,b.jsx)(c.code,{children:"8px"})," padding and ",(0,b.jsx)(c.code,{children:"8px"})," border radius, but you can customize both values at the tour level and per step."]}),"\n",(0,b.jsx)(c.h3,{id:"props",children:"Props"}),"\n",(0,b.jsxs)(as,{striped:!0,highlightOnHover:!0,withTableBorder:!0,withColumnBorders:!0,children:[(0,b.jsx)(as.Thead,{children:(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Th,{children:"Prop"}),(0,b.jsx)(as.Th,{children:"Type"}),(0,b.jsx)(as.Th,{children:"Default"}),(0,b.jsx)(as.Th,{children:"Description"})]})}),(0,b.jsxs)(as.Tbody,{children:[(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"cutoutPadding"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"number"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"8"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(c.p,{children:"Padding around the cutout highlight area (px)"})})]}),(0,b.jsxs)(as.Tr,{children:[(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"cutoutRadius"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"number"})}),(0,b.jsx)(as.Td,{children:(0,b.jsx)(bf,{children:"8"})}),(0,b.jsx)(as.Td,{children:(0,b.jsxs)(c.p,{children:["Border radius of the cutout. Use ",(0,b.jsx)(bf,{children:"9999"})," for\ncircular elements."]})})]})]})]}),"\n",(0,b.jsxs)(c.p,{children:["Both props can be set on ",(0,b.jsx)(c.code,{children:"<OnboardingTour>"})," (tour-level default) and on individual ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," objects (per-step override). The resolution order is: ",(0,b.jsx)(c.strong,{children:"step > tour > default (8)"}),"."]}),"\n",(0,b.jsx)(c.h3,{id:"circular-and-custom-cutouts",children:"Circular and custom cutouts"}),"\n",(0,b.jsxs)(c.p,{children:["For circular elements like avatars or icon buttons, set ",(0,b.jsx)(c.code,{children:"cutoutRadius: 9999"})," on the step. For pill-shaped buttons, use a moderate radius like ",(0,b.jsx)(c.code,{children:"24"}),". Steps that don't specify these props inherit the tour-level values."]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"const steps: OnboardingTourStep[] = [\n  {\n    id: 'avatar',\n    title: 'Your Profile',\n    content: 'Click your avatar to open settings.',\n    cutoutPadding: 4,\n    cutoutRadius: 9999, // circular cutout\n  },\n  {\n    id: 'action-button',\n    title: 'Get Started',\n    content: 'This uses a pill-shaped cutout.',\n    cutoutPadding: 6,\n    cutoutRadius: 24,\n  },\n  {\n    id: 'panel',\n    title: 'Dashboard',\n    content: 'Default rectangular cutout (8px padding, 8px radius).',\n    // inherits tour-level defaults\n  },\n];\n"})}),"\n",(0,b.jsx)(d,{data:fi})]})}function fY(a={}){let{wrapper:c}={...dD(),...a.components};return c?(0,b.jsx)(c,{...a,children:(0,b.jsx)(fX,{...a})}):fX(a)}function fZ(a,b){throw Error("Expected "+(b?"component":"object")+" `"+a+"` to be defined: you likely forgot to import, pass, or provide it.")}function f$(a){let c={a:"a",code:"code",h2:"h2",h3:"h3",p:"p",pre:"pre",strong:"strong",...dD(),...a.components};return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(c.h2,{id:"upgrade-guide",children:"Upgrade guide"}),"\n",(0,b.jsxs)(c.p,{children:["This page collects the ",(0,b.jsx)(c.strong,{children:"breaking changes"})," and ",(0,b.jsx)(c.strong,{children:"migration steps"})," for each major version of ",(0,b.jsx)(c.code,{children:"@gfazioli/mantine-onboarding-tour"}),". If you are starting a new project, you can skip this page — everything here is about updating existing code from an older version."]}),"\n",(0,b.jsxs)(c.p,{children:["New features introduced in a release (that do not break anything) are ",(0,b.jsx)(c.strong,{children:"not"})," listed here. See the ",(0,b.jsx)(c.a,{href:"https://github.com/gfazioli/mantine-onboarding-tour/releases",children:"GitHub Releases"})," page or the newsletter for the full changelog."]}),"\n",(0,b.jsx)(c.h2,{id:"v3",children:"v3"}),"\n",(0,b.jsx)(c.h3,{id:"breaking-changes-in-v3",children:"Breaking changes in v3"}),"\n",(0,b.jsx)(c.p,{children:(0,b.jsxs)(c.strong,{children:["1. ",(0,b.jsx)(c.code,{children:"onOnboardingTourClose"})," has been removed"]})}),"\n",(0,b.jsxs)(c.p,{children:["Replace it with ",(0,b.jsx)(c.code,{children:"onOnboardingTourComplete"}),", ",(0,b.jsx)(c.code,{children:"onOnboardingTourSkip"}),", or ",(0,b.jsx)(c.code,{children:"onOnboardingTourEnd"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"// v2\n<OnboardingTour onOnboardingTourClose={() => setStarted(false)} />\n\n// v3\n<OnboardingTour\n  onOnboardingTourComplete={() => markAsCompleted()}\n  onOnboardingTourSkip={() => markAsSkipped()}\n  onOnboardingTourEnd={() => setStarted(false)}\n/>\n"})}),"\n",(0,b.jsxs)(c.p,{children:["If you don't need to distinguish between completion and skip, use ",(0,b.jsx)(c.code,{children:"onOnboardingTourEnd"})," alone — it fires in both cases."]}),"\n",(0,b.jsx)(c.p,{children:(0,b.jsxs)(c.strong,{children:["2. ",(0,b.jsx)(c.code,{children:"responsive"}),", ",(0,b.jsx)(c.code,{children:"mobileBreakpoint"}),", and ",(0,b.jsx)(c.code,{children:"mobilePosition"})," have been removed"]})}),"\n",(0,b.jsxs)(c.p,{children:["The popover is now always responsive. Use responsive objects on ",(0,b.jsx)(c.code,{children:"popoverProps"})," instead:"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"// v2\n<OnboardingTour responsive mobileBreakpoint=\"sm\" mobilePosition=\"bottom\" />\n\n// v3 — responsive by default, no props needed\n// Default position: { base: 'bottom', sm: 'left' }\n// To customize:\n<OnboardingTour\n  focusRevealProps={{\n    popoverProps: {\n      position: { base: 'bottom', sm: 'right' },\n    },\n  }}\n/>\n"})}),"\n",(0,b.jsxs)(c.p,{children:["Per-step responsive positioning via ",(0,b.jsx)(c.code,{children:"focusRevealProps"}),":"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"const steps: OnboardingTourStep[] = [\n  {\n    id: 'step1',\n    title: 'Welcome',\n    content: 'Hello!',\n    focusRevealProps: {\n      popoverProps: {\n        position: { base: 'top', md: 'right' },\n        offset: { base: 8, md: -4 },\n      },\n    },\n  },\n];\n"})}),"\n",(0,b.jsx)(c.p,{children:(0,b.jsxs)(c.strong,{children:["3. ",(0,b.jsx)(c.code,{children:"useOnboardingTour"})," hook has been removed from the public API"]})}),"\n",(0,b.jsxs)(c.p,{children:["This hook was internal and created isolated state disconnected from the ",(0,b.jsx)(c.code,{children:"<OnboardingTour>"})," component. All tour control is available through props and render functions:"]}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"// v2\nimport { useOnboardingTour } from '@gfazioli/mantine-onboarding-tour';\n\n// v3 — remove the import, use component props instead\n<OnboardingTour\n  content={(controller) => (\n    <div>Step {controller.currentStepIndex}</div>\n  )}\n/>;\n"})}),"\n",(0,b.jsx)(c.p,{children:(0,b.jsxs)(c.strong,{children:["4. ",(0,b.jsx)(c.code,{children:"OnboardingTourStep"})," now requires a generic for custom properties"]})}),"\n",(0,b.jsx)(c.pre,{children:(0,b.jsx)(c.code,{className:"language-tsx",children:"// v2\nconst steps: OnboardingTourStep[] = [\n  { id: 'step1', title: 'Hello', price: 9.99 },\n];\n\n// v3\nconst steps: OnboardingTourStep<{ price: number }>[] = [\n  { id: 'step1', title: 'Hello', price: 9.99 },\n];\n"})}),"\n",(0,b.jsx)(c.p,{children:(0,b.jsxs)(c.strong,{children:["5. ",(0,b.jsx)(c.code,{children:"popoverProps"})," type changed to ",(0,b.jsx)(c.code,{children:"ResponsivePopoverProps"})]})}),"\n",(0,b.jsxs)(c.p,{children:["The ",(0,b.jsx)(c.code,{children:"position"}),", ",(0,b.jsx)(c.code,{children:"offset"}),", ",(0,b.jsx)(c.code,{children:"width"}),", and ",(0,b.jsx)(c.code,{children:"arrowSize"})," properties now accept ",(0,b.jsx)(c.code,{children:"ResponsiveProp<T>"})," (a scalar or a breakpoint-to-value object). All other ",(0,b.jsx)(c.code,{children:"PopoverProps"})," work as before."]})]})}function f_(a={}){let{wrapper:c}={...dD(),...a.components};return c?(0,b.jsx)(c,{...a,children:(0,b.jsx)(f$,{...a})}):f$(a)}let f0={OnboardingTour:{selectors:{popoverContent:"The styles applied to the popover content",stepCounter:"The step counter, shown with `withStepCounter`",centered:"The dialog of a step whose id matches no element, shown in the middle of the screen"},vars:{}},OnboardingTourFocusReveal:{selectors:{focused:"Styles applied when component is focused",overlay:"Styles applied to overlay element"},vars:{},modifiers:[{modifier:"data-onboarding-tour-focus-reveal-focused",selector:"focused",value:"true | false"},{modifier:"data-onboarding-tour-focus-reveal-mode",selector:"focused",value:ev.join(" | ")}]}};a.s(["default",0,function(){return(0,b.jsxs)(d1.f,{children:[(0,b.jsx)(d0,{data:d2.f}),(0,b.jsx)(dO,{docgen:d3.default,componentsProps:["OnboardingTour","OnboardingTourTarget","OnboardingTourFocusReveal","OnboardingTourFocusRevealGroup"],componentPrefix:"OnboardingTour",componentsStyles:["OnboardingTour","OnboardingTourFocusReveal"],stylesApiData:f0,migrations:(0,b.jsx)(f_,{}),children:(0,b.jsx)(fY,{})})]})}],13321)},46588,(a,b,c)=>{(window.__NEXT_P=window.__NEXT_P||[]).push(["/",()=>a.r(13321)]),b.hot&&b.hot.dispose(function(){window.__NEXT_P.push(["/"])})},62248,a=>{a.v({contentWrapper:"G7prqW_contentWrapper",main:"G7prqW_main",tab:"G7prqW_tab",tabContent:"G7prqW_tabContent",tabIcon:"G7prqW_tabIcon",tabInner:"G7prqW_tabInner",tableOfContents:"G7prqW_tableOfContents",tabsWrapper:"G7prqW_tabsWrapper"})},29801,a=>{a.v({code:"vyJi-q_code",icon:"vyJi-q_icon",tab:"vyJi-q_tab"})},10674,a=>{a.v({code:"gnfoGa_code",li:"gnfoGa_li",link:"gnfoGa_link",paragraph:"gnfoGa_paragraph",title:"gnfoGa_title",titleLink:"gnfoGa_titleLink",titleOffset:"gnfoGa_titleOffset",ul:"gnfoGa_ul"})},25181,a=>{a.v({icon:"M-wpNq_icon",root:"M-wpNq_root"})},4469,a=>{a.v({description:"_5dxj5W_description",links:"_5dxj5W_links",root:"_5dxj5W_root",title:"_5dxj5W_title"})},86156,a=>{a.v({body:"V2HS7a_body",icon:"V2HS7a_icon",label:"V2HS7a_label",root:"V2HS7a_root"})},31052,a=>{a.v({root:"B48zWq_root",search:"B48zWq_search",searchIcon:"B48zWq_searchIcon",section:"B48zWq_section",title:"B48zWq_title"})},80104,a=>{a.v({group:"_8hCRvG_group",groupsHeader:"_8hCRvG_groupsHeader",root:"_8hCRvG_root",section:"_8hCRvG_section",title:"_8hCRvG_title"})},31434,a=>{a.v({code:"ppJXuq_code"})},67275,a=>{a.v({editPage:"oTL85a_editPage",editPageIcon:"oTL85a_editPageIcon",inner:"oTL85a_inner",items:"oTL85a_items",link:"oTL85a_link",title:"oTL85a_title",wrapper:"oTL85a_wrapper"})},92106,a=>{a.v({custom:"OVMqeW_custom"})},79826,(a,b,c)=>{b.exports=JSON.parse('{"OnboardingTour":{"props":{"children":{"defaultValue":null,"description":"Child elements","name":"children","required":true,"type":{"name":"React.ReactNode"}},"closeOnEscape":{"defaultValue":"true","description":"Skip the tour when <code>Escape</code> is pressed.","name":"closeOnEscape","required":false,"type":{"name":"boolean"}},"closeOnOverlayClick":{"defaultValue":"false","description":"Skip the tour when the overlay around the highlighted element is clicked.","name":"closeOnOverlayClick","required":false,"type":{"name":"boolean"}},"content":{"defaultValue":null,"description":"Content of the tour. You can also pass a React component here","name":"content","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"cutoutPadding":{"defaultValue":null,"description":"Padding around the cutout highlight area in pixels. Default: <code>8</code>","name":"cutoutPadding","required":false,"type":{"name":"number"}},"cutoutRadius":{"defaultValue":null,"description":"Border radius of the cutout highlight area in pixels. Use a large value (e.g. <code>9999</code>) for circular elements. Default: <code>8</code>","name":"cutoutRadius","required":false,"type":{"name":"number"}},"endStepNavigation":{"defaultValue":null,"description":"Navigation end button label or Component. used when the tour is over and is not in loop","name":"endStepNavigation","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"focusRevealProps":{"defaultValue":null,"description":"Props passed to FocusReveal","name":"focusRevealProps","required":false,"type":{"name":"OnboardingTourFocusRevealProps | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => OnboardingTourFocusRevealProps) | undefined"}},"footer":{"defaultValue":null,"description":"Footer of the tour. You can also pass a React component here","name":"footer","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"header":{"defaultValue":null,"description":"Header of the tour. You can also pass a React component here","name":"header","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"loop":{"defaultValue":null,"description":"Loop the tour","name":"loop","required":false,"type":{"name":"boolean"}},"nextStepNavigation":{"defaultValue":null,"description":"Navigation next button label or Component","name":"nextStepNavigation","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"onOnboardingTourChange":{"defaultValue":null,"description":"Triggered when the active step changes","name":"onOnboardingTourChange","required":false,"type":{"name":"(tourStep: OnboardingTourStep<Record<string, unknown>>) => void"}},"onOnboardingTourComplete":{"defaultValue":null,"description":"Triggered when the tour is completed (user finishes the last step)","name":"onOnboardingTourComplete","required":false,"type":{"name":"() => void"}},"onOnboardingTourEnd":{"defaultValue":null,"description":"Triggered when the tour ends (always called, whether completed or skipped)","name":"onOnboardingTourEnd","required":false,"type":{"name":"() => void"}},"onOnboardingTourSkip":{"defaultValue":null,"description":"Triggered when the tour is skipped (user clicks Skip)","name":"onOnboardingTourSkip","required":false,"type":{"name":"() => void"}},"onOnboardingTourStart":{"defaultValue":null,"description":"Triggered when the tour starts","name":"onOnboardingTourStart","required":false,"type":{"name":"() => void"}},"prevStepNavigation":{"defaultValue":null,"description":"Navigation prev button label or Component","name":"prevStepNavigation","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"returnFocus":{"defaultValue":"true","description":"Give the focus back to the element that had it when the tour started, once the tour ends.","name":"returnFocus","required":false,"type":{"name":"boolean"}},"skipNavigation":{"defaultValue":null,"description":"Navigation close button label or Component","name":"skipNavigation","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"started":{"defaultValue":null,"description":"Controlled started state","name":"started","required":true,"type":{"name":"boolean"}},"stepCounterLabel":{"defaultValue":"(current, total) => `${current} of ${total}`","description":"Step counter text. Receives the 1-based current step and the total number of steps.","name":"stepCounterLabel","required":false,"type":{"name":"(current: number, total: number) => ReactNode"}},"stepper":{"defaultValue":null,"description":"Stepper component","name":"stepper","required":false,"type":{"name":"((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode) | undefined"}},"stepperProps":{"defaultValue":null,"description":"Stepper props","name":"stepperProps","required":false,"type":{"name":"Omit<StepperProps, \\"children\\">"}},"stepperStepProps":{"defaultValue":null,"description":"Stepper.Step props","name":"stepperStepProps","required":false,"type":{"name":"Omit<StepperStepProps, \\"children\\">"}},"title":{"defaultValue":null,"description":"Title of the tour. You can also pass a React component here","name":"title","required":false,"type":{"name":"ReactNode | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)"}},"tour":{"defaultValue":null,"description":"","name":"tour","required":true,"type":{"name":"OnboardingTourStep[]"}},"withAutoFocus":{"defaultValue":null,"description":"Move the keyboard focus into the popover when a step opens, so keyboard and screen reader users land on it","name":"withAutoFocus","required":false,"type":{"name":"boolean"}},"withKeyboardNavigation":{"defaultValue":"true","description":"Navigate the steps with the arrow keys (<code>→</code> next, <code>←</code> previous, mirrored in RTL). Ignored while the focus is inside the highlighted element or a field that uses the arrows itself.","name":"withKeyboardNavigation","required":false,"type":{"name":"boolean"}},"withNextButton":{"defaultValue":null,"description":"Show the next button","name":"withNextButton","required":false,"type":{"name":"boolean"}},"withPrevButton":{"defaultValue":null,"description":"Show the previous button","name":"withPrevButton","required":false,"type":{"name":"boolean"}},"withSkipButton":{"defaultValue":null,"description":"Show the skip button","name":"withSkipButton","required":false,"type":{"name":"boolean"}},"withStepCounter":{"defaultValue":null,"description":"Show a step counter (e.g. \\"2 of 5\\") between the skip and the navigation buttons. Changes are announced to screen readers.","name":"withStepCounter","required":false,"type":{"name":"boolean"}},"withStepper":{"defaultValue":null,"description":"Show the stepper","name":"withStepper","required":false,"type":{"name":"boolean"}}}},"OnboardingTourTarget":{"props":{"children":{"defaultValue":null,"description":"Target element","name":"children","required":true,"type":{"name":"React.ReactNode"}},"focusRevealProps":{"defaultValue":null,"description":"Props passed to FocusReveal","name":"focusRevealProps","required":false,"type":{"name":"OnboardingTourFocusRevealProps | ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => OnboardingTourFocusRevealProps) | undefined"}},"id":{"defaultValue":null,"description":"The <code>data-onboarding-tour-id</code> attribute of the target element","name":"id","required":true,"type":{"name":"string"}},"refProp":{"defaultValue":null,"description":"Key of the prop that should be used to get element ref","name":"refProp","required":false,"type":{"name":"string"}}}},"OnboardingTourFocusReveal":{"props":{"children":{"defaultValue":null,"description":"Content","name":"children","required":false,"type":{"name":"React.ReactNode"}},"defaultFocused":{"defaultValue":null,"description":"Uncontrolled OnboardingTourFocusReveal initial focused state","name":"defaultFocused","required":false,"type":{"name":"boolean"}},"disableTargetInteraction":{"defaultValue":null,"description":"Disable interactions on the target component","name":"disableTargetInteraction","required":false,"type":{"name":"boolean"}},"focused":{"defaultValue":null,"description":"Controlled OnboardingTourFocusReveal focused state","name":"focused","required":false,"type":{"name":"boolean"}},"focusedMode":{"defaultValue":null,"description":"OnboardingTourFocusReveal mode/effects when focused","name":"focusedMode","required":false,"type":{"name":"\\"border\\" | \\"none\\" | \\"elastic\\" | \\"glow\\" | \\"glow-blue\\" | \\"glow-green\\" | \\"glow-red\\" | \\"pulse\\" | \\"rotate\\" | \\"scale\\" | \\"shake\\" | \\"zoom\\"","raw":"\\"border\\" | \\"none\\" | \\"elastic\\" | \\"glow\\" | \\"glow-blue\\" | \\"glow-green\\" | \\"glow-red\\" | \\"pulse\\" | \\"rotate\\" | \\"scale\\" | \\"shake\\" | \\"zoom\\" | undefined","value":[{"value":"undefined"},{"value":"\\"border\\""},{"value":"\\"none\\""},{"value":"\\"elastic\\""},{"value":"\\"glow\\""},{"value":"\\"glow-blue\\""},{"value":"\\"glow-green\\""},{"value":"\\"glow-red\\""},{"value":"\\"pulse\\""},{"value":"\\"rotate\\""},{"value":"\\"scale\\""},{"value":"\\"shake\\""},{"value":"\\"zoom\\""}]}},"focusedZIndex":{"defaultValue":null,"description":"z-index for the focused element (should be above the overlay). Defaults to 201.","name":"focusedZIndex","required":false,"type":{"name":"number"}},"onBlur":{"defaultValue":null,"description":"Called when OnboardingTourFocusReveal is blurred","name":"onBlur","required":false,"type":{"name":"() => void"}},"onChange":{"defaultValue":null,"description":"Called when OnboardingTourFocusReveal focused state changes","name":"onChange","required":false,"type":{"name":"(focused: boolean) => void"}},"onFocus":{"defaultValue":null,"description":"Called when OnboardingTourFocusReveal is focused","name":"onFocus","required":false,"type":{"name":"() => void"}},"onRevealFinish":{"defaultValue":null,"description":"Callback fired after scroll","name":"onRevealFinish","required":false,"type":{"name":"() => void"}},"overlayProps":{"defaultValue":null,"description":"Props passed down to <code>Overlay</code> component","name":"overlayProps","required":false,"type":{"name":"OverlayProps & ElementProps<\\"div\\">"}},"popoverContent":{"defaultValue":null,"description":"Dropdown content for Popover","name":"popoverContent","required":false,"type":{"name":"React.ReactNode"}},"popoverDropdownProps":{"defaultValue":null,"description":"Props passed down to the <code>Popover.Dropdown</code> element, for example <code>aria-*</code> attributes or a <code>className</code>","name":"popoverDropdownProps","required":false,"type":{"name":"Omit<PopoverDropdownProps, \\"children\\">"}},"popoverProps":{"defaultValue":null,"description":"Props passed down to the <code>Popover</code> component. Position, offset, width, and arrowSize accept responsive objects.","name":"popoverProps","required":false,"type":{"name":"ResponsivePopoverProps"}},"revealProps":{"defaultValue":null,"description":"Props passed down to <code>useScrollIntoView()</code> hooks","name":"revealProps","required":false,"type":{"name":"RevealProps"}},"scrollableRef":{"defaultValue":null,"description":"Ref to scrollable element","name":"scrollableRef","required":false,"type":{"name":"RefObject<HTMLDivElement | null>"}},"transitionProps":{"defaultValue":null,"description":"Props passed down to the <code>Transition</code> component that used to animate the Overlay, use to configure duration and animation type, <code>{ duration: 150, transition: \'fade\' }</code> by default","name":"transitionProps","required":false,"type":{"name":"TransitionProps"}},"withOverlay":{"defaultValue":null,"description":"Will render overlay if set to <code>true</code>","name":"withOverlay","required":false,"type":{"name":"boolean"}},"withReveal":{"defaultValue":null,"description":"Indicator if element should be revealed","name":"withReveal","required":false,"type":{"name":"boolean"}}}},"OnboardingTourFocusReveal.Group":{"props":{"children":{"defaultValue":null,"description":"Content","name":"children","required":false,"type":{"name":"React.ReactNode"}},"focusedMode":{"defaultValue":null,"description":"OnboardingTourFocusReveal mode/effects when focused","name":"focusedMode","required":false,"type":{"name":"\\"border\\" | \\"none\\" | \\"elastic\\" | \\"glow\\" | \\"glow-blue\\" | \\"glow-green\\" | \\"glow-red\\" | \\"pulse\\" | \\"rotate\\" | \\"scale\\" | \\"shake\\" | \\"zoom\\"","raw":"\\"border\\" | \\"none\\" | \\"elastic\\" | \\"glow\\" | \\"glow-blue\\" | \\"glow-green\\" | \\"glow-red\\" | \\"pulse\\" | \\"rotate\\" | \\"scale\\" | \\"shake\\" | \\"zoom\\" | undefined","value":[{"value":"undefined"},{"value":"\\"border\\""},{"value":"\\"none\\""},{"value":"\\"elastic\\""},{"value":"\\"glow\\""},{"value":"\\"glow-blue\\""},{"value":"\\"glow-green\\""},{"value":"\\"glow-red\\""},{"value":"\\"pulse\\""},{"value":"\\"rotate\\""},{"value":"\\"scale\\""},{"value":"\\"shake\\""},{"value":"\\"zoom\\""}]}},"overlayProps":{"defaultValue":null,"description":"Props passed down to <code>Overlay</code> component","name":"overlayProps","required":false,"type":{"name":"OverlayProps & ElementProps<\\"div\\">"}},"popoverProps":{"defaultValue":null,"description":"Props passed down to the <code>Popover</code> component. Position, offset, width, and arrowSize accept responsive objects.","name":"popoverProps","required":false,"type":{"name":"ResponsivePopoverProps"}},"transitionProps":{"defaultValue":null,"description":"Props passed down to the <code>Transition</code> component that used to animate the Overlay, use to configure duration and animation type, <code>{ duration: 150, transition: \'fade\' }</code> by default","name":"transitionProps","required":false,"type":{"name":"TransitionProps"}},"withOverlay":{"defaultValue":null,"description":"Will render overlay if set to <code>true</code>","name":"withOverlay","required":false,"type":{"name":"boolean"}},"withReveal":{"defaultValue":null,"description":"Indicator if element should be revealed. Default <code>false</code>","name":"withReveal","required":false,"type":{"name":"boolean"}}}},"OnboardingTourFocusRevealGroup":{"props":{"children":{"defaultValue":null,"description":"Content","name":"children","required":false,"type":{"name":"React.ReactNode"}},"focusedMode":{"defaultValue":null,"description":"OnboardingTourFocusReveal mode/effects when focused","name":"focusedMode","required":false,"type":{"name":"\\"border\\" | \\"none\\" | \\"elastic\\" | \\"glow\\" | \\"glow-blue\\" | \\"glow-green\\" | \\"glow-red\\" | \\"pulse\\" | \\"rotate\\" | \\"scale\\" | \\"shake\\" | \\"zoom\\"","raw":"\\"border\\" | \\"none\\" | \\"elastic\\" | \\"glow\\" | \\"glow-blue\\" | \\"glow-green\\" | \\"glow-red\\" | \\"pulse\\" | \\"rotate\\" | \\"scale\\" | \\"shake\\" | \\"zoom\\" | undefined","value":[{"value":"undefined"},{"value":"\\"border\\""},{"value":"\\"none\\""},{"value":"\\"elastic\\""},{"value":"\\"glow\\""},{"value":"\\"glow-blue\\""},{"value":"\\"glow-green\\""},{"value":"\\"glow-red\\""},{"value":"\\"pulse\\""},{"value":"\\"rotate\\""},{"value":"\\"scale\\""},{"value":"\\"shake\\""},{"value":"\\"zoom\\""}]}},"overlayProps":{"defaultValue":null,"description":"Props passed down to <code>Overlay</code> component","name":"overlayProps","required":false,"type":{"name":"OverlayProps & ElementProps<\\"div\\">"}},"popoverProps":{"defaultValue":null,"description":"Props passed down to the <code>Popover</code> component. Position, offset, width, and arrowSize accept responsive objects.","name":"popoverProps","required":false,"type":{"name":"ResponsivePopoverProps"}},"transitionProps":{"defaultValue":null,"description":"Props passed down to the <code>Transition</code> component that used to animate the Overlay, use to configure duration and animation type, <code>{ duration: 150, transition: \'fade\' }</code> by default","name":"transitionProps","required":false,"type":{"name":"TransitionProps"}},"withOverlay":{"defaultValue":null,"description":"Will render overlay if set to <code>true</code>","name":"withOverlay","required":false,"type":{"name":"boolean"}},"withReveal":{"defaultValue":null,"description":"Indicator if element should be revealed. Default <code>false</code>","name":"withReveal","required":false,"type":{"name":"boolean"}}}}}')},3828,(a,b,c)=>{b.exports=a.r(26990)}]);
