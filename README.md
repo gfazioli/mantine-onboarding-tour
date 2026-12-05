@@ -1,6 +1,6 @@
 # Mantine Onboarding Tour Component
 
-<img alt="Mantine Onboarding Tour" src="https://github.com/gfazioli/mantine-onboarding-tour/blob/master/logo.jpeg" />
+<img alt="Mantine Onboarding Tour" src="https://mantine-extensions.vercel.app/images/mantine-onboarding-tour.jpeg" />
 
 <div align="center">
   
@@ -113,6 +113,3 @@ Open source thrives when those who benefit can give back—even a small monthly 
 Your help truly matters.
 
 💚 [Become a sponsor](https://github.com/sponsors/gfazioli?o=esc) today and help me keep this project reliable, up‑to‑date, and growing for everyone.
-
----
-https://github.com/user-attachments/assets/93d39052-90be-45d7-a470-67f8727bc096
