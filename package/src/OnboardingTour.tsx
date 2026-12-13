@@ -14,8 +14,13 @@ import {
   useResolvedStylesApi,
   useStyles,
 } from '@mantine/core';
-import { useDidUpdate, useReducedMotion, useWindowEvent } from '@mantine/hooks';
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  useDidUpdate,
+  useIsomorphicEffect,
+  useReducedMotion,
+  useWindowEvent,
+} from '@mantine/hooks';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { buildCutoutPath, useCutoutRect } from './hooks/use-cutout-rect/use-cutout-rect';
 import {
   OnboardingTourController,
@@ -199,8 +204,6 @@ const ARROW_KEYS_OWNER_SELECTOR = [
   '[role="tree"]',
   '[data-onboarding-tour-focus-reveal-focused]',
 ].join(', ');
-
-const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
 
 /** Mantine's default z-index for popovers, used by the centered step as well */
 const POPOVER_Z_INDEX = 300;
@@ -496,9 +499,9 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       ? 0
       : Math.max(0, stepTransitionDuration ?? 0);
   const rootRef = useRef<HTMLDivElement>(null);
-  // A beacon's target: the step's own `target`, else the element with its id (a child, or the
-  // child of an `OnboardingTour.Target`)
-  const resolveBeaconTarget = useCallback((tourStep: OnboardingTourStep) => {
+  // A step's element in the page: its own `target`, else the element with its id (a child, or the
+  // child of an `OnboardingTour.Target`), found even when it is off-screen
+  const resolveStepElement = useCallback((tourStep: OnboardingTourStep) => {
     if (tourStep.target) {
       return resolveStepTarget(tourStep.target);
     }
@@ -507,8 +510,16 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ?? null
     );
   }, []);
+  // The open step's dialog, the newest: an outgoing popover can still be in the page for a frame
+  const getDialog = () => {
+    const dialogs = document.querySelectorAll<HTMLElement>(
+      `[data-onboarding-tour-dialog="${baseId}"]`
+    );
+    return dialogs[dialogs.length - 1] ?? null;
+  };
   const overlayRef = useRef<HTMLDivElement>(null);
   const paintedRef = useRef<GlideRect | null>(null);
+  const paintedPathRef = useRef('');
   const paint = useCallback((rect: GlideRect | null) => {
     paintedRef.current = rect;
     const overlay = overlayRef.current;
@@ -524,42 +535,42 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
           rect.r
         )}")`
       : '';
+    // A scroll repaints the same rect over and over
+    if (clipPath === paintedPathRef.current && overlay.style.clipPath === clipPath) {
+      return;
+    }
+    paintedPathRef.current = clipPath;
     overlay.style.clipPath = clipPath;
     overlay.style.setProperty('-webkit-clip-path', clipPath);
   }, []);
   // Whether the open step has an element (found or awaited), known once its render walked the children
   const expectsTargetRef = useRef(false);
-  const dialogSelector = `[data-onboarding-tour-dialog="${baseId}"]`;
   const glideOn = useStepGlide({
     duration: glideDuration,
     active: isTourActive,
     stepId: selectedTourId,
     resolveTarget: () => {
-      if (stepTarget) {
-        return resolveStepTarget(stepTarget);
-      }
-      if (!selectedTourId) {
+      const tourStep = onboardingTour.currentStep;
+      if (!tourStep) {
         return null;
       }
-      const escaped = typeof CSS !== 'undefined' ? CSS.escape(selectedTourId) : selectedTourId;
+      // A child portalled out of the tour's box is found by its focus mark instead
       return (
-        rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ??
-        document.querySelector<HTMLElement>('[data-onboarding-tour-focus-reveal-focused]')
+        resolveStepElement(tourStep) ??
+        (tourStep.target
+          ? null
+          : document.querySelector<HTMLElement>('[data-onboarding-tour-focus-reveal-focused]'))
       );
     },
     expectsTarget: () => expectsTargetRef.current,
     padding: resolvedCutoutPadding,
     radius: resolvedCutoutRadius,
-    // The newest: an outgoing popover can still be in the page for a frame
-    getDialog: () => {
-      const dialogs = document.querySelectorAll<HTMLElement>(dialogSelector);
-      return dialogs[dialogs.length - 1] ?? null;
-    },
+    getDialog,
     paint,
     paintedRef,
   });
 
-  useIsomorphicLayoutEffect(() => {
+  useIsomorphicEffect(() => {
     if (glideOn) {
       return;
     }
@@ -646,7 +657,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       const own = beacons.find(
         (b) => b.getAttribute('data-onboarding-tour-beacon') === String(index)
       );
-      const target = resolveBeaconTarget(tour[index]);
+      const target = resolveStepElement(tour[index]);
       const next =
         beacons.find((b) => Number(b.getAttribute('data-onboarding-tour-beacon')) > index) ??
         beacons[0];
@@ -739,8 +750,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
 
   useStepFocusTrap({
     active: isTourActive && !!trapFocus,
-    getDialog: () =>
-      document.querySelector<HTMLElement>(`[data-onboarding-tour-dialog="${CSS.escape(baseId)}"]`),
+    getDialog,
     // FocusReveal blocks a target with `pointer-events: none` when `disableTargetInteraction` is set
     getTarget: () => {
       const target = document.querySelector<HTMLElement>(
@@ -907,7 +917,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
           <OnboardingTourBeacons
             layerId={baseId}
             tour={tour}
-            resolve={resolveBeaconTarget}
+            resolve={resolveStepElement}
             position={beaconPosition ?? 'top-end'}
             offset={beaconOffset ?? 0}
             color={beaconColor}

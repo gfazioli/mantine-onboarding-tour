@@ -10,7 +10,7 @@ export interface GlideRect {
 }
 
 /** Solves a CSS `cubic-bezier()` timing function for `x` in 0..1 */
-export function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
+function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
   const cx = 3 * x1;
   const bx = 3 * (x2 - x1) - cx;
   const ax = 1 - cx - bx;
@@ -38,7 +38,7 @@ export function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
 }
 
 /** The glide's easing, the same curve as core Tour's step transition */
-export const glideEasing = cubicBezier(0.16, 1, 0.3, 1);
+const glideEasing = cubicBezier(0.16, 1, 0.3, 1);
 
 /** The padded rect of an element, its radius clamped as the cutout path clamps it */
 export function toGlideRect(
@@ -60,7 +60,14 @@ export function toGlideRect(
 /** A rect closed on its own centre: the hole of a step that has none */
 const closed = (rect: GlideRect): GlideRect => ({ cx: rect.cx, cy: rect.cy, w: 0, h: 0, r: 0 });
 
-const KEYS = ['cx', 'cy', 'w', 'h', 'r'] as const;
+/** A rect whose every field is `fn` of that field's name */
+const mapRect = (fn: (key: keyof GlideRect) => number): GlideRect => ({
+  cx: fn('cx'),
+  cy: fn('cy'),
+  w: fn('w'),
+  h: fn('h'),
+  r: fn('r'),
+});
 
 interface Point {
   x: number;
@@ -194,6 +201,8 @@ export function useStepGlide({
     let painted: GlideRect | null = from.cutout;
     let popoverOffset: Point | null = null;
     let dialog: HTMLElement | null = null;
+    // Looked up again only once it leaves the page (a target that remounts, one found late)
+    let element: HTMLElement | null = null;
 
     const tick = () => {
       const input = inputRef.current;
@@ -201,7 +210,9 @@ export function useStepGlide({
       const remaining = 1 - glideEasing(t);
 
       // Cutout
-      const element = input.resolveTarget();
+      if (!element?.isConnected) {
+        element = input.resolveTarget();
+      }
       const live = element
         ? toGlideRect(element.getBoundingClientRect(), input.padding, input.radius)
         : null;
@@ -214,15 +225,10 @@ export function useStepGlide({
           offsetTowardsLive = !!live;
           // So that this frame paints where the last one did
           const scale = remaining > 0.02 ? 1 / remaining : 0;
-          cutoutOffset = {} as GlideRect;
-          KEYS.forEach((key) => {
-            cutoutOffset![key] = (origin[key] - to[key]) * scale;
-          });
+          cutoutOffset = mapRect((key) => (origin[key] - to[key]) * scale);
         }
-        const next = {} as GlideRect;
-        KEYS.forEach((key) => {
-          next[key] = to[key] + cutoutOffset![key] * remaining;
-        });
+        const offset = cutoutOffset;
+        const next = mapRect((key) => to[key] + offset[key] * remaining);
         painted = next;
         input.paint(next.w > 0 && next.h > 0 ? next : null);
       }

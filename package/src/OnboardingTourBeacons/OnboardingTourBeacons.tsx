@@ -5,15 +5,14 @@ import {
   getThemeColor,
   useMantineTheme,
 } from '@mantine/core';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useIsomorphicEffect } from '@mantine/hooks';
+import React, { useEffect, useRef, useState } from 'react';
 import type { OnboardingTourStep } from '../hooks/use-onboarding-tour/use-onboarding-tour';
 import {
   ResponsiveProp,
   useResponsiveProp,
 } from '../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
 import { getBeaconPosition, OnboardingTourBeaconPosition } from './get-beacon-position';
-
-const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
 
 type GetStyles = (
   selector: 'beacon' | 'beaconPulse',
@@ -58,7 +57,7 @@ function Beacon({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [place, setPlace] = useState<{ x: number; y: number; visible: boolean } | null>(null);
 
-  useIsomorphicLayoutEffect(() => {
+  useIsomorphicEffect(() => {
     const element = resolve(step);
     const layer = origin.current;
     if (!element || !layer) {
@@ -157,10 +156,17 @@ export function OnboardingTourBeacons({
   const theme = useMantineTheme();
   const layerRef = useRef<HTMLDivElement>(null);
   const [tick, setTick] = useState(0);
+  // While a step is open the beacons are hidden: nothing to place until they come back, when
+  // `hidden` itself re-places them
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
+      if (hiddenRef.current) {
+        return;
+      }
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => setTick((value) => value + 1));
     };
