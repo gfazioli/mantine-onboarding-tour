@@ -44,6 +44,21 @@ export interface OnboardingTourBaseProps
   /** Controlled started state */
   started: boolean;
 
+  /** Controlled current step, zero-based: bind the tour to your own state (a URL parameter, saved progress). Next, Back, the stepper and the controller then call `onStepChange` instead of moving the tour. Out-of-range values are clamped to the first or last step */
+  step?: number;
+
+  /** Step an uncontrolled tour starts from. @default 0 */
+  defaultStep?: number;
+
+  /** Called with the step the tour moves to (Next, Back, a stepper click, the arrow keys or the controller). Not called when the tour starts or ends */
+  onStepChange?: (step: number) => void;
+
+  /** Called with the index of each step that opens. Each step can also take its own `onStepOpen` */
+  onStepOpen?: (step: number) => void;
+
+  /** Called with the index of each step that closes: before the next step opens, and when the tour ends (completed, skipped, Escape, overlay click). Each step can also take its own `onStepClose` */
+  onStepClose?: (step: number) => void;
+
   /** Props passed to FocusReveal */
   focusRevealProps?:
     | OnboardingTourFocusRevealProps
@@ -122,6 +137,11 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const {
     tour,
     started,
+    step,
+    defaultStep,
+    onStepChange,
+    onStepOpen,
+    onStepClose,
     loop,
     focusRevealProps: _focusRevealProps,
     cutoutPadding: _cutoutPadding,
@@ -153,6 +173,12 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   });
 
   const tourState = useOnboardingTour(tour, {
+    active: started,
+    step,
+    defaultStep,
+    onStepChange,
+    onStepOpen,
+    onStepClose,
     loop,
     onOnboardingTourStart,
     onOnboardingTourEnd,

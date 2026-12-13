@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { OnboardingTourFocusRevealProps } from '../../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
 
 export type OnboardingTourStep<T extends Record<string, unknown> = Record<string, unknown>> = {
@@ -27,6 +27,12 @@ export type OnboardingTourStep<T extends Record<string, unknown> = Record<string
 
   /** Border radius of the cutout highlight area for this step. Overrides tour-level `cutoutRadius`. */
   cutoutRadius?: number;
+
+  /** Called when this step opens, before its target is looked for: a good place to open a menu or load what the step shows */
+  onStepOpen?: () => void;
+
+  /** Called when this step closes: the tour moved to another step or ended */
+  onStepClose?: () => void;
 } & T;
 
 /** Options for useOnboardingTour() hook */
@@ -48,6 +54,27 @@ export type OnboardingTourOptions<T extends Record<string, unknown> = Record<str
 
   /** Triggered when the active step changes */
   onOnboardingTourChange?: (tourStep: OnboardingTourStep<T>) => void;
+};
+
+/** Step state options of `OnboardingTour`, kept apart from `OnboardingTourOptions` so they never reach the popover content */
+export type OnboardingTourStepStateOptions = {
+  /** Whether the tour is shown (the `started` prop): a hidden tour has no open step */
+  active?: boolean;
+
+  /** Controlled current step, zero-based. Out-of-range values are clamped to the first or last step */
+  step?: number;
+
+  /** Step the tour starts from when `step` is not set. @default 0 */
+  defaultStep?: number;
+
+  /** Called with the step the tour moves to (next, previous, a stepper click or the controller). Not called when the tour starts or ends */
+  onStepChange?: (step: number) => void;
+
+  /** Called with the index of each step that opens */
+  onStepOpen?: (step: number) => void;
+
+  /** Called with the index of each step that closes, before the next one opens, and when the tour ends */
+  onStepClose?: (step: number) => void;
 };
 
 export type OnboardingTourController<T extends Record<string, unknown> = Record<string, unknown>> =
@@ -90,13 +117,17 @@ export type OnboardingTourController<T extends Record<string, unknown> = Record<
  * This hook is used to manage onboarding tours
  * You can use this hook to start, go to the next or previous tour
  *
+ * The step the tour shows lags the requested one by one commit on every change: in between, no
+ * step is selected (`selectedStepId` is `undefined`), so the open popover closes before the next
+ * one opens. That holds for a controlled `step` as well as for the controller.
+ *
  * @param tour The list of tours
  * @param options The options of the tour
  * @returns
  */
 export function useOnboardingTour<T extends Record<string, unknown> = Record<string, unknown>>(
   tour: OnboardingTourStep<T>[],
-  options?: OnboardingTourOptions<T>
+  options?: OnboardingTourOptions<T> & OnboardingTourStepStateOptions
 ) {
   const defaultOptions = {
     loop: false,
@@ -104,36 +135,94 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
 
   const mergedOptions = { ...defaultOptions, ...options };
 
-  const [currentStepIndex, _setCurrentStepIndex] = useState<number>();
-  // Pending step index for sequential transitions (close -> open).
-  // When non-null, selectedStepId is undefined so all popovers close first.
-  const [pendingStepIndex, setPendingStepIndex] = useState<number | null>(null);
-  const isTransitioning = pendingStepIndex !== null;
-
   const {
     loop,
+    active = true,
+    step,
+    defaultStep,
     onOnboardingTourStart,
     onOnboardingTourEnd,
     onOnboardingTourComplete,
     onOnboardingTourSkip,
     onOnboardingTourChange,
-  } = mergedOptions || {};
+    onStepChange,
+  } = mergedOptions;
 
-  // Phase 2 of sequential transition: after the "no selection" render is committed
-  // (all popovers closed), apply the pending step to open the new popover.
+  const clampStep = (index: number | undefined) => {
+    const value = Number.isFinite(index) ? Math.trunc(index as number) : 0;
+    return Math.min(Math.max(0, value), Math.max(0, tour.length - 1));
+  };
+
+  const controlled = step !== undefined;
+  const [uncontrolledStep, setUncontrolledStep] = useState<number>(defaultStep ?? 0);
+  // The step the tour should show
+  const requestedStepIndex = clampStep(controlled ? step : uncontrolledStep);
+
+  const [opened, setOpened] = useState(false);
+  // The step the tour shows: it catches up with the requested one in an effect
+  const [shownStepIndex, setShownStepIndex] = useState<number>();
+
+  const isOpen = opened && tour.length > 0;
+  const isTransitioning = isOpen && shownStepIndex !== requestedStepIndex;
+  const currentStepIndex = isOpen ? shownStepIndex : undefined;
+
+  // Phase 2 of a step change: after the "no selection" render is committed (all popovers
+  // closed), show the requested step so its popover opens.
   useEffect(() => {
-    if (pendingStepIndex !== null) {
-      _setCurrentStepIndex(pendingStepIndex);
-      onOnboardingTourChange?.(tour[pendingStepIndex]);
-      setPendingStepIndex(null);
+    if (isTransitioning) {
+      setShownStepIndex(requestedStepIndex);
+      onOnboardingTourChange?.(tour[requestedStepIndex]);
     }
-  }, [pendingStepIndex, tour, onOnboardingTourChange]);
+  }, [isTransitioning, requestedStepIndex, tour, onOnboardingTourChange]);
 
-  /** Transition to a new step: first close current, then open next */
-  const transitionToStep = (index: number) => {
-    // Phase 1: set pending index — selectedStepId becomes undefined,
-    // causing all FocusReveals to unfocus and close their popovers.
-    setPendingStepIndex(index);
+  // Step open / close callbacks, read through a ref so a parent that re-creates them on every
+  // render does not fire them again.
+  const callbacksRef = useRef({ tour, options: mergedOptions });
+  callbacksRef.current = { tour, options: mergedOptions };
+  const openStepIndex =
+    active && isOpen && !isTransitioning && shownStepIndex !== undefined ? shownStepIndex : null;
+  const reportedStepRef = useRef<number | null>(null);
+  useEffect(() => {
+    const previous = reportedStepRef.current;
+    if (previous === openStepIndex) {
+      return;
+    }
+    reportedStepRef.current = openStepIndex;
+    const { tour: steps, options: latest } = callbacksRef.current;
+    if (previous !== null) {
+      latest.onStepClose?.(previous);
+      steps[previous]?.onStepClose?.();
+    }
+    if (openStepIndex !== null) {
+      latest.onStepOpen?.(openStepIndex);
+      steps[openStepIndex]?.onStepOpen?.();
+    }
+  }, [openStepIndex]);
+
+  /** Ask for another step: the parent decides when `step` is controlled */
+  const requestStep = (index: number) => {
+    const next = clampStep(index);
+    if (!controlled) {
+      setUncontrolledStep(next);
+    }
+    onStepChange?.(next);
+  };
+
+  /** Open the tour on a step, with no transition */
+  const open = (index: number) => {
+    if (!controlled) {
+      setUncontrolledStep(index);
+    }
+    setShownStepIndex(index);
+    setOpened(true);
+  };
+
+  /** Close the tour; an uncontrolled tour starts from `defaultStep` again next time */
+  const close = () => {
+    setOpened(false);
+    if (!controlled) {
+      setUncontrolledStep(clampStep(defaultStep ?? 0));
+    }
   };
 
   /** Start the tour */
@@ -141,23 +230,24 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
     if (tour.length === 0) {
       return;
     }
-    _setCurrentStepIndex(0);
+    const index = clampStep(controlled ? step : (defaultStep ?? 0));
+    open(index);
     onOnboardingTourStart?.();
-    onOnboardingTourChange?.(tour[0]);
+    onOnboardingTourChange?.(tour[index]);
   };
 
   /** Go to the next tour */
   const nextStep = () => {
-    if (currentStepIndex === undefined) {
+    if (!isOpen) {
       return;
     }
 
-    if (currentStepIndex < tour.length - 1) {
-      transitionToStep(currentStepIndex + 1);
+    if (requestedStepIndex < tour.length - 1) {
+      requestStep(requestedStepIndex + 1);
     } else if (loop) {
-      transitionToStep(0);
+      requestStep(0);
     } else {
-      _setCurrentStepIndex(undefined);
+      close();
       onOnboardingTourComplete?.();
       onOnboardingTourEnd?.();
     }
@@ -165,40 +255,43 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
 
   /** Go to the previous tour */
   const prevStep = () => {
-    if (currentStepIndex === undefined) {
+    if (!isOpen) {
       return;
     }
 
-    if (currentStepIndex > 0) {
-      transitionToStep(currentStepIndex - 1);
+    if (requestedStepIndex > 0) {
+      requestStep(requestedStepIndex - 1);
     } else if (loop) {
-      transitionToStep(tour.length - 1);
+      requestStep(tour.length - 1);
     } else {
-      _setCurrentStepIndex(undefined);
+      close();
       onOnboardingTourEnd?.();
     }
   };
 
   /** End the tour programmatically */
   const endTour = () => {
-    _setCurrentStepIndex(undefined);
+    close();
     onOnboardingTourEnd?.();
   };
 
   /** Skip the tour (user dismissed via Skip button) */
   const skipTour = () => {
-    _setCurrentStepIndex(undefined);
+    close();
     onOnboardingTourSkip?.();
     onOnboardingTourEnd?.();
   };
 
-  /** Set current step index (used by stepper clicks) */
+  /** Set current step index (used by stepper clicks); with no step open, it opens the tour there */
   const setCurrentStepIndex = (index: number) => {
-    if (currentStepIndex !== undefined) {
-      transitionToStep(index);
-    } else {
-      _setCurrentStepIndex(index);
+    if (tour.length === 0) {
+      return;
     }
+    if (!isOpen) {
+      // A controlled tour opens on its `step`, and moves when the parent applies the request
+      open(controlled ? requestedStepIndex : clampStep(index));
+    }
+    requestStep(index);
   };
 
   return {

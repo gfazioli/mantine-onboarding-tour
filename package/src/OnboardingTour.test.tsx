@@ -1170,3 +1170,232 @@ describe('Review follow-ups (#56)', () => {
     expect(seen).toEqual([]);
   });
 });
+
+// ─── Controlled step (#60) ──────────────────────────────────────────────────
+
+// `@mantine-tests/core`'s `rerender` remounts the tree: props change through state instead
+function renderWithProps(
+  initial: Partial<React.ComponentProps<typeof OnboardingTour>>,
+  children: React.ReactNode
+) {
+  const setPropsRef: {
+    current: (props: Partial<React.ComponentProps<typeof OnboardingTour>>) => void;
+  } = { current: () => {} };
+  function Harness() {
+    const [props, setProps] = React.useState(initial);
+    setPropsRef.current = setProps;
+    return (
+      <OnboardingTour tour={onboardingSteps} started {...props}>
+        {children}
+      </OnboardingTour>
+    );
+  }
+  const utils = render(<Harness />);
+  return {
+    ...utils,
+    setProps: (props: Partial<React.ComponentProps<typeof OnboardingTour>>) =>
+      act(() => setPropsRef.current(props)),
+  };
+}
+
+describe('Controlled and uncontrolled step', () => {
+  const dialogText = () => document.querySelector('.mantine-Popover-dropdown')?.textContent ?? '';
+  const children = (
+    <>
+      <Button data-onboarding-tour-id="welcome">Welcome</Button>
+      <Button data-onboarding-tour-id="my-button">Features</Button>
+      <Button data-onboarding-tour-id="third-step">Third</Button>
+    </>
+  );
+
+  it('starts an uncontrolled tour from defaultStep', async () => {
+    const onChange = jest.fn();
+    render(
+      <OnboardingTour
+        tour={onboardingSteps}
+        started
+        defaultStep={1}
+        onOnboardingTourChange={onChange}
+      >
+        {children}
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(dialogText()).toContain('Features'));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].id).toBe('my-button');
+  });
+
+  it('calls onStepChange on navigation in uncontrolled mode, never on start or end', async () => {
+    const onStepChange = jest.fn();
+    render(
+      <OnboardingTour tour={onboardingSteps} started onStepChange={onStepChange}>
+        {children}
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(dialogText()).toContain('Welcome'));
+    expect(onStepChange).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(dialogText()).toContain('Features'));
+    expect(onStepChange).toHaveBeenLastCalledWith(1);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onStepChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the controlled step and asks the parent to move', async () => {
+    const onStepChange = jest.fn();
+    const onChange = jest.fn();
+    const { setProps } = renderWithProps(
+      { step: 1, onStepChange, onOnboardingTourChange: onChange },
+      children
+    );
+    await waitFor(() => expect(dialogText()).toContain('Features'));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(onStepChange).toHaveBeenLastCalledWith(2);
+    // The parent has not applied it: the tour stays where it is
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(dialogText()).toContain('Features');
+
+    setProps({ step: 2, onStepChange, onOnboardingTourChange: onChange });
+    await waitFor(() => expect(dialogText()).toContain('Third step'));
+    expect(onChange.mock.calls.map((c) => c[0].id)).toEqual(['my-button', 'third-step']);
+  });
+
+  it('resumes a tour from a stored step', async () => {
+    function Demo() {
+      const [step, setStep] = React.useState(2);
+      return (
+        <OnboardingTour tour={onboardingSteps} started step={step} onStepChange={setStep}>
+          {children}
+        </OnboardingTour>
+      );
+    }
+    render(<Demo />);
+    await waitFor(() => expect(dialogText()).toContain('Third step'));
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await waitFor(() => expect(dialogText()).toContain('Features'));
+  });
+
+  it('clamps an out-of-range controlled step', async () => {
+    const { setProps } = renderWithProps({ step: 10 }, children);
+    await waitFor(() => expect(dialogText()).toContain('Third step'));
+
+    setProps({ step: -3 });
+    await waitFor(() => expect(dialogText()).toContain('Welcome'));
+  });
+
+  it('keeps the controller working on a controlled tour', () => {
+    const onStepChange = jest.fn();
+    const { result } = renderHook(
+      () => useOnboardingTour(onboardingSteps, { step: 0, onStepChange }),
+      { wrapper }
+    );
+    act(() => result.current.startTour());
+    expect(result.current.currentStepIndex).toBe(0);
+
+    act(() => result.current.setCurrentStepIndex(2));
+    expect(onStepChange).toHaveBeenLastCalledWith(2);
+    expect(result.current.currentStepIndex).toBe(0);
+
+    act(() => result.current.nextStep());
+    expect(onStepChange).toHaveBeenLastCalledWith(1);
+  });
+
+  it('restarts an uncontrolled tour from defaultStep after it ended', () => {
+    const { result } = renderHook(() => useOnboardingTour(onboardingSteps, { defaultStep: 1 }), {
+      wrapper,
+    });
+    act(() => result.current.startTour());
+    act(() => result.current.nextStep());
+    expect(result.current.currentStepIndex).toBe(2);
+    act(() => result.current.endTour());
+    act(() => result.current.startTour());
+    expect(result.current.currentStepIndex).toBe(1);
+  });
+});
+
+// ─── Step open / close callbacks (#61) ──────────────────────────────────────
+
+describe('onStepOpen and onStepClose', () => {
+  function setup(props: Partial<React.ComponentProps<typeof OnboardingTour>> = {}) {
+    const events: string[] = [];
+    const tour: OnboardingTourStep[] = onboardingSteps.map((s) => ({
+      ...s,
+      onStepOpen: () => events.push(`step-open:${s.id}`),
+      onStepClose: () => events.push(`step-close:${s.id}`),
+    }));
+    const utils = render(
+      <OnboardingTour
+        tour={tour}
+        started
+        onStepOpen={(i) => events.push(`open:${i}`)}
+        onStepClose={(i) => events.push(`close:${i}`)}
+        {...props}
+      >
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Button data-onboarding-tour-id="my-button">Features</Button>
+        <Button data-onboarding-tour-id="third-step">Third</Button>
+      </OnboardingTour>
+    );
+    return { ...utils, events };
+  }
+
+  it('opens the first step when the tour starts', async () => {
+    const { events } = setup();
+    await waitFor(() => expect(events).toEqual(['open:0', 'step-open:welcome']));
+  });
+
+  it('closes the old step before opening the new one, once per transition', async () => {
+    const { events } = setup();
+    await waitFor(() => expect(events).toHaveLength(2));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(events).toHaveLength(6));
+    expect(events.slice(2)).toEqual([
+      'close:0',
+      'step-close:welcome',
+      'open:1',
+      'step-open:my-button',
+    ]);
+    // nothing more fires on later renders
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(events).toHaveLength(6);
+  });
+
+  it.each([
+    ['Skip', () => fireEvent.click(screen.getByText('Skip'))],
+    ['Escape', () => fireEvent.keyDown(window, { key: 'Escape' })],
+    [
+      'an overlay click',
+      () => fireEvent.click(document.querySelector('[data-onboarding-tour-overlay]')!),
+    ],
+  ])('closes the current step when the tour ends with %s', async (_name, end) => {
+    const { events } = setup({ closeOnOverlayClick: true });
+    await waitFor(() => expect(events).toHaveLength(2));
+    end();
+    await waitFor(() =>
+      expect(events).toEqual(['open:0', 'step-open:welcome', 'close:0', 'step-close:welcome'])
+    );
+  });
+
+  it('closes the last step when the tour completes', async () => {
+    const { events } = setup({ defaultStep: 2 });
+    await waitFor(() => expect(events).toEqual(['open:2', 'step-open:third-step']));
+    fireEvent.click(screen.getByRole('button', { name: 'End' }));
+    await waitFor(() => expect(events.slice(2)).toEqual(['close:2', 'step-close:third-step']));
+  });
+
+  it('closes the open step when started turns false', async () => {
+    const events: string[] = [];
+    const { setProps } = renderWithProps(
+      { onStepClose: (i) => events.push(`close:${i}`) },
+      <Button data-onboarding-tour-id="welcome">Welcome</Button>
+    );
+    await waitFor(() =>
+      expect(document.querySelector('.mantine-Popover-dropdown')).toBeInTheDocument()
+    );
+    setProps({ started: false, onStepClose: (i) => events.push(`close:${i}`) });
+    await waitFor(() => expect(events).toEqual(['close:0']));
+  });
+});
