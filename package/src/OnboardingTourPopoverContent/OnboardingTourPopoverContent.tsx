@@ -250,7 +250,10 @@ export const OnboardingTourPopoverContent = factory<OnboardingTourPopoverContent
     /** Skip button */
     const skipNavigationComponent = (withSkipButton &&
       withFunction(skipNavigation, (label: string | null | undefined) => (
+        // A button, so the keyboard reaches it: an `<a>` without `href` is not focusable
         <Anchor
+          component="button"
+          type="button"
           size="xs"
           onClick={() => {
             skipTour();

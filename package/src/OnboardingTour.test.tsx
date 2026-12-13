@@ -1399,3 +1399,110 @@ describe('onStepOpen and onStepClose', () => {
     await waitFor(() => expect(events).toEqual(['close:0']));
   });
 });
+
+// ─── Focus trap (#63) ───────────────────────────────────────────────────────
+
+describe('Focus trap', () => {
+  const findDialog = () =>
+    waitFor(() => {
+      const el = document.querySelector('.mantine-Popover-dropdown');
+      expect(el).toBeInTheDocument();
+      return el as HTMLElement;
+    });
+  const tab = (shiftKey = false) =>
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Tab', shiftKey });
+  const name = () =>
+    document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent;
+
+  function renderTour(props: Partial<React.ComponentProps<typeof OnboardingTour>> = {}) {
+    return render(
+      <>
+        <Button>Outside</Button>
+        <OnboardingTour
+          tour={[{ id: 'welcome', title: 'Welcome' }]}
+          started
+          withStepper={false}
+          {...props}
+        >
+          <Button data-onboarding-tour-id="welcome">Target</Button>
+        </OnboardingTour>
+      </>
+    );
+  }
+
+  it('cycles Tab through the popover and the interactive target', async () => {
+    renderTour();
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      tab();
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Skip', 'End', 'Target', 'Skip']);
+  });
+
+  it('cycles Shift+Tab the other way', async () => {
+    renderTour();
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      tab(true);
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Target', 'End', 'Skip', 'Target']);
+  });
+
+  it('leaves out a target blocked by disableTargetInteraction', async () => {
+    renderTour({ focusRevealProps: { disableTargetInteraction: true } });
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      tab();
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Skip', 'End', 'Skip']);
+  });
+
+  it('brings the focus back from outside the step', async () => {
+    renderTour({ withAutoFocus: false });
+    await findDialog();
+    screen.getByRole('button', { name: 'Outside' }).focus();
+    tab();
+    expect(name()).toBe('Skip');
+  });
+
+  it('traps the focus inside a centered step', async () => {
+    render(
+      <>
+        <Button>Outside</Button>
+        <OnboardingTour tour={[{ id: 'nowhere', title: 'Centered' }]} started withStepper={false}>
+          <div />
+        </OnboardingTour>
+      </>
+    );
+    await waitFor(() =>
+      expect(document.querySelector('[data-onboarding-tour-centered]')).toHaveFocus()
+    );
+    tab();
+    expect(name()).toBe('Skip');
+    tab();
+    expect(name()).toBe('End');
+    tab();
+    expect(name()).toBe('Skip');
+  });
+
+  it('can be turned off with trapFocus={false}', async () => {
+    renderTour({ trapFocus: false });
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+    const notPrevented = fireEvent.keyDown(dialog, { key: 'Tab' });
+    expect(notPrevented).toBe(true);
+    expect(dialog).toHaveFocus();
+  });
+});
