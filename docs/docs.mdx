@@ -526,7 +526,7 @@ Set `stepTransitionDuration` (milliseconds) and the cutout and the popover glide
 
 ## Beacon mode
 
-With `mode="beacon"` the tour does not run its steps in order: it puts a pulsing beacon on every step's target and opens a step when its beacon is clicked. The page stays usable while the beacons show; the overlay comes with an open step, and opening it does not scroll the page (a beacon only shows on a target in view, the view of a scrollable container included, and follows its target as the page moves; `focusRevealProps={{ withReveal: true }}` brings the scroll back). A beacon also shows on an `OnboardingTour.Target` inside a portal (a Modal, an Affix). A beacon on a selector `target` appears when an element that matches is added to the page; unlike a guided step, it does not watch attribute changes, which would re-measure every beacon on each frame of an animation. Closing the step (its Close button, `Escape`, a click on the overlay with `closeOnOverlayClick`) brings the beacons back, and the opened one turns into a ring: visited.
+With `mode="beacon"` the tour does not run its steps in order: it puts a pulsing beacon on every step's target and opens a step when its beacon is clicked. The page stays usable while the beacons show, and its elements stay as they are: a step opens on its element where it is, like a step with a `target`, so nothing is wrapped or remounted (a Target's own `focusRevealProps` do not apply here; the tour's and the step's do). The overlay comes with an open step, and opening it does not scroll the page (a beacon only shows on a target in view, the view of a scrollable container included, and follows its target as the page moves; `focusRevealProps={{ withReveal: true }}` brings the scroll back). A beacon also shows on an `OnboardingTour.Target` inside a portal (a Modal, an Affix). A beacon on a selector `target` appears when an element that matches is added to the page; unlike a guided step, it does not watch attribute changes, which would re-measure every beacon on each frame of an animation. Closing the step (its Close button, `Escape`, a click on the overlay with `closeOnOverlayClick`) brings the beacons back, and the opened one turns into a ring: visited.
 
 <Demo data={demos.beacon} />
 
@@ -567,7 +567,7 @@ A beacon step shows its content and one Close button; every popover prop (`withP
   </Table.Tbody>
 </Table>
 
-`onOnboardingTourComplete` fires once every beacon has been opened; Skip, if you show it, and the controller's `endTour` end the beacon tour. A step without an element gets no beacon (`withBeacon: false` leaves one out on purpose) but stays reachable from the controller. The Styles API names are `beacon` and `beaconPulse`, with the `--onboarding-tour-beacon-size`, `--onboarding-tour-beacon-color` and `--onboarding-tour-beacon-z-index` variables; the pulse stops for users who ask for reduced motion.
+`onOnboardingTourComplete` fires once every beacon has been opened, when the last step closes; Skip, if you show it, and the controller's `endTour` end the beacon tour. A step without an element gets no beacon (`withBeacon: false` leaves one out on purpose) but stays reachable from the controller. The Styles API names are `beacon` and `beaconPulse`, with the `--onboarding-tour-beacon-size`, `--onboarding-tour-beacon-color` and `--onboarding-tour-beacon-z-index` variables; the pulse stops for users who ask for reduced motion.
 
 ## Accessibility
 

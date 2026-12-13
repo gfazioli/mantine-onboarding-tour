@@ -20,7 +20,7 @@ import {
   useReducedMotion,
   useWindowEvent,
 } from '@mantine/hooks';
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { buildCutoutPath, useCutoutRect } from './hooks/use-cutout-rect/use-cutout-rect';
 import {
   OnboardingTourController,
@@ -494,15 +494,56 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const isTourActive = started && onboardingTour.currentStepIndex !== undefined;
   const cutoutState = useCutoutRect(isTourActive, selectedTourId);
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  // The elements of the `OnboardingTour.Target`s, a portalled one (in a Modal, an Affix) included
+  const targetElementsRef = useRef(new Map<string, HTMLElement>());
+  const setTargetElement = useCallback((id: string, element: HTMLElement | null) => {
+    if (element) {
+      targetElementsRef.current.set(id, element);
+    } else {
+      targetElementsRef.current.delete(id);
+    }
+  }, []);
+  // A step's element in the page: its own `target`, else the element with its id (a child, or the
+  // child of an `OnboardingTour.Target`), found even when it is off-screen
+  const resolveStepElement = useCallback((tourStep: OnboardingTourStep) => {
+    if (tourStep.target) {
+      return resolveStepTarget(tourStep.target);
+    }
+    const escaped = typeof CSS !== 'undefined' ? CSS.escape(tourStep.id) : tourStep.id;
+    const target = targetElementsRef.current.get(tourStep.id);
+    return (
+      rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ??
+      (target?.isConnected ? target : null)
+    );
+  }, []);
   // A step with a `target` (selector or ref) highlights that element, wherever it is: no child
-  // and no `OnboardingTour.Target` is wrapped for it.
+  // and no `OnboardingTour.Target` is wrapped for it. In beacon mode every step opens that way, on
+  // the element with its id: nothing is wrapped while the beacons show, so the page keeps its
+  // elements as they are (no remount, no attribute or style of ours) until a step opens.
   const currentStep = onboardingTour.currentStep;
-  const stepTarget = currentStep?.target;
-  const resolvedTargetFallback = currentStep?.targetFallback ?? targetFallback;
+  const beaconStepTarget = useMemo<React.RefObject<HTMLElement | null> | undefined>(
+    () =>
+      beaconMode && selectedTourId !== undefined
+        ? {
+            get current() {
+              return resolveStepElement({ id: selectedTourId });
+            },
+          }
+        : undefined,
+    [beaconMode, selectedTourId, resolveStepElement]
+  );
+  const stepTarget = currentStep?.target ?? beaconStepTarget;
+  // A beacon step on its id: its element is in the page (it had a beacon), or the step was opened
+  // from the controller without one and is centered at once
+  const onBeaconElement = beaconMode && !currentStep?.target;
+  const resolvedTargetFallback = onBeaconElement
+    ? 'center'
+    : (currentStep?.targetFallback ?? targetFallback);
   const { element: externalTarget, timedOut: targetTimedOut } = useStepTarget(
     isTourActive ? stepTarget : undefined,
     selectedTourId,
-    currentStep?.targetTimeout ?? targetTimeout ?? 2000
+    onBeaconElement ? 0 : (currentStep?.targetTimeout ?? targetTimeout ?? 2000)
   );
   const wrappedStepId = stepTarget ? undefined : selectedTourId;
   const targetMissing = !!stepTarget && !externalTarget && targetTimedOut;
@@ -564,29 +605,6 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     reduceMotion || beaconMode || !Number.isFinite(stepTransitionDuration)
       ? 0
       : Math.max(0, stepTransitionDuration ?? 0);
-  const rootRef = useRef<HTMLDivElement>(null);
-  // The elements of the `OnboardingTour.Target`s, a portalled one (in a Modal, an Affix) included
-  const targetElementsRef = useRef(new Map<string, HTMLElement>());
-  const setTargetElement = useCallback((id: string, element: HTMLElement | null) => {
-    if (element) {
-      targetElementsRef.current.set(id, element);
-    } else {
-      targetElementsRef.current.delete(id);
-    }
-  }, []);
-  // A step's element in the page: its own `target`, else the element with its id (a child, or the
-  // child of an `OnboardingTour.Target`), found even when it is off-screen
-  const resolveStepElement = useCallback((tourStep: OnboardingTourStep) => {
-    if (tourStep.target) {
-      return resolveStepTarget(tourStep.target);
-    }
-    const escaped = typeof CSS !== 'undefined' ? CSS.escape(tourStep.id) : tourStep.id;
-    const target = targetElementsRef.current.get(tourStep.id);
-    return (
-      rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ??
-      (target?.isConnected ? target : null)
-    );
-  }, []);
   // The open step's dialog, the newest: an outgoing popover can still be in the page for a frame
   const getDialog = () => {
     const dialogs = document.querySelectorAll<HTMLElement>(
@@ -705,9 +723,10 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       (beacon) => Number(beacon.getAttribute('data-onboarding-tour-beacon'))
     );
 
-  // Completed once every beacon has been opened
+  // Completed once every beacon has been opened and the last step closed: a parent that stops the
+  // tour on completion still lets the user read that step
   useEffect(() => {
-    if (!beaconsShown || beaconCompletedRef.current) {
+    if (!beaconsShown || isTourActive || beaconCompletedRef.current) {
       return;
     }
     const placed = placedBeacons();
@@ -716,7 +735,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       onOnboardingTourComplete?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visitedBeacons, beaconsShown]);
+  }, [visitedBeacons, beaconsShown, isTourActive]);
   // A closed beacon step gives the focus to its beacon, or to its target once the beacon is
   // hidden, or else to the next beacon; the tour ends once every beacon is hidden.
   const returnFocusToBeacons = () => {
@@ -901,9 +920,10 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
         // If the element has the data-onboarding-tour attribute set to true
         const childProps = child.props as Record<string, unknown>;
         const tourId = childProps['data-onboarding-tour-id'] as string | undefined;
-        // Targets stay wrapped for the whole tour, step changes included, so they do not remount
-        // between two steps either: only `focused` moves from one to the next.
-        if (tourId && (isTourActive || beaconsShown)) {
+        // A guided tour's targets stay wrapped for the whole tour, step changes included, so they do
+        // not remount between two steps either: only `focused` moves from one to the next. A beacon
+        // tour wraps none (its steps open on their element).
+        if (tourId && isTourActive && !beaconMode) {
           if (tourId === wrappedStepId) {
             selectedStepMatched = true;
           }

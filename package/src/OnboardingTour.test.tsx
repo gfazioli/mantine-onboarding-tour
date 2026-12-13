@@ -1941,6 +1941,20 @@ describe('Step targets by selector or ref', () => {
     expect(onStepChange.mock.calls.length).toBe(moves);
   });
 
+  it('waits for ever with targetTimeout Infinity', async () => {
+    render(
+      <OnboardingTour
+        tour={[{ id: 'late', title: 'Late', target: '#never' }]}
+        started
+        targetTimeout={Infinity}
+      >
+        <div />
+      </OnboardingTour>
+    );
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('lets a step override the timeout and the fallback', async () => {
     render(
       <OnboardingTour
@@ -2289,6 +2303,62 @@ describe('mode="beacon"', () => {
     expect(beacons()[1]).toHaveAttribute('aria-label', 'Open tour step: Features');
   });
 
+  it('leaves the targets as they are while the beacons show: no remount, nothing of ours', async () => {
+    const { setProps } = renderWithProps(
+      { tour: beaconSteps, mode: 'beacon', started: false },
+      <>
+        <input data-onboarding-tour-id="welcome" aria-label="Search" />
+        <OnboardingTour.Target id="features">
+          <input aria-label="Filter" />
+        </OnboardingTour.Target>
+      </>
+    );
+    const search = screen.getByRole('textbox', { name: 'Search' });
+    const filter = screen.getByRole('textbox', { name: 'Filter' });
+    fireEvent.change(search, { target: { value: 'typed' } });
+
+    setProps({ tour: beaconSteps, mode: 'beacon', started: true });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    expect(screen.getByRole('textbox', { name: 'Search' })).toBe(search);
+    expect(screen.getByRole('textbox', { name: 'Filter' })).toBe(filter);
+    for (const element of [search, filter]) {
+      expect(element).not.toHaveAttribute('aria-haspopup');
+      expect(element).not.toHaveAttribute('style');
+    }
+
+    // A step opens on the element itself, and takes its marks away when it closes
+    fireEvent.click(beacons()[0]);
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Welcome');
+    expect(search).toHaveAttribute('data-onboarding-tour-focus-reveal-focused');
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(search).not.toHaveAttribute('data-onboarding-tour-focus-reveal-focused');
+
+    setProps({ tour: beaconSteps, mode: 'beacon', started: false });
+    await waitFor(() => expect(beacons()).toHaveLength(0));
+    expect(screen.getByRole('textbox', { name: 'Search' })).toBe(search);
+    expect(search).toHaveValue('typed');
+  });
+
+  it('opens a beacon step on an OnboardingTour.Target inside a portal', async () => {
+    render(
+      <OnboardingTour tour={beaconSteps} started mode="beacon">
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Portal>
+          <OnboardingTour.Target id="features">
+            <Button>Features</Button>
+          </OnboardingTour.Target>
+        </Portal>
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    fireEvent.click(beacons()[1]);
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Features');
+    expect(screen.getByRole('button', { name: 'Features' })).toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-focused'
+    );
+  });
+
   it('restarts from the controller with every beacon back and no step open', async () => {
     let controller: OnboardingTourController | undefined;
     render(
@@ -2417,7 +2487,7 @@ describe('mode="beacon"', () => {
     expect(screen.getByRole('dialog')).toHaveTextContent('Welcome');
   });
 
-  it('completes once every beacon has been opened', async () => {
+  it('completes once every beacon has been opened and the last step closed', async () => {
     const onOnboardingTourComplete = jest.fn();
     renderBeacons({ onOnboardingTourComplete });
     await waitFor(() => expect(beacons()).toHaveLength(2));
@@ -2430,6 +2500,10 @@ describe('mode="beacon"', () => {
     // `nowhere` has no element, so it has no beacon to wait for
     fireEvent.click(beacons()[1]);
     await screen.findByRole('dialog');
+    // The last step stays readable: a parent may stop the tour on completion
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(onOnboardingTourComplete).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(onOnboardingTourComplete).toHaveBeenCalledTimes(1));
   });
 
