@@ -8,6 +8,7 @@ import {
   Divider,
   Flex,
   Group,
+  Menu,
   NavLink,
   Stack,
   Text,
@@ -107,6 +108,49 @@ export function SimpleUsage() {
       <Button data-onboarding-tour-id="disabled" disabled>
         Disabled
       </Button>
+    </OnboardingTour>
+  );
+}
+
+// Escape inside an open Menu closes the menu first; the next Escape skips the tour (#87)
+export function MenuInsideAStep() {
+  const [started, setStarted] = React.useState(false);
+  return (
+    <OnboardingTour
+      started={started}
+      onOnboardingTourEnd={() => setStarted(false)}
+      tour={[
+        {
+          id: 'menu',
+          title: 'A menu inside a step',
+          content: 'Open the menu and press Escape: it closes the menu. Press it again to skip.',
+        },
+      ]}
+    >
+      <Stack align="flex-start">
+        <Button onClick={() => setStarted(true)}>Start the tour</Button>
+        {/* The id goes on a wrapper: Menu.Target needs its own child to anchor the menu */}
+        <Box data-onboarding-tour-id="menu" p={4}>
+          <Menu shadow="md" width={200}>
+            <Menu.Target>
+              <Button variant="light">Actions</Button>
+            </Menu.Target>
+            <Menu.Dropdown>
+              <Menu.Item>Rename</Menu.Item>
+              <Menu.Item>Duplicate</Menu.Item>
+              <Menu.Sub>
+                <Menu.Sub.Target>
+                  <Menu.Sub.Item>Move to</Menu.Sub.Item>
+                </Menu.Sub.Target>
+                <Menu.Sub.Dropdown>
+                  <Menu.Item>Inbox</Menu.Item>
+                  <Menu.Item>Archive</Menu.Item>
+                </Menu.Sub.Dropdown>
+              </Menu.Sub>
+            </Menu.Dropdown>
+          </Menu>
+        </Box>
+      </Stack>
     </OnboardingTour>
   );
 }

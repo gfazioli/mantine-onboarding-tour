@@ -311,7 +311,8 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
 
   // Escape is read in the capture phase, like Mantine's own overlays, so it reaches the tour
   // before a control inside the step can swallow it. Components that need Escape for themselves
-  // (an open Select or Menu) mark their target with `data-mantine-stop-propagation`.
+  // mark themselves with `data-mantine-stop-propagation`: an open Select on its input, a Menu or a
+  // Menubar on its dropdown, so the key may come from any element inside the marked one.
   useWindowEvent(
     'keydown',
     (event) => {
@@ -319,7 +320,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
         return;
       }
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.getAttribute('data-mantine-stop-propagation') === 'true') {
+      if (target?.closest('[data-mantine-stop-propagation="true"]')) {
         return;
       }
       onboardingTour.skipTour();
