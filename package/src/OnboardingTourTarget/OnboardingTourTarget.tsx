@@ -1,5 +1,6 @@
-import { isElement, useProps } from '@mantine/core';
-import React, { useEffect, useState } from 'react';
+import { getRefProp, isElement, useProps } from '@mantine/core';
+import { useMergedRef } from '@mantine/hooks';
+import React, { useCallback, useEffect, useState } from 'react';
 import { OnboardingTourController } from '../hooks/use-onboarding-tour/use-onboarding-tour';
 import { useOnboardingTourContext } from '../OnboardingTour.context';
 import {
@@ -43,6 +44,19 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
   const registerTarget = ctx?.registerTarget;
   useEffect(() => registerTarget?.(id), [registerTarget, id]);
 
+  // ...and where its element is, for a beacon or a step transition, even inside a portal
+  const setTargetElement = ctx?.setTargetElement;
+  const elementRef = useCallback(
+    (node: HTMLElement | null) => setTargetElement?.(id, node),
+    [setTargetElement, id]
+  );
+  const childRef = isElement(children)
+    ? refProp === 'ref'
+      ? getRefProp(children)
+      : (children.props as Record<string, any>)[refProp!]
+    : undefined;
+  const ref = useMergedRef(childRef, elementRef);
+
   useEffect(() => {
     if (ctx && ctx.wrappedStepId === id) {
       setFocused(true);
@@ -62,6 +76,7 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
   const target = ctx
     ? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         'data-onboarding-tour-id': id,
+        [refProp!]: ref,
       })
     : children;
 

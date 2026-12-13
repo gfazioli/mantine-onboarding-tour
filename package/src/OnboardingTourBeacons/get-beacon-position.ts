@@ -41,12 +41,15 @@ interface BeaconPositionInput {
     | 'borderBottomRightRadius'
   >;
   viewport: { width: number; height: number };
+  /** The part of the viewport the target's scrollable ancestors leave visible; the viewport if omitted */
+  clip?: { left: number; top: number; right: number; bottom: number };
 }
 
 /**
  * The centre of a beacon, in viewport pixels: on the target's border at `position`, on the arc of
  * a rounded corner, outside a small target; moved toward the target's centre by `offset`, and
- * kept inside the viewport. `visible` is `false` when the target is out of the viewport.
+ * kept inside the viewport. `visible` is `false` when the target is out of the viewport, or
+ * scrolled out of a scrollable ancestor (`clip`).
  */
 export function getBeaconPosition({
   rect,
@@ -56,6 +59,7 @@ export function getBeaconPosition({
   rtl,
   style,
   viewport,
+  clip = { left: 0, top: 0, right: viewport.width, bottom: viewport.height },
 }: BeaconPositionInput) {
   const [vertical, horizontal] = position.split('-') as [
     'top' | 'middle' | 'bottom',
@@ -100,10 +104,10 @@ export function getBeaconPosition({
   const visible =
     rect.width > 0 &&
     rect.height > 0 &&
-    rect.left < viewport.width &&
-    rect.top < viewport.height &&
-    rect.left + rect.width > 0 &&
-    rect.top + rect.height > 0;
+    rect.left < clip.right &&
+    rect.top < clip.bottom &&
+    rect.left + rect.width > clip.left &&
+    rect.top + rect.height > clip.top;
 
   return { x, y, visible };
 }

@@ -130,4 +130,26 @@ describe('getBeaconPosition', () => {
       }).visible
     ).toBe(false);
   });
+
+  it('hides the beacon of a target scrolled out of a scrollable ancestor', () => {
+    const input = {
+      position: 'top-end' as const,
+      offset: 0,
+      size: 12,
+      rtl: false,
+      style: square(),
+      viewport,
+      // A sidebar from y 60 to 500
+      clip: { left: 0, top: 60, right: 240, bottom: 500 },
+    };
+    expect(
+      getBeaconPosition({ ...input, rect: { left: 20, top: 10, width: 200, height: 40 } }).visible
+    ).toBe(false);
+    expect(
+      getBeaconPosition({ ...input, rect: { left: 20, top: 40, width: 200, height: 40 } }).visible
+    ).toBe(true);
+    expect(
+      getBeaconPosition({ ...input, rect: { left: 20, top: 520, width: 200, height: 40 } }).visible
+    ).toBe(false);
+  });
 });

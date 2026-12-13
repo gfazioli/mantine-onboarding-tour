@@ -1,5 +1,13 @@
 import { render, screen } from '@mantine-tests/core';
-import { Button, DirectionProvider, MantineProvider, Menu, TextInput, Title } from '@mantine/core';
+import {
+  Button,
+  DirectionProvider,
+  MantineProvider,
+  Menu,
+  Portal,
+  TextInput,
+  Title,
+} from '@mantine/core';
 import { act, fireEvent, renderHook, waitFor } from '@testing-library/react';
 import React from 'react';
 import { buildCutoutPath } from './hooks/use-cutout-rect/use-cutout-rect';
@@ -1379,6 +1387,42 @@ describe('onStepOpen and onStepClose', () => {
     );
   });
 
+  it('closes the step before the tour reports its end', async () => {
+    const { events } = setup({
+      onOnboardingTourSkip: () => events.push('skip'),
+      onOnboardingTourEnd: () => events.push('end'),
+    });
+    await waitFor(() => expect(events).toHaveLength(2));
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(events.slice(2)).toEqual(['close:0', 'step-close:welcome', 'skip', 'end']);
+  });
+
+  it('closes the open step when the tour unmounts', async () => {
+    const { events, unmount } = setup();
+    await waitFor(() => expect(events).toHaveLength(2));
+    unmount();
+    expect(events.slice(2)).toEqual(['close:0', 'step-close:welcome']);
+  });
+
+  it('reports nothing twice under StrictMode', async () => {
+    const events: string[] = [];
+    render(
+      <React.StrictMode>
+        <OnboardingTour
+          tour={onboardingSteps}
+          started
+          onStepOpen={(i) => events.push(`open:${i}`)}
+          onStepClose={(i) => events.push(`close:${i}`)}
+        >
+          <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        </OnboardingTour>
+      </React.StrictMode>
+    );
+    await waitFor(() => expect(events).toEqual(['open:0']));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(events).toEqual(['open:0']);
+  });
+
   it('closes the last step when the tour completes', async () => {
     const { events } = setup({ defaultStep: 2 });
     await waitFor(() => expect(events).toEqual(['open:2', 'step-open:third-step']));
@@ -1497,6 +1541,32 @@ describe('Focus trap', () => {
     expect(name()).toBe('Skip');
   });
 
+  it('moves past a control that refuses the focus (hidden by an ancestor)', async () => {
+    render(
+      <OnboardingTour tour={[{ id: 'form', title: 'Form' }]} started withStepper={false}>
+        <div data-onboarding-tour-id="form">
+          <input aria-label="One" />
+          <input aria-label="In a closed panel" />
+          <input aria-label="Three" />
+        </div>
+      </OnboardingTour>
+    );
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+    // A browser does nothing on focus() under display: none; jsdom focuses it anyway
+    const hidden = screen.getByLabelText('In a closed panel');
+    hidden.focus = () => {};
+
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      tab();
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Skip', 'End', 'One', 'Three']);
+    tab(true);
+    expect(name()).toBe('One');
+  });
+
   it('can be turned off with trapFocus={false}', async () => {
     renderTour({ trapFocus: false });
     const dialog = await findDialog();
@@ -1543,6 +1613,38 @@ describe('Step targets by selector or ref', () => {
       expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-focused')
     );
     expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-mode');
+  });
+
+  it('names an untitled step by its element, and leaves the element as it was', async () => {
+    render(
+      <>
+        <button type="button" className="no-id">
+          Billing
+        </button>
+        <button type="button" id="has-id">
+          Profile
+        </button>
+        <OnboardingTour
+          tour={[
+            { id: 'a', target: '.no-id', content: 'No title here' },
+            { id: 'b', target: '#has-id', content: 'Nor here' },
+          ]}
+          started
+        >
+          <div />
+        </OnboardingTour>
+      </>
+    );
+    const billing = screen.getByRole('button', { name: 'Billing' });
+    await waitFor(() => expect(dialog()).toHaveTextContent('No title here'));
+    await waitFor(() => expect(billing.id).not.toBe(''));
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Billing');
+
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(dialog()).toHaveTextContent('Nor here'));
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveAccessibleName('Profile'));
+    expect(billing).not.toHaveAttribute('id');
+    expect(screen.getByRole('button', { name: 'Profile' }).id).toBe('has-id');
   });
 
   it('highlights an element by ref', async () => {
@@ -1592,6 +1694,26 @@ describe('Step targets by selector or ref', () => {
       'data-onboarding-tour-focus-reveal-focused',
       'true'
     );
+  });
+
+  it('waits for an element that starts to match by an attribute', async () => {
+    render(
+      <>
+        <Button id="panel" data-state="closed">
+          Panel
+        </Button>
+        <OnboardingTour
+          tour={[{ id: 'a', target: '#panel[data-state="open"]', title: 'Open now' }]}
+          started
+        >
+          <div />
+        </OnboardingTour>
+      </>
+    );
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(dialog()).not.toBeInTheDocument();
+    act(() => screen.getByRole('button', { name: 'Panel' }).setAttribute('data-state', 'open'));
+    await waitFor(() => expect(dialog()).toHaveTextContent('Open now'));
   });
 
   it('falls back to the middle of the screen when the element never mounts', async () => {
@@ -1924,6 +2046,49 @@ describe('mode="beacon"', () => {
     ]);
     expect(overlay()).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('reports a controlled beacon step once', async () => {
+    const onOnboardingTourChange = jest.fn();
+    function Controlled() {
+      const [step, setStep] = React.useState(0);
+      return (
+        <OnboardingTour
+          tour={beaconSteps}
+          started
+          mode="beacon"
+          step={step}
+          onStepChange={setStep}
+          onOnboardingTourChange={onOnboardingTourChange}
+        >
+          <Button data-onboarding-tour-id="welcome">Welcome</Button>
+          <Button data-onboarding-tour-id="features">Features</Button>
+        </OnboardingTour>
+      );
+    }
+    render(<Controlled />);
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    onOnboardingTourChange.mockClear();
+    fireEvent.click(beacons()[1]);
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Features');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(onOnboardingTourChange).toHaveBeenCalledTimes(1);
+    expect(onOnboardingTourChange).toHaveBeenCalledWith(beaconSteps[1]);
+  });
+
+  it('puts a beacon on an OnboardingTour.Target inside a portal', async () => {
+    render(
+      <OnboardingTour tour={beaconSteps} started mode="beacon">
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Portal>
+          <OnboardingTour.Target id="features">
+            <Button>Features</Button>
+          </OnboardingTour.Target>
+        </Portal>
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    expect(beacons()[1]).toHaveAttribute('aria-label', 'Open tour step: Features');
   });
 
   it('opens the step of a clicked beacon, with one button that closes it', async () => {

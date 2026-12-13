@@ -104,6 +104,17 @@ export function useStepFocusTrap({ active, getDialog, getTarget }: UseStepFocusT
       next = backward ? tabbables[tabbables.length - 1] : tabbables[0];
     }
 
-    next.focus();
+    // A control hidden by an ancestor (an inactive tab panel, a collapsed section) refuses the
+    // focus, which no inline style tells: move on to the next one in the same direction
+    const start = tabbables.indexOf(next);
+    const count = tabbables.length;
+    for (let step = 0; step < count; step += 1) {
+      const candidate = tabbables[(start + (backward ? -step : step) + count * count) % count];
+      candidate.focus();
+      if (document.activeElement === candidate) {
+        return;
+      }
+    }
+    dialog.focus({ preventScroll: true });
   });
 }

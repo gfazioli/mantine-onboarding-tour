@@ -1167,7 +1167,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@floating-ui/dom@npm:^1.8.0":
+"@floating-ui/dom@npm:^1.7.0, @floating-ui/dom@npm:^1.8.0":
   version: 1.8.0
   resolution: "@floating-ui/dom@npm:1.8.0"
   dependencies:
@@ -1213,6 +1213,8 @@ __metadata:
 "@gfazioli/mantine-onboarding-tour@workspace:*, @gfazioli/mantine-onboarding-tour@workspace:package":
   version: 0.0.0-use.local
   resolution: "@gfazioli/mantine-onboarding-tour@workspace:package"
+  dependencies:
+    "@floating-ui/dom": "npm:^1.7.0"
   peerDependencies:
     "@mantine/core": ">=9.0.0"
     "@mantine/hooks": ">=9.0.0"

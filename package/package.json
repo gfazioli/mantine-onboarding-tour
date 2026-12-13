@@ -38,6 +38,9 @@
     "./styles.layer.css": "./dist/styles.layer.css"
   },
   "repository": "https://github.com/gfazioli/mantine-onboarding-tour.git",
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.0"
+  },
   "peerDependencies": {
     "@mantine/core": ">=9.0.0",
     "@mantine/hooks": ">=9.0.0",

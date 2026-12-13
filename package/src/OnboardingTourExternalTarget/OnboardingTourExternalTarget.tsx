@@ -1,6 +1,6 @@
 import { Popover, PopoverDropdownProps } from '@mantine/core';
 import { assignRef, useInViewport, useIsomorphicEffect } from '@mantine/hooks';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { useScrollIntoView } from '../hooks/use-scroll-into-view/use-scroll-into-view';
 import {
   OnboardingTourFocusRevealProps,
@@ -132,6 +132,30 @@ export function OnboardingTourExternalTarget({
     };
   }, [element, revealed, focusedMode, disableTargetInteraction, focusedZIndex]);
 
+  // A step with no title is named by its element, as a wrapped target's is: Mantine points
+  // `aria-labelledby` at an id this element does not carry, so it gets one for the step's length
+  const needsLabel = !popoverDropdownProps?.['aria-labelledby'];
+  const generatedId = useId();
+  const [labelId, setLabelId] = useState<string>();
+  useIsomorphicEffect(() => {
+    if (!needsLabel) {
+      setLabelId(undefined);
+      return undefined;
+    }
+    if (element.id) {
+      setLabelId(element.id);
+      return undefined;
+    }
+    const id = `onboarding-tour-target-${generatedId}`;
+    element.id = id;
+    setLabelId(id);
+    return () => {
+      if (element.id === id) {
+        element.removeAttribute('id');
+      }
+    };
+  }, [element, needsLabel, generatedId]);
+
   const finalPopoverProps = useResolvedPopoverProps(popoverProps);
 
   return (
@@ -140,6 +164,7 @@ export function OnboardingTourExternalTarget({
         <ElementReference element={element} />
       </Popover.Target>
       <Popover.Dropdown
+        aria-labelledby={labelId}
         {...popoverDropdownProps}
         className={[focusRevealClasses.dropdown, popoverDropdownProps?.className]
           .filter(Boolean)

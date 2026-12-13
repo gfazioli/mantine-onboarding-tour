@@ -1,3 +1,4 @@
+import { autoUpdate, getOverflowAncestors } from '@floating-ui/dom';
 import {
   MantineColor,
   Portal,
@@ -56,9 +57,13 @@ function Beacon({
   const resolvedOffset = useResponsiveProp<number>(offset, 0);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [place, setPlace] = useState<{ x: number; y: number; visible: boolean } | null>(null);
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  // Bumped when the target moves or resizes, or a scrollable ancestor scrolls
+  const [layout, setLayout] = useState(0);
 
   useIsomorphicEffect(() => {
     const element = resolve(step);
+    setTarget(element);
     const layer = origin.current;
     if (!element || !layer) {
       setPlace((previous) => (previous === null ? previous : null));
@@ -73,6 +78,7 @@ function Beacon({
       rtl,
       style: window.getComputedStyle(element),
       viewport: { width: window.innerWidth, height: window.innerHeight },
+      clip: getClipRect(element),
     });
     // Relative to the layer, which scrolls with the page: a page scroll moves nothing here
     const placed = { x: next.x - layerRect.left, y: next.y - layerRect.top, visible: next.visible };
@@ -84,8 +90,27 @@ function Beacon({
         ? previous
         : placed
     );
-    // `tick` changes on a nested scroll, a resize or a change of the page
-  }, [tick, step, resolve, resolvedPosition, resolvedOffset, rtl, hidden, origin]);
+    // `tick` changes with the page's nodes (a target that mounts or goes), `layout` when the target
+    // moves
+  }, [tick, layout, step, resolve, resolvedPosition, resolvedOffset, rtl, hidden, origin]);
+
+  // Follows the target as a Popover follows its own: nested scrolls, resizes and layout shifts (an
+  // Accordion opening above it), with nothing to do at rest. A hidden beacon follows nothing.
+  useEffect(() => {
+    const layer = origin.current;
+    if (!target || !layer || hidden) {
+      return undefined;
+    }
+    let first = true;
+    return autoUpdate(target, layer, () => {
+      // The first call comes at once, for a place the effect above has just set
+      if (first) {
+        first = false;
+        return;
+      }
+      setLayout((value) => value + 1);
+    });
+  }, [target, hidden, origin]);
 
   if (!place) {
     return null;
@@ -115,6 +140,25 @@ function Beacon({
   );
 }
 
+/** What of the viewport the scrollable ancestors of `element` leave visible */
+function getClipRect(element: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  let right = window.innerWidth;
+  let bottom = window.innerHeight;
+  getOverflowAncestors(element).forEach((ancestor) => {
+    if (!(ancestor instanceof Element) || ancestor === document.documentElement) {
+      return;
+    }
+    const rect = ancestor.getBoundingClientRect();
+    left = Math.max(left, rect.left);
+    top = Math.max(top, rect.top);
+    right = Math.min(right, rect.right);
+    bottom = Math.min(bottom, rect.bottom);
+  });
+  return { left, top, right, bottom };
+}
+
 export interface OnboardingTourBeaconsProps {
   /** Ties the layer to its tour, for the focus that comes back to a beacon */
   layerId: string;
@@ -135,8 +179,8 @@ export interface OnboardingTourBeaconsProps {
 
 /**
  * The beacons of a tour in `mode="beacon"`: a pulsing button on each step's target, portalled to
- * the end of the page and placed on a layer that scrolls with it, so a page scroll costs nothing;
- * they are re-placed on a nested scroll, a resize and a change of the page.
+ * the end of the page and placed on a layer that scrolls with it, so a page scroll costs nothing.
+ * Each beacon follows its target; a change of the page's nodes looks the targets up again.
  */
 export function OnboardingTourBeacons({
   layerId,
@@ -170,15 +214,11 @@ export function OnboardingTourBeacons({
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => setTick((value) => value + 1));
     };
-    window.addEventListener('scroll', update, true);
-    window.addEventListener('resize', update);
     const observer = new MutationObserver(update);
     observer.observe(document.body, { childList: true, subtree: true });
     update();
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update, true);
-      window.removeEventListener('resize', update);
       observer.disconnect();
     };
   }, []);
