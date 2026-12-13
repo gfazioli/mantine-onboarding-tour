@@ -1,5 +1,5 @@
 import { render, screen } from '@mantine-tests/core';
-import { Button, DirectionProvider, MantineProvider, TextInput, Title } from '@mantine/core';
+import { Button, DirectionProvider, MantineProvider, Menu, TextInput, Title } from '@mantine/core';
 import { act, fireEvent, renderHook, waitFor } from '@testing-library/react';
 import React from 'react';
 import { buildCutoutPath } from './hooks/use-cutout-rect/use-cutout-rect';
@@ -748,6 +748,55 @@ describe('Keyboard navigation', () => {
     input.setAttribute('data-mantine-stop-propagation', 'true');
     fireEvent.keyDown(input, { key: 'Escape' });
     expect(onSkip).not.toHaveBeenCalled();
+  });
+
+  // Mantine marks containers too (a Menu or Menubar dropdown), not only the focused control
+  it('leaves Escape to an element inside a container marked with data-mantine-stop-propagation', async () => {
+    const onSkip = jest.fn();
+    render(
+      <OnboardingTour tour={onboardingSteps} started onOnboardingTourSkip={onSkip}>
+        <div data-onboarding-tour-id="welcome">
+          <div data-mantine-stop-propagation="true">
+            <button type="button">Inside</button>
+          </div>
+        </div>
+      </OnboardingTour>
+    );
+    await waitFor(() =>
+      expect(document.querySelector('.mantine-Popover-dropdown')).toBeInTheDocument()
+    );
+
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Inside' }), { key: 'Escape' });
+    expect(onSkip).not.toHaveBeenCalled();
+  });
+
+  it('closes an open Menu in a step with the first Escape and skips the tour with the second', async () => {
+    const onSkip = jest.fn();
+    render(
+      <OnboardingTour tour={onboardingSteps} started onOnboardingTourSkip={onSkip}>
+        <div data-onboarding-tour-id="welcome">
+          <Menu withinPortal={false}>
+            <Menu.Target>
+              <Button>Open menu</Button>
+            </Menu.Target>
+            <Menu.Dropdown>
+              <Menu.Item>Rename</Menu.Item>
+            </Menu.Dropdown>
+          </Menu>
+        </div>
+      </OnboardingTour>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const item = await screen.findByRole('menuitem', { name: 'Rename' });
+
+    fireEvent.keyDown(item, { key: 'Escape' });
+    expect(onSkip).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.queryByRole('menuitem', { name: 'Rename' })).not.toBeInTheDocument()
+    );
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onSkip).toHaveBeenCalledTimes(1);
   });
 });
 
