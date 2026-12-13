@@ -53,8 +53,10 @@ function Beacon({
   getStyles,
   onOpen,
 }: BeaconProps) {
-  const resolvedPosition = useResponsiveProp<OnboardingTourBeaconPosition>(position, 'top-end');
-  const resolvedOffset = useResponsiveProp<number>(offset, 0);
+  // An object without `base` falls back to the default below its first breakpoint
+  const resolvedPosition =
+    useResponsiveProp<OnboardingTourBeaconPosition>(position, 'top-end') ?? 'top-end';
+  const resolvedOffset = useResponsiveProp<number>(offset, 0) ?? 0;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [place, setPlace] = useState<{ x: number; y: number; visible: boolean } | null>(null);
   const [target, setTarget] = useState<HTMLElement | null>(null);

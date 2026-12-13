@@ -343,9 +343,22 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     onOnboardingTourEnd?.();
   };
 
+  // A beacon tour starts with every beacon in place and no step open, from `started` or the controller
+  const startBeaconTour = () => {
+    tourState.closeStep();
+    setVisitedBeacons([]);
+    setBeaconTourEnded(false);
+    beaconCompletedRef.current = false;
+    onOnboardingTourStart?.();
+  };
+
   const onboardingTour: typeof tourState = {
     ...tourState,
     startTour: () => {
+      if (beaconMode) {
+        startBeaconTour();
+        return;
+      }
       captureFocusBeforeTour();
       directionRef.current = 'forward';
       tourState.startTour();
@@ -445,13 +458,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   }, [selectedTourId]);
 
   useEffect(() => {
-    if (started && beaconMode) {
-      tourState.closeStep();
-      setVisitedBeacons([]);
-      setBeaconTourEnded(false);
-      beaconCompletedRef.current = false;
-      onOnboardingTourStart?.();
-    } else if (started) {
+    if (started) {
       startTour();
     }
     // startTour is excluded: it changes on every render and would cause infinite loops.
@@ -525,8 +532,11 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       return;
     }
     skipRunRef.current += 1;
-    // Move on the way the tour was going; going back from the first step would end it
-    if (directionRef.current === 'backward' && (onboardingTour.currentStepIndex ?? 0) > 0) {
+    // Move on the way the tour was going; going back from the first step would end it, unless it loops
+    if (
+      directionRef.current === 'backward' &&
+      ((onboardingTour.currentStepIndex ?? 0) > 0 || loop)
+    ) {
       onboardingTour.prevStep();
     } else {
       onboardingTour.nextStep();
@@ -612,23 +622,26 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   }, []);
   // Whether the open step has an element (found or awaited), known once its render walked the children
   const expectsTargetRef = useRef(false);
+  // The open step's element. A child portalled out of the tour's box, or an OnboardingTour.Target
+  // whose child FocusReveal has re-referenced, is found by its focus mark instead; a centered step
+  // has none, whatever a standalone FocusReveal elsewhere highlights.
+  const resolveOpenStepElement = () => {
+    const tourStep = onboardingTour.currentStep;
+    if (!tourStep) {
+      return null;
+    }
+    return (
+      resolveStepElement(tourStep) ??
+      (!tourStep.target && expectsTargetRef.current
+        ? document.querySelector<HTMLElement>('[data-onboarding-tour-focus-reveal-focused]')
+        : null)
+    );
+  };
   const glideOn = useStepGlide({
     duration: glideDuration,
     active: isTourActive,
     stepId: selectedTourId,
-    resolveTarget: () => {
-      const tourStep = onboardingTour.currentStep;
-      if (!tourStep) {
-        return null;
-      }
-      // A child portalled out of the tour's box is found by its focus mark instead
-      return (
-        resolveStepElement(tourStep) ??
-        (tourStep.target
-          ? null
-          : document.querySelector<HTMLElement>('[data-onboarding-tour-focus-reveal-focused]'))
-      );
-    },
+    resolveTarget: resolveOpenStepElement,
     expectsTarget: () => expectsTargetRef.current,
     padding: resolvedCutoutPadding,
     radius: resolvedCutoutRadius,
@@ -841,8 +854,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     // have one highlighted). FocusReveal blocks it with `pointer-events: none` when
     // `disableTargetInteraction` is set.
     getTarget: () => {
-      const tourStep = onboardingTour.currentStep;
-      const target = tourStep ? resolveStepElement(tourStep) : null;
+      const target = resolveOpenStepElement();
       return target && target.style.pointerEvents !== 'none' ? target : null;
     },
   });
