@@ -1703,3 +1703,147 @@ describe('Step targets by selector or ref', () => {
     expect(outside.style.pointerEvents).toBe('auto');
   });
 });
+
+// ─── Step transition (#62) ──────────────────────────────────────────────────
+
+describe('stepTransitionDuration', () => {
+  const rects: Record<string, [number, number, number, number]> = {
+    Welcome: [0, 0, 100, 40],
+    Features: [400, 300, 100, 40],
+  };
+  let restore: () => void;
+
+  beforeEach(() => {
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    HTMLElement.prototype.getBoundingClientRect = function getRect(this: HTMLElement) {
+      const key = this.matches('.mantine-Popover-dropdown')
+        ? this.textContent?.includes('Features')
+          ? 'Features'
+          : 'Welcome'
+        : (this.textContent ?? '');
+      const [x, y, width, height] = rects[key] ?? [0, 0, 0, 0];
+      // A dropdown sits under its target
+      const dy = this.matches('.mantine-Popover-dropdown') ? 60 : 0;
+      return {
+        x,
+        y: y + dy,
+        left: x,
+        top: y + dy,
+        width,
+        height,
+        right: x + width,
+        bottom: y + dy + height,
+        toJSON: () => ({}),
+      } as DOMRect;
+    };
+    restore = () => {
+      HTMLElement.prototype.getBoundingClientRect = original;
+    };
+  });
+  afterEach(() => restore());
+
+  const steps: OnboardingTourStep[] = [
+    { id: 'welcome', title: 'Welcome' },
+    { id: 'features', title: 'Features', focusRevealProps: { focusedMode: 'glow' } },
+  ];
+  const overlay = () => document.querySelector<HTMLElement>('[data-onboarding-tour-overlay]')!;
+  const dropdown = () => document.querySelector<HTMLElement>('.mantine-Popover-dropdown');
+
+  function renderTour(duration: number) {
+    return render(
+      <OnboardingTour tour={steps} started stepTransitionDuration={duration}>
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Button data-onboarding-tour-id="features">Features</Button>
+      </OnboardingTour>
+    );
+  }
+
+  it('glides the cutout and the popover to the next step', async () => {
+    renderTour(240);
+    await waitFor(() => expect(overlay().style.clipPath).toContain('M0,-8 '));
+    const startPath = overlay().style.clipPath;
+
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+
+    // Mid-way: the hole is somewhere between the two targets, the popover is offset
+    const middle: string[] = [];
+    const translates: string[] = [];
+    await waitFor(
+      () => {
+        middle.push(overlay().style.clipPath);
+        const node = dropdown();
+        if (node?.textContent?.includes('Features') && node.style.translate) {
+          translates.push(node.style.translate);
+        }
+        expect(translates.length).toBeGreaterThan(0);
+      },
+      { interval: 10 }
+    );
+    expect(middle.some((path) => path !== startPath && !path.includes('M400,292 '))).toBe(true);
+    // The incoming target's focus effect waits for the end of the move
+    expect(screen.getByRole('button', { name: 'Features' })).toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-mode',
+      'none'
+    );
+
+    // At rest: on the new target, no offset left, the effect on
+    await waitFor(() => expect(overlay().style.clipPath).toContain('M400,292 '), { timeout: 1000 });
+    await waitFor(() => expect(dropdown()?.style.translate).toBe(''));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Features' })).toHaveAttribute(
+        'data-onboarding-tour-focus-reveal-mode',
+        'glow'
+      )
+    );
+  });
+
+  it('jumps with the default duration of 0', async () => {
+    renderTour(0);
+    await waitFor(() => expect(dropdown()).toHaveTextContent('Welcome'));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+
+    const translates: string[] = [];
+    await waitFor(
+      () => {
+        translates.push(dropdown()?.style.translate ?? '');
+        expect(dropdown()).toHaveTextContent('Features');
+      },
+      { interval: 5 }
+    );
+    expect(translates.every((t) => t === '')).toBe(true);
+    expect(screen.getByRole('button', { name: 'Features' })).toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-mode',
+      'glow'
+    );
+  });
+
+  it('jumps with prefers-reduced-motion', async () => {
+    const matchMedia = window.matchMedia;
+    window.matchMedia = jest.fn().mockImplementation((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+      dispatchEvent: jest.fn(),
+    }));
+    try {
+      renderTour(240);
+      await waitFor(() => expect(dropdown()).toHaveTextContent('Welcome'));
+      fireEvent.keyDown(window, { key: 'ArrowRight' });
+      const translates: string[] = [];
+      await waitFor(
+        () => {
+          translates.push(dropdown()?.style.translate ?? '');
+          expect(dropdown()).toHaveTextContent('Features');
+        },
+        { interval: 5 }
+      );
+      expect(translates.every((t) => t === '')).toBe(true);
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+});

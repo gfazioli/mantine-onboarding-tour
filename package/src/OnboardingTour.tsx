@@ -13,8 +13,8 @@ import {
   useResolvedStylesApi,
   useStyles,
 } from '@mantine/core';
-import { useDidUpdate, useWindowEvent } from '@mantine/hooks';
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useDidUpdate, useReducedMotion, useWindowEvent } from '@mantine/hooks';
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { buildCutoutPath, useCutoutRect } from './hooks/use-cutout-rect/use-cutout-rect';
 import {
   OnboardingTourController,
@@ -23,8 +23,10 @@ import {
   type OnboardingTourStep,
 } from './hooks/use-onboarding-tour/use-onboarding-tour';
 import { useStepFocusTrap } from './hooks/use-step-focus-trap/use-step-focus-trap';
-import { useStepTarget } from './hooks/use-step-target/use-step-target';
+import { GlideRect, toGlideRect, useStepGlide } from './hooks/use-step-glide/use-step-glide';
+import { resolveStepTarget, useStepTarget } from './hooks/use-step-target/use-step-target';
 import { _OnboardingTourProvider } from './OnboardingTour.context';
+import { OnboardingTourExternalTarget } from './OnboardingTourExternalTarget/OnboardingTourExternalTarget';
 import {
   OnboardingTourFocusReveal,
   OnboardingTourFocusRevealProps,
@@ -34,7 +36,6 @@ import {
   type OnboardingTourPopoverContentBaseProps,
 } from './OnboardingTourPopoverContent';
 import { OnboardingTourPopoverContentStylesNames } from './OnboardingTourPopoverContent/OnboardingTourPopoverContent';
-import { OnboardingTourExternalTarget } from './OnboardingTourExternalTarget/OnboardingTourExternalTarget';
 import { OnboardingTourTarget } from './OnboardingTourTarget/OnboardingTourTarget';
 import classes from './OnboardingTour.module.css';
 
@@ -85,6 +86,9 @@ export interface OnboardingTourBaseProps
   /** Give the focus back to the element that had it when the tour started, once the tour ends. @default true */
   returnFocus?: boolean;
 
+  /** Milliseconds the cutout and the popover take to glide from one step to the next; `0` jumps, as before 4.2.0. Always `0` with `prefers-reduced-motion`. Core Tour's default is `300`. @default 0 */
+  stepTransitionDuration?: number;
+
   /** Milliseconds to wait for a step's `target` that is not in the page yet, before `targetFallback` applies. The page stays watched while the step is open, so a target that appears later is still picked up. @default 2000 */
   targetTimeout?: number;
 
@@ -123,6 +127,7 @@ export const defaultProps: Partial<OnboardingTourProps> = {
   trapFocus: true,
   targetTimeout: 2000,
   targetFallback: 'center',
+  stepTransitionDuration: 0,
 };
 
 /** Focus targets that use the arrow keys themselves: the tour leaves the arrows to them. */
@@ -142,6 +147,8 @@ const ARROW_KEYS_OWNER_SELECTOR = [
   '[role="tree"]',
   '[data-onboarding-tour-focus-reveal-focused]',
 ].join(', ');
+
+const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
 
 /** Mantine's default z-index for popovers, used by the centered step as well */
 const POPOVER_Z_INDEX = 300;
@@ -168,6 +175,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     trapFocus,
     targetTimeout,
     targetFallback,
+    stepTransitionDuration,
     onOnboardingTourStart,
     onOnboardingTourEnd,
     onOnboardingTourComplete,
@@ -284,7 +292,6 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       });
   }, []);
 
-
   const { resolvedClassNames, resolvedStyles } = useResolvedStylesApi<OnboardingTourFactory>({
     classNames,
     styles,
@@ -361,10 +368,107 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [targetMissing, resolvedTargetFallback, selectedTourId]);
 
+  // Resolve cutout padding/radius: per-step overrides > tour-level props > defaults
+  // Clamp to >= 0 and guard against non-finite values (public props)
+  const rawCutoutPadding =
+    onboardingTour.currentStep?.cutoutPadding ?? _cutoutPadding ?? DEFAULT_CUTOUT_PADDING;
+  const rawCutoutRadius =
+    onboardingTour.currentStep?.cutoutRadius ?? _cutoutRadius ?? DEFAULT_CUTOUT_RADIUS;
+  const resolvedCutoutPadding = Number.isFinite(rawCutoutPadding)
+    ? Math.max(0, rawCutoutPadding)
+    : DEFAULT_CUTOUT_PADDING;
+  const resolvedCutoutRadius = Number.isFinite(rawCutoutRadius)
+    ? Math.max(0, rawCutoutRadius)
+    : DEFAULT_CUTOUT_RADIUS;
+
+  // The step transition (#62). The overlay's cutout is written through a ref, by the glide on each
+  // frame and otherwise from the measured target, so React never repaints it behind the glide.
+  const reduceMotion = useReducedMotion();
+  const glideDuration =
+    reduceMotion || !Number.isFinite(stepTransitionDuration)
+      ? 0
+      : Math.max(0, stepTransitionDuration ?? 0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const paintedRef = useRef<GlideRect | null>(null);
+  const paint = useCallback((rect: GlideRect | null) => {
+    paintedRef.current = rect;
+    const overlay = overlayRef.current;
+    if (!overlay) {
+      return;
+    }
+    const clipPath = rect
+      ? `path(evenodd, "${buildCutoutPath(
+          window.innerWidth,
+          window.innerHeight,
+          { x: rect.cx - rect.w / 2, y: rect.cy - rect.h / 2, width: rect.w, height: rect.h },
+          0,
+          rect.r
+        )}")`
+      : '';
+    overlay.style.clipPath = clipPath;
+    overlay.style.setProperty('-webkit-clip-path', clipPath);
+  }, []);
+  // Whether the open step has an element (found or awaited), known once its render walked the children
+  const expectsTargetRef = useRef(false);
+  const dialogSelector = `[data-onboarding-tour-dialog="${baseId}"]`;
+  const glideOn = useStepGlide({
+    duration: glideDuration,
+    active: isTourActive,
+    stepId: selectedTourId,
+    resolveTarget: () => {
+      if (stepTarget) {
+        return resolveStepTarget(stepTarget);
+      }
+      if (!selectedTourId) {
+        return null;
+      }
+      const escaped = typeof CSS !== 'undefined' ? CSS.escape(selectedTourId) : selectedTourId;
+      return (
+        rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ??
+        document.querySelector<HTMLElement>('[data-onboarding-tour-focus-reveal-focused]')
+      );
+    },
+    expectsTarget: () => expectsTargetRef.current,
+    padding: resolvedCutoutPadding,
+    radius: resolvedCutoutRadius,
+    getDialog: () => document.querySelector<HTMLElement>(dialogSelector),
+    paint,
+    paintedRef,
+  });
+
+  useIsomorphicLayoutEffect(() => {
+    if (glideOn) {
+      return;
+    }
+    paint(
+      cutoutState
+        ? toGlideRect(cutoutState.rect, resolvedCutoutPadding, resolvedCutoutRadius)
+        : null
+    );
+  }, [glideOn, cutoutState, resolvedCutoutPadding, resolvedCutoutRadius, isTourActive, paint]);
+
+  // While a step change glides, the popover's own open/close transition and the focus effects wait
+  const withGlide = (props: OnboardingTourFocusRevealProps): OnboardingTourFocusRevealProps =>
+    glideOn
+      ? {
+          ...props,
+          focusedMode: 'none',
+          popoverProps: {
+            ...props.popoverProps,
+            transitionProps: {
+              ...props.popoverProps?.transitionProps,
+              duration: 0,
+              exitDuration: 0,
+            },
+          },
+        }
+      : props;
+
   const value = {
     ...onboardingTour,
     ...others,
-    focusRevealProps,
+    focusRevealProps: withGlide(focusRevealProps),
     getStyles,
     unstyled,
     popoverTitleId,
@@ -478,7 +582,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   // Deep-merge tour-level and step-level focusRevealProps so a step that defines its own
   // `popoverProps`/`overlayProps` doesn't drop the tour-level ones — a plain spread would
   // replace the whole nested object. `currentStepFocusRevealProps` is the resolved step value.
-  const mergedFocusRevealProps = {
+  const mergedFocusRevealProps = withGlide({
     ...focusRevealProps,
     ...currentStepFocusRevealProps,
     popoverProps: {
@@ -489,7 +593,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       ...focusRevealProps?.overlayProps,
       ...currentStepFocusRevealProps?.overlayProps,
     },
-  };
+  });
 
   let selectedStepMatched = false;
 
@@ -555,31 +659,9 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       return child;
     });
 
-  // Resolve cutout padding/radius: per-step overrides > tour-level props > defaults
-  // Clamp to >= 0 and guard against non-finite values (public props)
-  const rawCutoutPadding =
-    onboardingTour.currentStep?.cutoutPadding ?? _cutoutPadding ?? DEFAULT_CUTOUT_PADDING;
-  const rawCutoutRadius =
-    onboardingTour.currentStep?.cutoutRadius ?? _cutoutRadius ?? DEFAULT_CUTOUT_RADIUS;
-  const resolvedCutoutPadding = Number.isFinite(rawCutoutPadding)
-    ? Math.max(0, rawCutoutPadding)
-    : DEFAULT_CUTOUT_PADDING;
-  const resolvedCutoutRadius = Number.isFinite(rawCutoutRadius)
-    ? Math.max(0, rawCutoutRadius)
-    : DEFAULT_CUTOUT_RADIUS;
-
-  // Use CSS clip-path: path(evenodd, "...") directly — no inline SVG needed
-  const cssClipPath = cutoutState
-    ? `path(evenodd, "${buildCutoutPath(
-        cutoutState.vw,
-        cutoutState.vh,
-        cutoutState.rect,
-        resolvedCutoutPadding,
-        resolvedCutoutRadius
-      )}")`
-    : undefined;
-
   const wrappedChildren = wrapChildren(children);
+  expectsTargetRef.current =
+    !!stepTarget || selectedStepMatched || (!!selectedTourId && targetIds.includes(selectedTourId));
 
   const isCenteredStep =
     isTourActive &&
@@ -591,9 +673,10 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const centeredPopoverProps = mergedFocusRevealProps.popoverProps;
 
   return (
-    <Box>
+    <Box ref={rootRef}>
       {isTourActive && (
         <Box
+          ref={overlayRef}
           data-onboarding-tour-overlay
           className={classes.tourOverlay}
           onClick={closeOnOverlayClick ? onboardingTour.skipTour : undefined}
@@ -602,10 +685,6 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
             ...(Number(overlayBlur) > 0 && {
               backdropFilter: `blur(${overlayBlur}px)`,
               WebkitBackdropFilter: `blur(${overlayBlur}px)`,
-            }),
-            ...(cssClipPath && {
-              clipPath: cssClipPath,
-              WebkitClipPath: cssClipPath,
             }),
             zIndex: overlayZIndex,
           }}
@@ -635,7 +714,12 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
           />
         )}
 
-        <Transition mounted={isCenteredStep} transition="pop" duration={150} exitDuration={0}>
+        <Transition
+          mounted={isCenteredStep}
+          transition="pop"
+          duration={glideOn ? 0 : 150}
+          exitDuration={0}
+        >
           {(transitionStyles) => (
             <Portal>
               <Paper
