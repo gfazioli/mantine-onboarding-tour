@@ -346,7 +346,11 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const openBeacon = (index: number) => {
     lastBeaconRef.current = index;
     tourState.setCurrentStepIndex(index);
-    onOnboardingTourChange?.(tour[index]);
+    // A controlled tour opens on its `step` and moves to this one when the parent applies the
+    // request: that transition reports the change
+    if (step === undefined || step === index) {
+      onOnboardingTourChange?.(tour[index]);
+    }
     onBeaconOpen?.(index);
     setVisitedBeacons((visited) => (visited.includes(index) ? visited : [...visited, index]));
   };
@@ -499,6 +503,15 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       ? 0
       : Math.max(0, stepTransitionDuration ?? 0);
   const rootRef = useRef<HTMLDivElement>(null);
+  // The elements of the `OnboardingTour.Target`s, a portalled one (in a Modal, an Affix) included
+  const targetElementsRef = useRef(new Map<string, HTMLElement>());
+  const setTargetElement = useCallback((id: string, element: HTMLElement | null) => {
+    if (element) {
+      targetElementsRef.current.set(id, element);
+    } else {
+      targetElementsRef.current.delete(id);
+    }
+  }, []);
   // A step's element in the page: its own `target`, else the element with its id (a child, or the
   // child of an `OnboardingTour.Target`), found even when it is off-screen
   const resolveStepElement = useCallback((tourStep: OnboardingTourStep) => {
@@ -506,8 +519,10 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       return resolveStepTarget(tourStep.target);
     }
     const escaped = typeof CSS !== 'undefined' ? CSS.escape(tourStep.id) : tourStep.id;
+    const target = targetElementsRef.current.get(tourStep.id);
     return (
-      rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ?? null
+      rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ??
+      (target?.isConnected ? target : null)
     );
   }, []);
   // The open step's dialog, the newest: an outgoing popover can still be in the page for a frame
@@ -609,6 +624,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     popoverContentId,
     popoverDropdownProps,
     registerTarget,
+    setTargetElement,
     wrappedStepId,
   };
 

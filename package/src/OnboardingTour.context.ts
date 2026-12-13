@@ -22,6 +22,9 @@ interface OnboardingTourContextValue
   /** Registers an `OnboardingTour.Target` id, returns the function that unregisters it */
   registerTarget?: (id: string) => () => void;
 
+  /** Records the element of an `OnboardingTour.Target` (`null` when it goes), found even inside a portal */
+  setTargetElement?: (id: string, element: HTMLElement | null) => void;
+
   /** The tour's mode: in `beacon` each step's popover closes back to the beacons */
   mode?: 'guided' | 'beacon';
 

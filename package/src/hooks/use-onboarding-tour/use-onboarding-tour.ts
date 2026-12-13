@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { OnboardingTourBeaconPosition } from '../../OnboardingTourBeacons/get-beacon-position';
 import {
   OnboardingTourFocusRevealProps,
@@ -205,22 +205,32 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
   const openStepIndex =
     active && isOpen && !isTransitioning && shownStepIndex !== undefined ? shownStepIndex : null;
   const reportedStepRef = useRef<number | null>(null);
-  useEffect(() => {
+  /** Report the open step closed, once */
+  const reportStepClose = useCallback(() => {
     const previous = reportedStepRef.current;
-    if (previous === openStepIndex) {
+    if (previous === null) {
       return;
     }
-    reportedStepRef.current = openStepIndex;
+    reportedStepRef.current = null;
     const { tour: steps, options: latest } = callbacksRef.current;
-    if (previous !== null) {
-      latest.onStepClose?.(previous);
-      steps[previous]?.onStepClose?.();
+    latest.onStepClose?.(previous);
+    steps[previous]?.onStepClose?.();
+  }, []);
+  useEffect(() => {
+    if (reportedStepRef.current === openStepIndex) {
+      return;
     }
+    reportStepClose();
     if (openStepIndex !== null) {
+      reportedStepRef.current = openStepIndex;
+      const { tour: steps, options: latest } = callbacksRef.current;
       latest.onStepOpen?.(openStepIndex);
       steps[openStepIndex]?.onStepOpen?.();
     }
-  }, [openStepIndex]);
+  }, [openStepIndex, reportStepClose]);
+  // A tour unmounted with a step open (a route change) still closes it. Nothing is open on the
+  // first commit, so StrictMode's rehearsal unmount reports nothing.
+  useEffect(() => reportStepClose, [reportStepClose]);
 
   /** Ask for another step: the parent decides when `step` is controlled */
   const requestStep = (index: number) => {
@@ -240,8 +250,12 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
     setOpened(true);
   };
 
-  /** Close the tour; an uncontrolled tour starts from `defaultStep` again next time */
+  /**
+   * Close the tour; an uncontrolled tour starts from `defaultStep` again next time. The open step
+   * is reported closed at once: before the tour's end callbacks, one of which may unmount it.
+   */
   const close = () => {
+    reportStepClose();
     setOpened(false);
     if (!controlled) {
       setUncontrolledStep(clampStep(defaultStep ?? 0));

@@ -80,13 +80,14 @@ export function useStepTarget(
 
     update();
 
-    // One look per frame, however busy the page
+    // One look per frame, however busy the page. Attributes too: a selector such as
+    // `#panel[data-state="open"]` starts to match without a node being added.
     let frame = 0;
     const observer = new MutationObserver(() => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
 
     return () => {
       observer.disconnect();
