@@ -46,14 +46,17 @@ function isResponsiveObject<T>(value: unknown): value is Partial<Record<MantineB
   return keys.length > 0 && keys.every((k) => breakpoints.includes(k));
 }
 
-/** Resolve a ResponsiveProp using useMatches. Always called (hooks rules). */
-export function useResponsiveProp<T>(value: ResponsiveProp<T> | undefined, defaultValue: T): T {
-  // An object without `base` (`{ sm: 'left' }`) falls back to the default below its first breakpoint
+/**
+ * Resolve a ResponsiveProp using useMatches. Always called (hooks rules). An object without `base`
+ * (`{ sm: 'left' }`) gives `undefined` below its first breakpoint: the popover then uses Popover's
+ * own default.
+ */
+export function useResponsiveProp<T>(
+  value: ResponsiveProp<T> | undefined,
+  defaultValue: T
+): T | undefined {
   const matchesInput = isResponsiveObject<T>(value)
-    ? {
-        ...(value as Partial<Record<MantineBreakpoint, T>>),
-        base: (value as Partial<Record<MantineBreakpoint, T>>).base ?? defaultValue,
-      }
+    ? (value as Partial<Record<MantineBreakpoint, T>>)
     : { base: (value as T) ?? defaultValue };
   return useMatches<T>(matchesInput);
 }

@@ -479,6 +479,26 @@ describe('Popover positioning defaults (#41)', () => {
   });
 });
 
+describe('Responsive popover props without base', () => {
+  it("leaves the position to Popover's default below the first breakpoint", async () => {
+    render(
+      <OnboardingTour
+        tour={[{ id: 'welcome', title: 'Welcome' }]}
+        started
+        focusRevealProps={{ popoverProps: { position: { sm: 'right' } } }}
+      >
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+      </OnboardingTour>
+    );
+    const dropdown = await waitFor(() => {
+      const el = document.querySelector('.mantine-Popover-dropdown');
+      expect(el).toBeInTheDocument();
+      return el as HTMLElement;
+    });
+    expect(dropdown).toHaveAttribute('data-position', 'bottom');
+  });
+});
+
 // ─── Edge cases ─────────────────────────────────────────────────────────────
 
 describe('Edge cases', () => {
@@ -1511,6 +1531,27 @@ describe('Focus trap', () => {
     expect(seen).toEqual(['Skip', 'End', 'Target', 'Skip']);
   });
 
+  it('keeps an OnboardingTour.Target inside a portal in the cycle', async () => {
+    render(
+      <OnboardingTour tour={[{ id: 'welcome', title: 'Welcome' }]} started withStepper={false}>
+        <Portal>
+          <OnboardingTour.Target id="welcome">
+            <Button>Target</Button>
+          </OnboardingTour.Target>
+        </Portal>
+      </OnboardingTour>
+    );
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      tab();
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Skip', 'End', 'Target', 'Skip']);
+  });
+
   it('cycles Shift+Tab the other way', async () => {
     renderTour();
     const dialog = await findDialog();
@@ -1856,6 +1897,27 @@ describe('Step targets by selector or ref', () => {
     await waitFor(() => expect(onStepChange).toHaveBeenCalled());
     expect(onStepChange).toHaveBeenLastCalledWith(0);
     await waitFor(() => expect(dialog()).toHaveTextContent('A'));
+  });
+
+  it('skips backward past the first step of a looping tour', async () => {
+    render(
+      <OnboardingTour
+        tour={[
+          { id: 'a', title: 'A', target: '#gone-a', targetFallback: 'skip', targetTimeout: 20 },
+          { id: 'b', title: 'B' },
+          { id: 'c', title: 'C' },
+        ]}
+        started
+        loop
+        defaultStep={1}
+      >
+        <Button data-onboarding-tour-id="b">B</Button>
+        <Button data-onboarding-tour-id="c">C</Button>
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveTextContent('B'));
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveTextContent('C'));
   });
 
   it('stops a looping tour on a centered step when no target is ever found', async () => {
@@ -2225,6 +2287,39 @@ describe('mode="beacon"', () => {
     );
     await waitFor(() => expect(beacons()).toHaveLength(2));
     expect(beacons()[1]).toHaveAttribute('aria-label', 'Open tour step: Features');
+  });
+
+  it('restarts from the controller with every beacon back and no step open', async () => {
+    let controller: OnboardingTourController | undefined;
+    render(
+      <OnboardingTour
+        tour={[
+          {
+            id: 'welcome',
+            title: 'Welcome',
+            content: (tour) => {
+              controller = tour;
+              return 'Hello';
+            },
+          },
+          { id: 'features', title: 'Features' },
+        ]}
+        started
+        mode="beacon"
+      >
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Button data-onboarding-tour-id="features">Features</Button>
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    fireEvent.click(beacons()[0]);
+    await screen.findByRole('dialog');
+    act(() => controller!.endTour());
+    await waitFor(() => expect(beacons()).toHaveLength(0));
+
+    act(() => controller!.startTour());
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('opens the step of a clicked beacon, with one button that closes it', async () => {
