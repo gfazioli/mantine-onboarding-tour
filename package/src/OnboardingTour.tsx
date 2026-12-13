@@ -22,6 +22,7 @@ import {
   type OnboardingTourOptions,
   type OnboardingTourStep,
 } from './hooks/use-onboarding-tour/use-onboarding-tour';
+import { useStepFocusTrap } from './hooks/use-step-focus-trap/use-step-focus-trap';
 import { _OnboardingTourProvider } from './OnboardingTour.context';
 import {
   OnboardingTourFocusReveal,
@@ -82,6 +83,9 @@ export interface OnboardingTourBaseProps
   /** Give the focus back to the element that had it when the tour started, once the tour ends. @default true */
   returnFocus?: boolean;
 
+  /** Keep the keyboard focus inside the open step while the overlay is shown: Tab and Shift+Tab cycle through the popover and, unless `disableTargetInteraction` blocks it, the highlighted element. Turn it off if your app manages the focus itself. @default true */
+  trapFocus?: boolean;
+
   /** Child elements */
   children: React.ReactNode;
 }
@@ -108,6 +112,7 @@ export const defaultProps: Partial<OnboardingTourProps> = {
   closeOnEscape: true,
   closeOnOverlayClick: false,
   returnFocus: true,
+  trapFocus: true,
 };
 
 /** Focus targets that use the arrow keys themselves: the tour leaves the arrows to them. */
@@ -150,6 +155,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     closeOnEscape,
     closeOnOverlayClick,
     returnFocus,
+    trapFocus,
     onOnboardingTourStart,
     onOnboardingTourEnd,
     onOnboardingTourComplete,
@@ -232,6 +238,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   // Only the attributes that point at something: an `undefined` key would erase the Popover's own
   // `aria-labelledby`, which falls back to the highlighted element.
   const popoverDropdownProps = {
+    'data-onboarding-tour-dialog': baseId,
     ...(hasTitle && { 'aria-labelledby': popoverTitleId }),
     ...(hasContent && { 'aria-describedby': popoverContentId }),
   };
@@ -389,6 +396,19 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
         onboardingTour.prevStep();
       }
     }
+  });
+
+  useStepFocusTrap({
+    active: isTourActive && !!trapFocus,
+    getDialog: () =>
+      document.querySelector<HTMLElement>(`[data-onboarding-tour-dialog="${CSS.escape(baseId)}"]`),
+    // FocusReveal blocks a target with `pointer-events: none` when `disableTargetInteraction` is set
+    getTarget: () => {
+      const target = document.querySelector<HTMLElement>(
+        '[data-onboarding-tour-focus-reveal-focused]'
+      );
+      return target && target.style.pointerEvents !== 'none' ? target : null;
+    },
   });
 
   // Prevent horizontal scroll when the tour overlay is active (popovers via portal can exceed viewport)
