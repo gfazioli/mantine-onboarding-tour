@@ -23,6 +23,7 @@ import {
   type OnboardingTourStep,
 } from './hooks/use-onboarding-tour/use-onboarding-tour';
 import { useStepFocusTrap } from './hooks/use-step-focus-trap/use-step-focus-trap';
+import { useStepTarget } from './hooks/use-step-target/use-step-target';
 import { _OnboardingTourProvider } from './OnboardingTour.context';
 import {
   OnboardingTourFocusReveal,
@@ -33,6 +34,7 @@ import {
   type OnboardingTourPopoverContentBaseProps,
 } from './OnboardingTourPopoverContent';
 import { OnboardingTourPopoverContentStylesNames } from './OnboardingTourPopoverContent/OnboardingTourPopoverContent';
+import { OnboardingTourExternalTarget } from './OnboardingTourExternalTarget/OnboardingTourExternalTarget';
 import { OnboardingTourTarget } from './OnboardingTourTarget/OnboardingTourTarget';
 import classes from './OnboardingTour.module.css';
 
@@ -83,6 +85,12 @@ export interface OnboardingTourBaseProps
   /** Give the focus back to the element that had it when the tour started, once the tour ends. @default true */
   returnFocus?: boolean;
 
+  /** Milliseconds to wait for a step's `target` that is not in the page yet, before `targetFallback` applies. The page stays watched while the step is open, so a target that appears later is still picked up. @default 2000 */
+  targetTimeout?: number;
+
+  /** What a step does when its `target` is not in the page once `targetTimeout` has passed: `center` shows it in the middle of the screen, `skip` moves on in the direction the tour was going. @default 'center' */
+  targetFallback?: 'center' | 'skip';
+
   /** Keep the keyboard focus inside the open step while the overlay is shown: Tab and Shift+Tab cycle through the popover and, unless `disableTargetInteraction` blocks it, the highlighted element. Turn it off if your app manages the focus itself. @default true */
   trapFocus?: boolean;
 
@@ -113,6 +121,8 @@ export const defaultProps: Partial<OnboardingTourProps> = {
   closeOnOverlayClick: false,
   returnFocus: true,
   trapFocus: true,
+  targetTimeout: 2000,
+  targetFallback: 'center',
 };
 
 /** Focus targets that use the arrow keys themselves: the tour leaves the arrows to them. */
@@ -156,6 +166,8 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     closeOnOverlayClick,
     returnFocus,
     trapFocus,
+    targetTimeout,
+    targetFallback,
     onOnboardingTourStart,
     onOnboardingTourEnd,
     onOnboardingTourComplete,
@@ -208,16 +220,28 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
     }
   };
+  // Which way the tour was going, for a step whose target is missing and is skipped
+  const directionRef = useRef<'forward' | 'backward'>('forward');
   const onboardingTour: typeof tourState = {
     ...tourState,
     startTour: () => {
       captureFocusBeforeTour();
+      directionRef.current = 'forward';
       tourState.startTour();
     },
     // with no step open, setting one starts the tour as well
     setCurrentStepIndex: (index: number) => {
       captureFocusBeforeTour();
+      directionRef.current = index < (tourState.currentStepIndex ?? 0) ? 'backward' : 'forward';
       tourState.setCurrentStepIndex(index);
+    },
+    nextStep: () => {
+      directionRef.current = 'forward';
+      tourState.nextStep();
+    },
+    prevStep: () => {
+      directionRef.current = 'backward';
+      tourState.prevStep();
     },
   };
 
@@ -260,17 +284,6 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       });
   }, []);
 
-  const value = {
-    ...onboardingTour,
-    ...others,
-    focusRevealProps,
-    getStyles,
-    unstyled,
-    popoverTitleId,
-    popoverContentId,
-    popoverDropdownProps,
-    registerTarget,
-  };
 
   const { resolvedClassNames, resolvedStyles } = useResolvedStylesApi<OnboardingTourFactory>({
     classNames,
@@ -321,6 +334,45 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
 
   const isTourActive = started && onboardingTour.currentStepIndex !== undefined;
   const cutoutState = useCutoutRect(isTourActive, selectedTourId);
+
+  // A step with a `target` (selector or ref) highlights that element, wherever it is: no child
+  // and no `OnboardingTour.Target` is wrapped for it.
+  const currentStep = onboardingTour.currentStep;
+  const stepTarget = currentStep?.target;
+  const resolvedTargetFallback = currentStep?.targetFallback ?? targetFallback;
+  const { element: externalTarget, timedOut: targetTimedOut } = useStepTarget(
+    isTourActive ? stepTarget : undefined,
+    selectedTourId,
+    currentStep?.targetTimeout ?? targetTimeout ?? 2000
+  );
+  const wrappedStepId = stepTarget ? undefined : selectedTourId;
+  const targetMissing = !!stepTarget && !externalTarget && targetTimedOut;
+
+  useEffect(() => {
+    if (!targetMissing || resolvedTargetFallback !== 'skip') {
+      return;
+    }
+    // Move on the way the tour was going; going back from the first step would end it
+    if (directionRef.current === 'backward' && (onboardingTour.currentStepIndex ?? 0) > 0) {
+      onboardingTour.prevStep();
+    } else {
+      onboardingTour.nextStep();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [targetMissing, resolvedTargetFallback, selectedTourId]);
+
+  const value = {
+    ...onboardingTour,
+    ...others,
+    focusRevealProps,
+    getStyles,
+    unstyled,
+    popoverTitleId,
+    popoverContentId,
+    popoverDropdownProps,
+    registerTarget,
+    wrappedStepId,
+  };
 
   useDidUpdate(() => {
     if (isTourActive) {
@@ -456,7 +508,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
         // Targets stay wrapped for the whole tour, step changes included, so they do not remount
         // between two steps either: only `focused` moves from one to the next.
         if (tourId && isTourActive) {
-          if (tourId === selectedTourId) {
+          if (tourId === wrappedStepId) {
             selectedStepMatched = true;
           }
 
@@ -484,7 +536,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
                   key={`onboarding-tour-content-${tourId}`}
                 />
               }
-              focused={tourId === selectedTourId}
+              focused={tourId === wrappedStepId}
               transitionProps={{ duration: 0, exitDuration: 0 }}
             >
               {React.cloneElement(child)}
@@ -533,8 +585,9 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     isTourActive &&
     !!selectedTourId &&
     settledStepId === selectedTourId &&
-    !selectedStepMatched &&
-    !targetIds.includes(selectedTourId);
+    (stepTarget
+      ? targetMissing && resolvedTargetFallback === 'center'
+      : !selectedStepMatched && !targetIds.includes(selectedTourId));
   const centeredPopoverProps = mergedFocusRevealProps.popoverProps;
 
   return (
@@ -560,6 +613,27 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       )}
       <_OnboardingTourProvider value={value}>
         {wrappedChildren}
+
+        {isTourActive && selectedTourId && externalTarget && (
+          <OnboardingTourExternalTarget
+            key={`onboarding-tour-external-${selectedTourId}`}
+            element={externalTarget}
+            focusRevealProps={mergedFocusRevealProps}
+            popoverDropdownProps={{
+              ...mergedFocusRevealProps.popoverDropdownProps,
+              ...popoverDropdownProps,
+            }}
+            popoverContent={
+              <OnboardingTour.PopoverContent
+                classNames={resolvedClassNames}
+                styles={resolvedStyles}
+                unstyled={unstyled}
+                {...popoverContentProps}
+                tourController={onboardingTour}
+              />
+            }
+          />
+        )}
 
         <Transition mounted={isCenteredStep} transition="pop" duration={150} exitDuration={0}>
           {(transitionStyles) => (

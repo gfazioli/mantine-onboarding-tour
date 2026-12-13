@@ -54,6 +54,30 @@ function useResponsiveProp<T>(value: ResponsiveProp<T> | undefined, defaultValue
   return useMatches<T>(matchesInput);
 }
 
+/** Resolve the responsive popover props (position, offset, width, arrowSize) for the current breakpoint */
+export function useResolvedPopoverProps(
+  popoverProps: ResponsivePopoverProps | undefined
+): PopoverProps {
+  const resolvedPosition = useResponsiveProp<FloatingPosition>(popoverProps?.position, 'left');
+  const resolvedOffset = useResponsiveProp<number | FloatingAxesOffsets>(popoverProps?.offset, -4);
+  const resolvedWidth = useResponsiveProp<PopoverWidth>(popoverProps?.width, 'max-content');
+  const resolvedArrowSize = useResponsiveProp<number>(popoverProps?.arrowSize, 16);
+  const {
+    position: _position,
+    offset: _offset,
+    width: _width,
+    arrowSize: _arrowSize,
+    ...rest
+  } = popoverProps || {};
+  return {
+    ...rest,
+    position: resolvedPosition,
+    offset: resolvedOffset,
+    width: resolvedWidth,
+    arrowSize: resolvedArrowSize,
+  };
+}
+
 /** PopoverProps with responsive-aware overrides for position, offset, width, and arrowSize */
 export interface ResponsivePopoverProps extends Omit<
   PopoverProps,
@@ -305,10 +329,7 @@ export function OnboardingTourFocusReveal(_props: OnboardingTourFocusRevealProps
   const mergedRef = useMergedRef(inViewportRef, targetRef);
 
   // Resolve responsive popover props via useMatches
-  const resolvedPosition = useResponsiveProp<FloatingPosition>(popoverProps?.position, 'left');
-  const resolvedOffset = useResponsiveProp<number | FloatingAxesOffsets>(popoverProps?.offset, -4);
-  const resolvedWidth = useResponsiveProp<PopoverWidth>(popoverProps?.width, 'max-content');
-  const resolvedArrowSize = useResponsiveProp<number>(popoverProps?.arrowSize, 16);
+  const finalPopoverProps = useResolvedPopoverProps(popoverProps);
 
   useEffect(() => {
     ctx?.setMeInViewport?.(uuid, inViewport);
@@ -365,22 +386,6 @@ export function OnboardingTourFocusReveal(_props: OnboardingTourFocusRevealProps
 
     (newProps as Record<string, unknown>)['data-popover-dropdown'] = !!popoverContent;
 
-    // Build final popover props with resolved responsive values
-    const {
-      position: _pos,
-      offset: _off,
-      width: _w,
-      arrowSize: _as,
-      ...restPopoverProps
-    } = popoverProps || {};
-    const finalPopoverProps = {
-      ...restPopoverProps,
-      position: resolvedPosition,
-      offset: resolvedOffset,
-      width: resolvedWidth,
-      arrowSize: resolvedArrowSize,
-    };
-
     return (
       <Popover opened={realFocused && !!popoverContent} {...finalPopoverProps}>
         <Popover.Target>{cloneElement(child, newProps)}</Popover.Target>
@@ -401,10 +406,10 @@ export function OnboardingTourFocusReveal(_props: OnboardingTourFocusRevealProps
     _focused,
     inViewport,
     defaultFocused,
-    resolvedPosition,
-    resolvedOffset,
-    resolvedWidth,
-    resolvedArrowSize,
+    finalPopoverProps.position,
+    finalPopoverProps.offset,
+    finalPopoverProps.width,
+    finalPopoverProps.arrowSize,
     focusedZIndex,
     popoverProps,
     popoverDropdownProps,

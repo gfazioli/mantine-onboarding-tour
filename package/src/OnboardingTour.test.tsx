@@ -1506,3 +1506,200 @@ describe('Focus trap', () => {
     expect(dialog).toHaveFocus();
   });
 });
+
+// ─── Targets by selector or ref (#58) ───────────────────────────────────────
+
+describe('Step targets by selector or ref', () => {
+  const dialog = () => document.querySelector('.mantine-Popover-dropdown');
+  const centered = () => document.querySelector('[data-onboarding-tour-centered]');
+
+  it('highlights an element outside the tour children by selector', async () => {
+    const onEnd = jest.fn();
+    render(
+      <>
+        <Button id="outside">Outside</Button>
+        <OnboardingTour
+          tour={[{ id: 'a', target: '#outside', title: 'From a selector' }]}
+          started
+          onOnboardingTourEnd={onEnd}
+        >
+          <div />
+        </OnboardingTour>
+      </>
+    );
+    await waitFor(() => expect(dialog()).toHaveTextContent('From a selector'));
+    const outside = screen.getByRole('button', { name: 'Outside' });
+    expect(outside).toHaveAttribute('data-onboarding-tour-focus-reveal-focused', 'true');
+    // The cutout finds the marked element
+    await waitFor(() =>
+      expect(
+        (document.querySelector('[data-onboarding-tour-overlay]') as HTMLElement).style.clipPath
+      ).toContain('path(evenodd')
+    );
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-focused')
+    );
+    expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-mode');
+  });
+
+  it('highlights an element by ref', async () => {
+    function Demo() {
+      const ref = React.useRef<HTMLButtonElement>(null);
+      return (
+        <>
+          <Button ref={ref}>Referenced</Button>
+          <OnboardingTour tour={[{ id: 'a', target: ref, title: 'From a ref' }]} started>
+            <div />
+          </OnboardingTour>
+        </>
+      );
+    }
+    render(<Demo />);
+    await waitFor(() => expect(dialog()).toHaveTextContent('From a ref'));
+    expect(screen.getByRole('button', { name: 'Referenced' })).toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-focused',
+      'true'
+    );
+  });
+
+  it('waits for an element that mounts after the step opens', async () => {
+    function Late() {
+      const [mounted, setMounted] = React.useState(false);
+      React.useEffect(() => {
+        const timer = setTimeout(() => setMounted(true), 80);
+        return () => clearTimeout(timer);
+      }, []);
+      return mounted ? <Button className="late">Late</Button> : null;
+    }
+    render(
+      <>
+        <Late />
+        <OnboardingTour tour={[{ id: 'a', target: '.late', title: 'Arrived' }]} started>
+          <div />
+        </OnboardingTour>
+      </>
+    );
+    // Nothing while waiting: neither a popover nor the centered fallback
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(dialog()).not.toBeInTheDocument();
+    expect(centered()).not.toBeInTheDocument();
+
+    await waitFor(() => expect(dialog()).toHaveTextContent('Arrived'));
+    expect(screen.getByRole('button', { name: 'Late' })).toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-focused',
+      'true'
+    );
+  });
+
+  it('falls back to the middle of the screen when the element never mounts', async () => {
+    render(
+      <OnboardingTour
+        tour={[{ id: 'a', target: '#nowhere', title: 'Lost' }]}
+        started
+        targetTimeout={40}
+      >
+        <div />
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(centered()).toHaveTextContent('Lost'));
+  });
+
+  it('skips a step whose element never mounts with targetFallback="skip"', async () => {
+    const onChange = jest.fn();
+    render(
+      <OnboardingTour
+        tour={[
+          { id: 'a', target: '#nowhere', title: 'Lost' },
+          { id: 'b', title: 'Found' },
+        ]}
+        started
+        targetTimeout={40}
+        targetFallback="skip"
+        onOnboardingTourChange={onChange}
+      >
+        <Button data-onboarding-tour-id="b">B</Button>
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(dialog()).toHaveTextContent('Found'));
+    expect(onChange.mock.calls.map((c) => c[0].id)).toEqual(['a', 'b']);
+  });
+
+  it('lets a step override the timeout and the fallback', async () => {
+    render(
+      <OnboardingTour
+        tour={[
+          {
+            id: 'a',
+            target: '#nowhere',
+            title: 'Lost',
+            targetTimeout: 30,
+            targetFallback: 'center',
+          },
+        ]}
+        started
+        targetTimeout={60000}
+        targetFallback="skip"
+      >
+        <div />
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(centered()).toHaveTextContent('Lost'));
+  });
+
+  it('gives the target precedence over a child with the same id', async () => {
+    render(
+      <>
+        <Button id="outside">Outside</Button>
+        <OnboardingTour tour={[{ id: 'a', target: '#outside', title: 'Precedence' }]} started>
+          <Button data-onboarding-tour-id="a">Child</Button>
+        </OnboardingTour>
+      </>
+    );
+    await waitFor(() => expect(dialog()).toHaveTextContent('Precedence'));
+    expect(screen.getByRole('button', { name: 'Outside' })).toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-focused',
+      'true'
+    );
+    expect(screen.getByRole('button', { name: 'Child' })).not.toHaveAttribute(
+      'data-onboarding-tour-focus-reveal-focused'
+    );
+    expect(document.querySelectorAll('.mantine-Popover-dropdown')).toHaveLength(1);
+  });
+
+  it('applies focus effects and blocked interaction to the element, and takes them off on the next step', async () => {
+    render(
+      <>
+        <Button id="outside" style={{ pointerEvents: 'auto' }}>
+          Outside
+        </Button>
+        <OnboardingTour
+          tour={[
+            {
+              id: 'a',
+              target: '#outside',
+              title: 'Effects',
+              focusRevealProps: { focusedMode: 'glow', disableTargetInteraction: true },
+            },
+            { id: 'b', title: 'Next' },
+          ]}
+          started
+        >
+          <Button data-onboarding-tour-id="b">B</Button>
+        </OnboardingTour>
+      </>
+    );
+    await waitFor(() => expect(dialog()).toHaveTextContent('Effects'));
+    const outside = screen.getByRole('button', { name: 'Outside' });
+    expect(outside).toHaveAttribute('data-onboarding-tour-focus-reveal-mode', 'glow');
+    expect(outside.style.pointerEvents).toBe('none');
+
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(dialog()).toHaveTextContent('Next'));
+    expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-focused');
+    expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-mode');
+    expect(outside.style.pointerEvents).toBe('auto');
+  });
+});

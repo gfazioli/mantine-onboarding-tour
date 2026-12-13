@@ -21,6 +21,9 @@ interface OnboardingTourContextValue
 
   /** Registers an `OnboardingTour.Target` id, returns the function that unregisters it */
   registerTarget?: (id: string) => () => void;
+
+  /** Id of the open step when a child or an `OnboardingTour.Target` shows it: `undefined` between steps and for a step with its own `target` */
+  wrappedStepId?: string;
 }
 
 const OnboardingTourContext = createContext<OnboardingTourContextValue | null>(null);
