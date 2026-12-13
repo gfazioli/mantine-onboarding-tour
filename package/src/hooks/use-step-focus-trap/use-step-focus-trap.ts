@@ -21,6 +21,7 @@ export function getTabbables(root: HTMLElement): HTMLElement[] {
   return candidates.filter(
     (el) =>
       el.matches(TABBABLE_SELECTOR) &&
+      !el.matches(':disabled') &&
       el.tabIndex >= 0 &&
       !el.closest('[hidden], [inert], [aria-hidden="true"]') &&
       el.style.visibility !== 'hidden' &&

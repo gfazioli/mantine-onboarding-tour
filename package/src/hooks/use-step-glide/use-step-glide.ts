@@ -176,7 +176,19 @@ export function useStepGlide({
     paint,
     duration,
   });
-  inputRef.current = { resolveTarget, expectsTarget, padding, radius, getDialog, paint, duration };
+  // Written on commit, before the effect below starts a glide: a render React throws away (one
+  // that suspends) cannot change a running glide
+  useEffect(() => {
+    inputRef.current = {
+      resolveTarget,
+      expectsTarget,
+      padding,
+      radius,
+      getDialog,
+      paint,
+      duration,
+    };
+  });
 
   useEffect(() => {
     if (stepId !== undefined) {

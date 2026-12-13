@@ -8,6 +8,8 @@ function Demo() {
   const [started, { open, close }] = useDisclosure(false);
   const [showReport, setShowReport] = useState(false);
   const planRef = useRef<HTMLDivElement>(null);
+  // The report mounts 800 ms after its step opens, unless the step closes first
+  const reportTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const steps: OnboardingTourStep[] = [
     {
@@ -27,7 +29,10 @@ function Demo() {
       title: 'Mounted later',
       content: 'The report renders a moment after the step opens: the tour waits for it.',
       target: '#target-demo-report',
-      onStepOpen: () => setTimeout(() => setShowReport(true), 800),
+      onStepOpen: () => {
+        reportTimer.current = setTimeout(() => setShowReport(true), 800);
+      },
+      onStepClose: () => clearTimeout(reportTimer.current),
     },
   ];
 
@@ -90,6 +95,8 @@ function Demo() {
   const [started, { open, close }] = useDisclosure(false);
   const [showReport, setShowReport] = useState(false);
   const planRef = useRef<HTMLDivElement>(null);
+  // The report mounts 800 ms after its step opens, unless the step closes first
+  const reportTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const steps: OnboardingTourStep[] = [
     {
@@ -109,7 +116,10 @@ function Demo() {
       title: 'Mounted later',
       content: 'The report renders a moment after the step opens: the tour waits for it.',
       target: '#target-demo-report',
-      onStepOpen: () => setTimeout(() => setShowReport(true), 800),
+      onStepOpen: () => {
+        reportTimer.current = setTimeout(() => setShowReport(true), 800);
+      },
+      onStepClose: () => clearTimeout(reportTimer.current),
     },
   ];
 

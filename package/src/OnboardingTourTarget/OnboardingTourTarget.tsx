@@ -84,10 +84,14 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
     return target;
   }
 
-  const mergedFocusRevealProps = {
+  const localFocusRevealProps = {
     ...ctx.focusRevealProps,
     ...(typeof focusRevealProps === 'function' ? focusRevealProps(ctx) : focusRevealProps),
   };
+  // A glide holds the focus effect and the popover transition over this Target's own settings
+  const mergedFocusRevealProps = ctx.withGlide
+    ? ctx.withGlide(localFocusRevealProps)
+    : localFocusRevealProps;
 
   const {
     header,
