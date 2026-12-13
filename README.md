@@ -29,6 +29,8 @@ It requires **Mantine 9.x** and **React 19**.
 
 The tour can be driven from the keyboard (arrow keys to move between steps, Escape to leave), each step popover is a dialog named by its title that receives the focus, the focus returns where it was when the tour ends, and a step whose id matches no element is shown as a centered welcome or closing dialog.
 
+A step can also point at any element in the page by CSS selector or ref, waiting for one that mounts later. The current step can live in your own state (`step`, `defaultStep`, `onStepChange`), every step reports when it opens and closes (`onStepOpen`, `onStepClose`), the focus stays inside the open step (`trapFocus`), and the cutout and the popover can glide from one step to the next (`stepTransitionDuration`). With `mode="beacon"` the tour puts a pulsing beacon on every target instead, and the user opens the steps in any order.
+
 
 > [!note]
 >

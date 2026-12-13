@@ -26,3 +26,8 @@ export { onboardingTourStepFocusReveal } from './OnboardingTour.demo.onboardingT
 export { target } from './OnboardingTour.demo.target';
 export { targetFocusReveal } from './OnboardingTour.demo.targetFocusReveal';
 export { wrapTitle } from './OnboardingTour.demo.wrapTitle';
+export { beacon } from './OnboardingTour.demo.beacon';
+export { controlledStep } from './OnboardingTour.demo.controlledStep';
+export { stepCallbacks } from './OnboardingTour.demo.stepCallbacks';
+export { stepTransition } from './OnboardingTour.demo.stepTransition';
+export { targetSelector } from './OnboardingTour.demo.targetSelector';

@@ -98,12 +98,12 @@ export const Cap = ({ title, note }) => (
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Close on Escape or overlay click" note="Both: closeOnEscape (on by default) and closeOnOverlayClick (off by default)" /></Table.Td>
+      <Table.Td><Cap title="Close on Escape or overlay click" note="Both: closeOnEscape (on by default) and closeOnOverlayClick (off by default) — OnboardingTour leaves Escape to a menu or a combobox open inside the step" /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Accessible step dialog" note="Both: a dialog named by the step title, focus moved in and given back at the end, step counter announced — core also traps the focus inside the tooltip while the overlay is shown" /></Table.Td>
+      <Table.Td><Cap title="Accessible step dialog" note="Both: a dialog named by the step title, focus moved in and given back at the end, step counter announced, Tab kept inside the step — OnboardingTour includes the highlighted element in the cycle (trapFocus)" /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
@@ -123,34 +123,34 @@ export const Cap = ({ title, note }) => (
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Target by selector or ref" note="core points each step at a CSS selector or a ref, anywhere in the page, and waits for a selector that mounts later — OnboardingTour matches data-onboarding-tour-id on its children, or OnboardingTour.Target" /></Table.Td>
-      <Table.Td ta="center"><No /></Table.Td>
+      <Table.Td><Cap title="Target by selector or ref" note="Both point a step at a CSS selector or a ref anywhere in the page and wait for one that mounts later — OnboardingTour gives up after targetTimeout and shows the step centered or skips it (targetFallback); it also matches data-onboarding-tour-id on its children and OnboardingTour.Target" /></Table.Td>
+      <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Beacon mode" note="mode=&quot;beacon&quot; puts a pulsing beacon on every target, opened in any order" /></Table.Td>
-      <Table.Td ta="center"><No /></Table.Td>
+      <Table.Td><Cap title="Beacon mode" note="Both: mode=&quot;beacon&quot; puts a pulsing beacon on every target, opened in any order — OnboardingTour also places each beacon (beaconPosition, beaconOffset), can hide the visited ones and reports when all were opened" /></Table.Td>
+      <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Controlled current step" note="step, defaultStep and onStepChange — OnboardingTour is started from outside and moves through its controller" /></Table.Td>
-      <Table.Td ta="center"><No /></Table.Td>
+      <Table.Td><Cap title="Controlled current step" note="Both: step, defaultStep and onStepChange" /></Table.Td>
+      <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Per-step open and close callbacks" note="onStepOpen / onStepClose on the tour and on each step — OnboardingTour reports every change with onOnboardingTourChange" /></Table.Td>
-      <Table.Td ta="center"><No /></Table.Td>
+      <Table.Td><Cap title="Per-step open and close callbacks" note="Both: onStepOpen / onStepClose on the tour and on each step" /></Table.Td>
+      <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
     <Table.Tr>
-      <Table.Td><Cap title="Animated move between steps" note="Spotlight and tooltip glide to the next target (stepTransitionDuration) — OnboardingTour closes one popover and opens the next" /></Table.Td>
-      <Table.Td ta="center"><No /></Table.Td>
+      <Table.Td><Cap title="Animated move between steps" note="Both: the spotlight and the popover glide to the next target on the same curve (stepTransitionDuration) — 300ms by default in core, opt-in in OnboardingTour, which always jumps with prefers-reduced-motion" /></Table.Td>
+      <Table.Td ta="center"><Yes /></Table.Td>
       <Table.Td ta="center"><Yes /></Table.Td>
     </Table.Tr>
   </Table.Tbody>
 </Table>
 
-**When to use which.** Reach for the core `Tour` when steps should point at any element by selector or ref, when you want beacons the user opens in any order, or when the current step lives in your own state. Reach for `OnboardingTour` when the tour is part of the design — focus effects, a blurred backdrop, a stepper, popovers that move with the breakpoint — when steps carry their own typed data, when it loops, when you need to know whether the user finished or skipped, or when you want to highlight elements without a tour at all.
+**When to use which.** Since version 4.2, `OnboardingTour` does what the core `Tour` does: targets by selector or ref, beacons, a controlled step, per-step callbacks, the animated move and the focus trap. Reach for the core `Tour` when its defaults fit and you want no extra package. Reach for `OnboardingTour` when the tour is part of the design — focus effects, a blurred backdrop, a stepper, popovers and beacons that move with the breakpoint — when steps carry their own typed data, when it loops, when you need to know whether the user finished or skipped, or when you want to highlight elements without a tour at all.
 
 ## Example
 
@@ -245,6 +245,30 @@ export type OnboardingTourStep<
 
   /** Border radius of the cutout highlight area for this step (px). Overrides tour-level cutoutRadius. */
   cutoutRadius?: number;
+
+  /** The step's element by CSS selector or ref, anywhere in the page. Takes precedence over a child with this id */
+  target?: string | React.RefObject<HTMLElement | null>;
+
+  /** Milliseconds to wait for target. Overrides the tour-level targetTimeout */
+  targetTimeout?: number;
+
+  /** What a step whose target never shows up does. Overrides the tour-level targetFallback */
+  targetFallback?: 'center' | 'skip';
+
+  /** Called when this step opens */
+  onStepOpen?: () => void;
+
+  /** Called when this step closes: the tour moved on or ended */
+  onStepClose?: () => void;
+
+  /** In mode="beacon", whether this step gets a beacon (default true) */
+  withBeacon?: boolean;
+
+  /** In mode="beacon", where this step's beacon sits. Overrides the tour-level beaconPosition */
+  beaconPosition?: ResponsiveProp<OnboardingTourBeaconPosition>;
+
+  /** In mode="beacon", how far this step's beacon moves toward the target's centre (px) */
+  beaconOffset?: ResponsiveProp<number>;
 } & T;
 ```
 
@@ -325,6 +349,22 @@ The `OnboardingTour` component provides callbacks to distinguish between differe
     </Table.Tr>
     <Table.Tr>
       <Table.Td>
+        <Code>onStepOpen</Code>
+      </Table.Td>
+      <Table.Td>
+        A step opens, with its index; a step's own <Code>onStepOpen</Code> fires too
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>
+        <Code>onStepClose</Code>
+      </Table.Td>
+      <Table.Td>
+        A step closes, because the tour moved on or ended, with its index; before the next one opens
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>
         <Code>onOnboardingTourComplete</Code>
       </Table.Td>
       <Table.Td>
@@ -371,6 +411,12 @@ Use `onOnboardingTourEnd` if you don't need to distinguish between completion an
 </OnboardingTour>
 ```
 
+### Step callbacks
+
+`onStepOpen` and `onStepClose` report every step as it opens and closes, on the tour (with the step index) and on each step. Each step closes exactly once, before the next one opens, and the last one closes when the tour ends, however it ends.
+
+<Demo data={demos.stepCallbacks} />
+
 ## Keyboard navigation
 
 The tour can be driven from the keyboard. The arrow keys are left to the highlighted element and to any field that uses them itself (inputs, sliders, tabs, menus…), and a key pressed with a modifier is ignored.
@@ -406,9 +452,18 @@ The tour can be driven from the keyboard. The arrow keys are left to the highlig
       <Table.Td>
         <Code>Escape</Code>
       </Table.Td>
-      <Table.Td>Skips the tour, like the Skip button</Table.Td>
+      <Table.Td>Skips the tour, like the Skip button. A menu or a combobox open inside the step closes first</Table.Td>
       <Table.Td>
         <Code>closeOnEscape</Code> (default <Code>true</Code>)
+      </Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td>
+        <Code>Tab</Code> / <Code>Shift+Tab</Code>
+      </Table.Td>
+      <Table.Td>Cycles through the step popover and the highlighted element, never behind the overlay</Table.Td>
+      <Table.Td>
+        <Code>trapFocus</Code> (default <Code>true</Code>)
       </Table.Td>
     </Table.Tr>
   </Table.Tbody>
@@ -435,11 +490,92 @@ A step whose `id` matches no element, neither a child with `data-onboarding-tour
 
 <Demo data={demos.centered} />
 
+## Controlled step
+
+The current step can live in your own state: pass `step` and `onStepChange`, and the tour asks you before it moves (the Next and Back buttons, the arrows, the stepper). Keep the index when the tour ends and the next start resumes from it. `defaultStep` sets where an uncontrolled tour starts and starts again.
+
+```tsx
+const [step, setStep] = useState(0);
+
+<OnboardingTour tour={steps} started={started} step={step} onStepChange={setStep}>
+  {/* Your content */}
+</OnboardingTour>
+```
+
+<Demo data={demos.controlledStep} />
+
+## Target by selector or ref
+
+A step can point at any element in the page, not only at the tour's children: give it a `target`, a CSS selector or a React ref. An element that mounts later (a drawer, a lazy panel, a route change) is waited for up to `targetTimeout` milliseconds (2000 by default); if it never shows up, the step is shown in the middle of the screen, or skipped with `targetFallback="skip"`. Both can be set on the tour and on each step.
+
+```tsx
+const steps: OnboardingTourStep[] = [
+  { id: 'billing', title: 'Billing', target: '#billing-card' },
+  { id: 'plan', title: 'Plan', target: planRef },
+  { id: 'report', title: 'Report', target: '#report', targetTimeout: 5000, targetFallback: 'skip' },
+];
+```
+
+<Demo data={demos.targetSelector} />
+
+## Step transition
+
+Set `stepTransitionDuration` (milliseconds) and the cutout and the popover glide from one step to the next instead of jumping, on the same curve as the core `Tour`. A far target is scrolled into view while the glide runs; into a step without a target the hole closes on its own centre, and opens again on the next target. It is `0` by default, and always `0` for users who ask for reduced motion.
+
+<Demo data={demos.stepTransition} />
+
+## Beacon mode
+
+With `mode="beacon"` the tour does not run its steps in order: it puts a pulsing beacon on every step's target and opens a step when its beacon is clicked. The page stays usable while the beacons show; the overlay comes with an open step. Closing the step (its Close button, `Escape`, a click on the overlay with `closeOnOverlayClick`) brings the beacons back, and the opened one turns into a ring: visited.
+
+<Demo data={demos.beacon} />
+
+A beacon step shows its content and one Close button; every popover prop (`withPrevButton`, `withSkipButton`, `endStepNavigation`…) still applies. The beacons sit on the target's border like an `Indicator`:
+
+<Table striped highlightOnHover withTableBorder withColumnBorders>
+  <Table.Thead>
+    <Table.Tr>
+      <Table.Th>Prop</Table.Th>
+      <Table.Th>Description</Table.Th>
+    </Table.Tr>
+  </Table.Thead>
+  <Table.Tbody>
+    <Table.Tr>
+      <Table.Td><Code>beaconPosition</Code></Table.Td>
+      <Table.Td>Where a beacon sits: <Code>top-end</Code> (default), <Code>top-start</Code>, <Code>top-center</Code>, <Code>middle-start</Code>, <Code>middle-end</Code>, <Code>bottom-start</Code>, <Code>bottom-center</Code>, <Code>bottom-end</Code>. Responsive, and per step</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td><Code>beaconOffset</Code></Table.Td>
+      <Table.Td>Pixels toward the target's centre, negative to move out. Responsive, and per step. On a rounded corner the beacon already sits on the arc, and outside a target smaller than 24px</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td><Code>beaconColor</Code></Table.Td>
+      <Table.Td>A theme color or any CSS color; the primary color by default</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td><Code>hideVisitedBeacons</Code></Table.Td>
+      <Table.Td>A beacon goes away once its step was opened; the tour ends when none is left</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td><Code>beaconLabel</Code></Table.Td>
+      <Table.Td>The accessible name of each beacon, a function of the step, its index and whether it was visited</Table.Td>
+    </Table.Tr>
+    <Table.Tr>
+      <Table.Td><Code>onBeaconOpen</Code></Table.Td>
+      <Table.Td>Called with the index of the step whose beacon was clicked</Table.Td>
+    </Table.Tr>
+  </Table.Tbody>
+</Table>
+
+`onOnboardingTourComplete` fires once every beacon has been opened; Skip, if you show it, and the controller's `endTour` end the beacon tour. A step without an element gets no beacon (`withBeacon: false` leaves one out on purpose) but stays reachable from the controller. The Styles API names are `beacon` and `beaconPulse`, with the `--onboarding-tour-beacon-size`, `--onboarding-tour-beacon-color` and `--onboarding-tour-beacon-z-index` variables; the pulse stops for users who ask for reduced motion.
+
 ## Accessibility
 
 - Every step popover is a dialog named by the step title and described by the step content
 - When a step opens, the focus moves into its popover (`withAutoFocus`, default `true`), so a keyboard or screen reader user lands on it
+- While a step is open, `Tab` and `Shift+Tab` cycle through its popover and the highlighted element, never behind the overlay (`trapFocus`, default `true`); a modal opened from the step keeps its own trap
 - When the tour ends, the focus goes back to the element that had it when the tour started (`returnFocus`, default `true`)
+- In beacon mode each beacon is a button named after its step, and says when it was visited; a closed step gives the focus back to its beacon
 - With `withStepCounter`, each step change is announced (`aria-live="polite"`)
 
 ## Define the onboarding tour
