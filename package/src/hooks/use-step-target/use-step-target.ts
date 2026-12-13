@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react';
 /** A step target outside the tour's children: a CSS selector, or a ref to the element */
 export type OnboardingTourStepTarget = string | React.RefObject<HTMLElement | null>;
 
-export function resolveStepTarget(target: OnboardingTourStepTarget | undefined): HTMLElement | null {
+export function resolveStepTarget(
+  target: OnboardingTourStepTarget | undefined
+): HTMLElement | null {
   if (!target) {
     return null;
   }

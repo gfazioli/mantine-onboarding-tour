@@ -7,9 +7,15 @@ export {
 
 export type {
   OnboardingTourBaseProps,
+  OnboardingTourCssVariables,
   OnboardingTourFactory,
   OnboardingTourProps,
+  OnboardingTourStylesNames,
 } from './OnboardingTour';
+
+export type { OnboardingTourBeaconPosition } from './OnboardingTourBeacons/get-beacon-position';
+
+export type { OnboardingTourStepTarget } from './hooks/use-step-target/use-step-target';
 
 export type {
   OnboardingTourFocusRevealFactory,

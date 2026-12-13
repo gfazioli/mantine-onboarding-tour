@@ -307,9 +307,13 @@ export const OnboardingTourPopoverContent = factory<OnboardingTourPopoverContent
         <div />
       );
 
+    // A beacon step has no next one: every step closes with the end button
+    const beaconStep = tourContext?.mode === 'beacon';
+
     /** Next button */
     const nextNavigationComponent =
       withNextButton &&
+      !beaconStep &&
       ((currentStepIndex ?? 0) < tour.length - 1 || loop) &&
       withFunction(nextStepNavigation, (label: string | null | undefined) => (
         <Button variant="light" size="xs" onClick={nextTour}>
@@ -320,8 +324,7 @@ export const OnboardingTourPopoverContent = factory<OnboardingTourPopoverContent
     /** End button */
     const endNavigationComponent =
       withNextButton &&
-      (currentStepIndex ?? 0) === tour.length - 1 &&
-      !loop &&
+      (beaconStep || ((currentStepIndex ?? 0) === tour.length - 1 && !loop)) &&
       withFunction(endStepNavigation, (label: string | null | undefined) => (
         <Button size="xs" onClick={nextTour}>
           {label}
