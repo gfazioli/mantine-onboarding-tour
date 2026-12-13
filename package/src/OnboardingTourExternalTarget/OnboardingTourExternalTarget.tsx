@@ -134,8 +134,10 @@ export function OnboardingTourExternalTarget({
   }, [element, revealed, focusedMode, disableTargetInteraction, focusedZIndex]);
 
   // A step with no title is named by its element, as a wrapped target's is: Mantine points
-  // `aria-labelledby` at an id this element does not carry, so it gets one for the step's length
-  const needsLabel = !popoverDropdownProps?.['aria-labelledby'];
+  // `aria-labelledby` at an id this element does not carry, so it gets one for the step's length.
+  // A name given in `popoverDropdownProps` is kept: `aria-labelledby` would take its place.
+  const needsLabel =
+    !popoverDropdownProps?.['aria-labelledby'] && !popoverDropdownProps?.['aria-label'];
   const generatedId = useId();
   const [labelId, setLabelId] = useState<string>();
   useIsomorphicEffect(() => {

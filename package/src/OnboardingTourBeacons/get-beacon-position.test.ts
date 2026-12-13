@@ -153,6 +153,21 @@ describe('getBeaconPosition', () => {
     ).toBe(false);
   });
 
+  it('hides the beacon when nested containers share no visible area', () => {
+    const { visible } = getBeaconPosition({
+      rect: { left: 20, top: 400, width: 200, height: 250 },
+      position: 'top-end',
+      offset: 0,
+      size: 12,
+      rtl: false,
+      style: square(),
+      viewport,
+      // An inner container starting below where its outer one ends
+      clip: { left: 0, top: 600, right: 240, bottom: 500 },
+    });
+    expect(visible).toBe(false);
+  });
+
   it('keeps the beacon of a target cut by a container on its visible part', () => {
     // The sidebar shows y 60 to 500; the target starts 20 px above its top edge
     const { x, y, visible } = getBeaconPosition({

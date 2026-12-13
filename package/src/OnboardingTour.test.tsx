@@ -1552,6 +1552,30 @@ describe('Focus trap', () => {
     expect(seen).toEqual(['Skip', 'End', 'Target', 'Skip']);
   });
 
+  it('leaves a standalone FocusReveal out when the target is a marked child in a portal', async () => {
+    render(
+      <>
+        <OnboardingTour.FocusReveal focused>
+          <Button>Highlighted elsewhere</Button>
+        </OnboardingTour.FocusReveal>
+        <OnboardingTour tour={[{ id: 'welcome', title: 'Welcome' }]} started withStepper={false}>
+          <Portal>
+            <Button data-onboarding-tour-id="welcome">Target</Button>
+          </Portal>
+        </OnboardingTour>
+      </>
+    );
+    const dialog = await findDialog();
+    await waitFor(() => expect(dialog).toHaveFocus());
+
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 4; i += 1) {
+      tab();
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Skip', 'End', 'Target', 'Skip']);
+  });
+
   it('cycles Shift+Tab the other way', async () => {
     renderTour();
     const dialog = await findDialog();
@@ -1920,6 +1944,40 @@ describe('Step targets by selector or ref', () => {
     await waitFor(() => expect(screen.getByRole('dialog')).toHaveTextContent('C'));
   });
 
+  it('starts a new pass of skips when the parent picks a step', async () => {
+    let pick: (index: number) => void = () => {};
+    const onStepChange = jest.fn();
+    function Harness() {
+      const [step, setStep] = React.useState(0);
+      pick = (index) => act(() => setStep(index));
+      return (
+        <OnboardingTour
+          tour={[
+            { id: 'a', title: 'A', target: '#gone-a', targetFallback: 'skip', targetTimeout: 20 },
+            { id: 'b', title: 'B', target: '#gone-b', targetFallback: 'skip', targetTimeout: 20 },
+            { id: 'c', title: 'C', target: '#gone-c', targetFallback: 'skip', targetTimeout: 400 },
+            { id: 'd', title: 'D' },
+          ]}
+          started
+          loop
+          step={step}
+          onStepChange={(index) => {
+            onStepChange(index);
+            setStep(index);
+          }}
+        >
+          <Button data-onboarding-tour-id="d">D</Button>
+        </OnboardingTour>
+      );
+    }
+    render(<Harness />);
+    // A and B are skipped; C waits
+    await waitFor(() => expect(onStepChange).toHaveBeenCalledWith(2));
+    // The parent goes back to B: B and A are skipped backward, and the loop reaches D
+    pick(1);
+    await waitFor(() => expect(screen.getByRole('dialog')).toHaveTextContent('D'));
+  });
+
   it('stops a looping tour on a centered step when no target is ever found', async () => {
     const onStepChange = jest.fn();
     render(
@@ -1953,6 +2011,23 @@ describe('Step targets by selector or ref', () => {
     );
     await new Promise((resolve) => setTimeout(resolve, 60));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('keeps an aria-label given to an untitled selector step', async () => {
+    render(
+      <>
+        <OnboardingTour
+          tour={[{ id: 'report', target: '#report-card' }]}
+          started
+          focusRevealProps={{ popoverDropdownProps: { 'aria-label': 'Report details' } }}
+        >
+          <div />
+        </OnboardingTour>
+        <div id="report-card">Report</div>
+      </>
+    );
+    // Not named by the element (its text, "Report"): the label given wins
+    expect(await screen.findByRole('dialog', { name: 'Report details' })).toBeInTheDocument();
   });
 
   it('lets a step override the timeout and the fallback', async () => {
@@ -2093,27 +2168,26 @@ describe('stepTransitionDuration', () => {
 
     fireEvent.keyDown(window, { key: 'ArrowRight' });
 
-    // Mid-way: the hole is somewhere between the two targets, the popover is offset
-    const middle: string[] = [];
+    // Mid-way: the popover is offset, and the hole is painted strictly between the two targets
+    // (x 0 → 400), not an empty clip-path
+    const between: number[] = [];
     const translates: string[] = [];
     await waitFor(
       () => {
-        middle.push(overlay().style.clipPath);
+        const x = /Z M(-?[\d.]+),/.exec(overlay().style.clipPath)?.[1];
+        if (x !== undefined) {
+          between.push(Number(x));
+        }
         const node = dropdown();
         if (node?.textContent?.includes('Features') && node.style.translate) {
           translates.push(node.style.translate);
         }
         expect(translates.length).toBeGreaterThan(0);
+        expect(between.some((value) => value > 0 && value < 400)).toBe(true);
       },
       { interval: 10 }
     );
-    // A hole painted strictly between the two targets (x 0 → 400), not an empty clip-path
-    const between = middle
-      .map((path) => /Z M(-?[\d.]+),/.exec(path)?.[1])
-      .filter((x): x is string => x !== undefined)
-      .map(Number);
     expect(startPath).not.toBe('');
-    expect(between.some((x) => x > 0 && x < 400)).toBe(true);
     // The incoming target's focus effect waits for the end of the move
     expect(screen.getByRole('button', { name: 'Features' })).toHaveAttribute(
       'data-onboarding-tour-focus-reveal-mode',
