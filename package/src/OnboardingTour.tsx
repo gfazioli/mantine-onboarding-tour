@@ -313,6 +313,9 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   };
   // Which way the tour was going, for a step whose target is missing and is skipped
   const directionRef = useRef<'forward' | 'backward'>('forward');
+  // Automatic skips in a row: a looping tour that goes round once without finding a target stops
+  // on a centered step instead of skipping for ever
+  const skipRunRef = useRef(0);
   const lastStepPropRef = useRef(step);
   useIsomorphicEffect(() => {
     const previous = lastStepPropRef.current;
@@ -320,9 +323,11 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     const requested = requestedStepRef.current;
     // A request is answered by the parent's next change, or refused: either way it is spent
     requestedStepRef.current = undefined;
-    // Applying the tour's own request keeps the direction the request already set
+    // Applying the tour's own request keeps the direction the request already set; a step the
+    // parent picks itself sets a direction and starts a new pass of skips
     if (step !== requested && step !== undefined && previous !== undefined && step !== previous) {
       directionRef.current = step < previous ? 'backward' : 'forward';
+      skipRunRef.current = 0;
     }
   }, [step]);
 
@@ -548,9 +553,6 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const wrappedStepId = stepTarget ? undefined : selectedTourId;
   const targetMissing = !!stepTarget && !externalTarget && targetTimedOut;
 
-  // Automatic skips in a row: a looping tour that goes round once without finding a target stops
-  // on a centered step instead of skipping for ever
-  const skipRunRef = useRef(0);
   const [skipStoppedAt, setSkipStoppedAt] = useState<string>();
   const stepShown = isTourActive && !!selectedTourId && (!stepTarget || !!externalTarget);
   useEffect(() => {
@@ -648,10 +650,13 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     if (!tourStep) {
       return null;
     }
+    const escaped = typeof CSS !== 'undefined' ? CSS.escape(tourStep.id) : tourStep.id;
     return (
       resolveStepElement(tourStep) ??
       (!tourStep.target && expectsTargetRef.current
-        ? document.querySelector<HTMLElement>('[data-onboarding-tour-focus-reveal-focused]')
+        ? document.querySelector<HTMLElement>(
+            `[data-onboarding-tour-focus-reveal-focused][data-onboarding-tour-id="${escaped}"]`
+          )
         : null)
     );
   };

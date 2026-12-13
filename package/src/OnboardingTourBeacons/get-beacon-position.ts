@@ -114,9 +114,12 @@ export function getBeaconPosition({
   x = Math.min(Math.max(x, minX), Math.max(minX, maxX));
   y = Math.min(Math.max(y, minY), Math.max(minY, maxY));
 
+  // Nested containers that share no visible area leave an empty clip: nothing of the target shows
   const visible =
     rect.width > 0 &&
     rect.height > 0 &&
+    clip.left < clip.right &&
+    clip.top < clip.bottom &&
     rect.left < clip.right &&
     rect.top < clip.bottom &&
     rect.left + rect.width > clip.left &&
