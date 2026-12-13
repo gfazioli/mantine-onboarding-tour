@@ -152,4 +152,21 @@ describe('getBeaconPosition', () => {
       getBeaconPosition({ ...input, rect: { left: 20, top: 520, width: 200, height: 40 } }).visible
     ).toBe(false);
   });
+
+  it('keeps the beacon of a target cut by a container on its visible part', () => {
+    // The sidebar shows y 60 to 500; the target starts 20 px above its top edge
+    const { x, y, visible } = getBeaconPosition({
+      rect: { left: 20, top: 40, width: 200, height: 40 },
+      position: 'top-end',
+      offset: 0,
+      size: 12,
+      rtl: false,
+      style: square(),
+      viewport,
+      clip: { left: 0, top: 60, right: 240, bottom: 500 },
+    });
+    expect(visible).toBe(true);
+    expect(x).toBe(220);
+    expect(y).toBe(70);
+  });
 });

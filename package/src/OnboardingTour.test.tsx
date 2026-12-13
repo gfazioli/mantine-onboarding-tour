@@ -1430,6 +1430,30 @@ describe('onStepOpen and onStepClose', () => {
     await waitFor(() => expect(events.slice(2)).toEqual(['close:2', 'step-close:third-step']));
   });
 
+  it('restarts clean after started turns false with a step open', async () => {
+    const events: string[] = [];
+    const handlers = {
+      onStepOpen: (i: number) => events.push(`open:${i}`),
+      onStepClose: (i: number) => events.push(`close:${i}`),
+    };
+    const { setProps } = renderWithProps(
+      handlers,
+      <>
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Button data-onboarding-tour-id="my-button">Features</Button>
+        <Button data-onboarding-tour-id="third-step">Third</Button>
+      </>
+    );
+    await waitFor(() => expect(events).toEqual(['open:0']));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(events).toEqual(['open:0', 'close:0', 'open:1']));
+    setProps({ ...handlers, started: false });
+    await waitFor(() => expect(events.at(-1)).toBe('close:1'));
+    setProps({ ...handlers, started: true });
+    await waitFor(() => expect(events.at(-1)).toBe('open:0'));
+    expect(events).toEqual(['open:0', 'close:0', 'open:1', 'close:1', 'open:0']);
+  });
+
   it('closes the open step when started turns false', async () => {
     const events: string[] = [];
     const { setProps } = renderWithProps(
@@ -1615,6 +1639,29 @@ describe('Step targets by selector or ref', () => {
     expect(outside).not.toHaveAttribute('data-onboarding-tour-focus-reveal-mode');
   });
 
+  it('gives a selector step the same popover as a wrapped one (arrow included)', async () => {
+    render(
+      <>
+        <Button id="outside">Outside</Button>
+        <OnboardingTour
+          tour={[
+            { id: 'inside', title: 'Wrapped' },
+            { id: 'a', target: '#outside', title: 'From a selector' },
+          ]}
+          started
+        >
+          <Button data-onboarding-tour-id="inside">Inside</Button>
+        </OnboardingTour>
+      </>
+    );
+    await waitFor(() => expect(dialog()).toHaveTextContent('Wrapped'));
+    const wrappedArrow = !!dialog()!.querySelector('.mantine-Popover-arrow');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await waitFor(() => expect(dialog()).toHaveTextContent('From a selector'));
+    expect(wrappedArrow).toBe(true);
+    expect(dialog()!.querySelector('.mantine-Popover-arrow')).toBeInTheDocument();
+  });
+
   it('names an untitled step by its element, and leaves the element as it was', async () => {
     render(
       <>
@@ -1747,6 +1794,46 @@ describe('Step targets by selector or ref', () => {
     );
     await waitFor(() => expect(dialog()).toHaveTextContent('Found'));
     expect(onChange.mock.calls.map((c) => c[0].id)).toEqual(['a', 'b']);
+  });
+
+  it('skips toward where the parent moved a controlled step', async () => {
+    const onStepChange = jest.fn();
+    function Controlled() {
+      const [step, setStep] = React.useState(2);
+      return (
+        <>
+          <Button onClick={() => setStep(1)}>Back to B</Button>
+          <OnboardingTour
+            tour={[
+              { id: 'a', title: 'A' },
+              {
+                id: 'b',
+                title: 'B',
+                target: '#missing',
+                targetFallback: 'skip',
+                targetTimeout: 50,
+              },
+              { id: 'c', title: 'C' },
+            ]}
+            started
+            step={step}
+            onStepChange={(index) => {
+              onStepChange(index);
+              setStep(index);
+            }}
+          >
+            <Button data-onboarding-tour-id="a">A target</Button>
+            <Button data-onboarding-tour-id="c">C target</Button>
+          </OnboardingTour>
+        </>
+      );
+    }
+    render(<Controlled />);
+    await waitFor(() => expect(dialog()).toHaveTextContent('C'));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to B' }));
+    await waitFor(() => expect(onStepChange).toHaveBeenCalled());
+    expect(onStepChange).toHaveBeenLastCalledWith(0);
+    await waitFor(() => expect(dialog()).toHaveTextContent('A'));
   });
 
   it('lets a step override the timeout and the fallback', async () => {
