@@ -94,23 +94,30 @@ function Beacon({
     // moves
   }, [tick, layout, step, resolve, resolvedPosition, resolvedOffset, rtl, hidden, origin]);
 
-  // Follows the target as a Popover follows its own: nested scrolls, resizes and layout shifts (an
-  // Accordion opening above it), with nothing to do at rest. A hidden beacon follows nothing.
+  // Follows the target as a Popover follows its own: scrolls, resizes and layout shifts (an
+  // Accordion opening above it). A hidden beacon follows nothing. Layout shifts are watched only
+  // while the target is in view: for a clipped one floating-ui would look again every second.
+  const inView = !!place?.visible;
   useEffect(() => {
     const layer = origin.current;
     if (!target || !layer || hidden) {
       return undefined;
     }
     let first = true;
-    return autoUpdate(target, layer, () => {
-      // The first call comes at once, for a place the effect above has just set
-      if (first) {
-        first = false;
-        return;
-      }
-      setLayout((value) => value + 1);
-    });
-  }, [target, hidden, origin]);
+    return autoUpdate(
+      target,
+      layer,
+      () => {
+        // The first call comes at once, for a place the effect above has just set
+        if (first) {
+          first = false;
+          return;
+        }
+        setLayout((value) => value + 1);
+      },
+      { layoutShift: inView }
+    );
+  }, [target, hidden, origin, inView]);
 
   if (!place) {
     return null;
@@ -147,7 +154,12 @@ function getClipRect(element: HTMLElement) {
   let right = window.innerWidth;
   let bottom = window.innerHeight;
   getOverflowAncestors(element).forEach((ancestor) => {
-    if (!(ancestor instanceof Element) || ancestor === document.documentElement) {
+    // The root's and the body's overflow belong to the viewport: their boxes clip nothing
+    if (
+      !(ancestor instanceof Element) ||
+      ancestor === document.documentElement ||
+      ancestor === document.body
+    ) {
       return;
     }
     const rect = ancestor.getBoundingClientRect();
@@ -179,8 +191,9 @@ export interface OnboardingTourBeaconsProps {
 
 /**
  * The beacons of a tour in `mode="beacon"`: a pulsing button on each step's target, portalled to
- * the end of the page and placed on a layer that scrolls with it, so a page scroll costs nothing.
- * Each beacon follows its target; a change of the page's nodes looks the targets up again.
+ * the end of the page and placed on a layer that scrolls with it. Each beacon follows its target;
+ * a node added to or removed from the page looks the targets up again (an attribute change does
+ * not: it would re-measure every beacon on each frame of an animation).
  */
 export function OnboardingTourBeacons({
   layerId,

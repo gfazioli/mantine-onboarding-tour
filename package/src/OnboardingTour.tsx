@@ -262,11 +262,17 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     vars,
   });
 
+  // The steps the tour asked the parent for: any other change of a controlled `step` is the
+  // parent's own, and sets the direction a skipped step moves on in
+  const requestedStepRef = useRef<number | undefined>(undefined);
   const tourState = useOnboardingTour(tour, {
     active: started,
     step,
     defaultStep,
-    onStepChange,
+    onStepChange: (index: number) => {
+      requestedStepRef.current = index;
+      onStepChange?.(index);
+    },
     onStepOpen,
     onStepClose,
     loop,
@@ -294,6 +300,19 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   };
   // Which way the tour was going, for a step whose target is missing and is skipped
   const directionRef = useRef<'forward' | 'backward'>('forward');
+  const lastStepPropRef = useRef(step);
+  useIsomorphicEffect(() => {
+    const previous = lastStepPropRef.current;
+    lastStepPropRef.current = step;
+    if (step === requestedStepRef.current) {
+      // The parent applied the tour's own request, whose direction is already set
+      requestedStepRef.current = undefined;
+      return;
+    }
+    if (step !== undefined && previous !== undefined && step !== previous) {
+      directionRef.current = step < previous ? 'backward' : 'forward';
+    }
+  }, [step]);
 
   // Beacon mode (#59): the tour is "started" while its beacons show; a step opens from a beacon
   // and closes back to them, with no tour-level callback. Skip and endTour end the beacon tour.

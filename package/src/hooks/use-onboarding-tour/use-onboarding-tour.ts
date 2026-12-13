@@ -228,6 +228,13 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
       steps[openStepIndex]?.onStepOpen?.();
     }
   }, [openStepIndex, reportStepClose]);
+  // A tour stopped from outside (`active` turned false) starts clean: the step it showed must not
+  // open again, for a moment, when it restarts
+  useEffect(() => {
+    if (!active) {
+      setOpened(false);
+    }
+  }, [active]);
   // A tour unmounted with a step open (a route change) still closes it. Nothing is open on the
   // first commit, so StrictMode's rehearsal unmount reports nothing.
   useEffect(() => reportStepClose, [reportStepClose]);

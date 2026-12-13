@@ -3,6 +3,7 @@ import { assignRef, useInViewport, useIsomorphicEffect } from '@mantine/hooks';
 import React, { useEffect, useId, useState } from 'react';
 import { useScrollIntoView } from '../hooks/use-scroll-into-view/use-scroll-into-view';
 import {
+  defaultProps as focusRevealDefaultProps,
   OnboardingTourFocusRevealProps,
   useResolvedPopoverProps,
 } from '../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
@@ -156,7 +157,12 @@ export function OnboardingTourExternalTarget({
     };
   }, [element, needsLabel, generatedId]);
 
-  const finalPopoverProps = useResolvedPopoverProps(popoverProps);
+  // The same popover a wrapped target gets: FocusReveal's defaults (arrow, shadow, responsive
+  // position, flip and shift), then the tour's and the step's
+  const finalPopoverProps = useResolvedPopoverProps({
+    ...focusRevealDefaultProps.popoverProps,
+    ...popoverProps,
+  });
 
   return (
     <Popover opened={revealed && !!popoverContent} {...finalPopoverProps} withinPortal>
