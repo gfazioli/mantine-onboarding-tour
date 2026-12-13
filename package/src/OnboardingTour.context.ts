@@ -22,6 +22,9 @@ interface OnboardingTourContextValue
   /** Registers an `OnboardingTour.Target` id, returns the function that unregisters it */
   registerTarget?: (id: string) => () => void;
 
+  /** The tour's mode: in `beacon` each step's popover closes back to the beacons */
+  mode?: 'guided' | 'beacon';
+
   /** Id of the open step when a child or an `OnboardingTour.Target` shows it: `undefined` between steps and for a step with its own `target` */
   wrappedStepId?: string;
 }

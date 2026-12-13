@@ -1,0 +1,133 @@
+import { getBeaconPosition } from './get-beacon-position';
+
+const square = (radius = '0px') => ({
+  borderTopLeftRadius: radius,
+  borderTopRightRadius: radius,
+  borderBottomLeftRadius: radius,
+  borderBottomRightRadius: radius,
+});
+const viewport = { width: 1000, height: 800 };
+const rect = { left: 100, top: 100, width: 200, height: 40 };
+
+describe('getBeaconPosition', () => {
+  it('sits on the top-end corner of a square target', () => {
+    expect(
+      getBeaconPosition({
+        rect,
+        position: 'top-end',
+        offset: 0,
+        size: 12,
+        rtl: false,
+        style: square(),
+        viewport,
+      })
+    ).toEqual({ x: 300, y: 100, visible: true });
+  });
+
+  it('moves onto the arc of a rounded corner', () => {
+    const { x, y } = getBeaconPosition({
+      rect,
+      position: 'top-end',
+      offset: 0,
+      size: 12,
+      rtl: false,
+      style: square('8px'),
+      viewport,
+    });
+    const inset = (1 - Math.SQRT1_2) * 8;
+    expect(x).toBeCloseTo(300 - inset);
+    expect(y).toBeCloseTo(100 + inset);
+  });
+
+  it('reads a percentage radius against the width, clamped to half the box', () => {
+    const { y } = getBeaconPosition({
+      rect,
+      position: 'top-start',
+      offset: 0,
+      size: 12,
+      rtl: false,
+      style: square('50%'),
+      viewport,
+    });
+    // 50% of 200 is 100, clamped to half the height: 20
+    expect(y).toBeCloseTo(100 + (1 - Math.SQRT1_2) * 20);
+  });
+
+  it('flips start and end in RTL', () => {
+    expect(
+      getBeaconPosition({
+        rect,
+        position: 'top-end',
+        offset: 0,
+        size: 12,
+        rtl: true,
+        style: square(),
+        viewport,
+      }).x
+    ).toBe(100);
+  });
+
+  it('puts the beacon outside a small target', () => {
+    expect(
+      getBeaconPosition({
+        rect: { left: 100, top: 100, width: 16, height: 16 },
+        position: 'top-end',
+        offset: 0,
+        size: 12,
+        rtl: false,
+        style: square('4px'),
+        viewport,
+      })
+    ).toEqual({ x: 122, y: 94, visible: true });
+  });
+
+  it('moves toward the centre by the offset, centred positions on one axis only', () => {
+    expect(
+      getBeaconPosition({
+        rect,
+        position: 'bottom-center',
+        offset: 5,
+        size: 12,
+        rtl: false,
+        style: square(),
+        viewport,
+      })
+    ).toEqual({ x: 200, y: 135, visible: true });
+    expect(
+      getBeaconPosition({
+        rect,
+        position: 'middle-start',
+        offset: -5,
+        size: 12,
+        rtl: false,
+        style: square(),
+        viewport,
+      })
+    ).toEqual({ x: 95, y: 120, visible: true });
+  });
+
+  it('keeps the beacon inside the viewport, and hides it with its target', () => {
+    expect(
+      getBeaconPosition({
+        rect: { left: 900, top: 0, width: 100, height: 40 },
+        position: 'top-end',
+        offset: 0,
+        size: 12,
+        rtl: false,
+        style: square(),
+        viewport,
+      })
+    ).toEqual({ x: 990, y: 10, visible: true });
+    expect(
+      getBeaconPosition({
+        rect: { left: 100, top: -100, width: 100, height: 40 },
+        position: 'top-end',
+        offset: 0,
+        size: 12,
+        rtl: false,
+        style: square(),
+        viewport,
+      }).visible
+    ).toBe(false);
+  });
+});

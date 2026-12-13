@@ -47,7 +47,7 @@ function isResponsiveObject<T>(value: unknown): value is Partial<Record<MantineB
 }
 
 /** Resolve a ResponsiveProp using useMatches. Always called (hooks rules). */
-function useResponsiveProp<T>(value: ResponsiveProp<T> | undefined, defaultValue: T): T {
+export function useResponsiveProp<T>(value: ResponsiveProp<T> | undefined, defaultValue: T): T {
   const matchesInput = isResponsiveObject<T>(value)
     ? (value as Partial<Record<MantineBreakpoint, T>>)
     : { base: (value as T) ?? defaultValue };

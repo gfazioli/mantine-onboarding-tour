@@ -3,6 +3,7 @@ import {
   BoxProps,
   Factory,
   factory,
+  MantineColor,
   Paper,
   Portal,
   rgba,
@@ -22,14 +23,17 @@ import {
   type OnboardingTourOptions,
   type OnboardingTourStep,
 } from './hooks/use-onboarding-tour/use-onboarding-tour';
-import { useStepFocusTrap } from './hooks/use-step-focus-trap/use-step-focus-trap';
+import { getTabbables, useStepFocusTrap } from './hooks/use-step-focus-trap/use-step-focus-trap';
 import { GlideRect, toGlideRect, useStepGlide } from './hooks/use-step-glide/use-step-glide';
 import { resolveStepTarget, useStepTarget } from './hooks/use-step-target/use-step-target';
 import { _OnboardingTourProvider } from './OnboardingTour.context';
+import { OnboardingTourBeaconPosition } from './OnboardingTourBeacons/get-beacon-position';
+import { OnboardingTourBeacons } from './OnboardingTourBeacons/OnboardingTourBeacons';
 import { OnboardingTourExternalTarget } from './OnboardingTourExternalTarget/OnboardingTourExternalTarget';
 import {
   OnboardingTourFocusReveal,
   OnboardingTourFocusRevealProps,
+  ResponsiveProp,
 } from './OnboardingTourFocusReveal/OnboardingTourFocusReveal';
 import {
   OnboardingTourPopoverContent,
@@ -39,7 +43,11 @@ import { OnboardingTourPopoverContentStylesNames } from './OnboardingTourPopover
 import { OnboardingTourTarget } from './OnboardingTourTarget/OnboardingTourTarget';
 import classes from './OnboardingTour.module.css';
 
-export type OnboardingTourStylesNames = OnboardingTourPopoverContentStylesNames | 'centered';
+export type OnboardingTourStylesNames =
+  | OnboardingTourPopoverContentStylesNames
+  | 'centered'
+  | 'beacon'
+  | 'beaconPulse';
 
 export interface OnboardingTourBaseProps
   extends OnboardingTourOptions, Omit<OnboardingTourPopoverContentBaseProps, 'tourController'> {
@@ -47,6 +55,27 @@ export interface OnboardingTourBaseProps
 
   /** Controlled started state */
   started: boolean;
+
+  /** `guided` runs the steps in order. `beacon` puts a pulsing beacon on every step's target and opens a step when its beacon is clicked, in any order; closing the step brings the beacons back. @default 'guided' */
+  mode?: 'guided' | 'beacon';
+
+  /** In `mode="beacon"`, where the beacons sit on their targets. Accepts a responsive object. @default 'top-end' */
+  beaconPosition?: ResponsiveProp<OnboardingTourBeaconPosition>;
+
+  /** In `mode="beacon"`, how far the beacons move toward their targets' centre, in pixels; negative values move them out. Accepts a responsive object. @default 0 */
+  beaconOffset?: ResponsiveProp<number>;
+
+  /** In `mode="beacon"`, the beacons' color: a theme color or any CSS color. Defaults to the primary color; `--onboarding-tour-beacon-color` sets it from CSS */
+  beaconColor?: MantineColor;
+
+  /** In `mode="beacon"`, hide the beacons whose step was opened. The tour ends once none is left. @default false */
+  hideVisitedBeacons?: boolean;
+
+  /** In `mode="beacon"`, the accessible name of each beacon. @default (step, index, visited) => `Open tour step: ${step.title}`, plus ` (visited)` */
+  beaconLabel?: (step: OnboardingTourStep, index: number, visited: boolean) => string;
+
+  /** In `mode="beacon"`, called with the index of the step whose beacon was clicked */
+  onBeaconOpen?: (step: number) => void;
 
   /** Controlled current step, zero-based: bind the tour to your own state (a URL parameter, saved progress). Next, Back, the stepper and the controller then call `onStepChange` instead of moving the tour. Out-of-range values are clamped to the first or last step */
   step?: number;
@@ -105,10 +134,18 @@ export interface OnboardingTourBaseProps
 export interface OnboardingTourProps
   extends BoxProps, OnboardingTourBaseProps, StylesApiProps<OnboardingTourFactory> {}
 
+export type OnboardingTourCssVariables = {
+  beacon:
+    | '--onboarding-tour-beacon-size'
+    | '--onboarding-tour-beacon-color'
+    | '--onboarding-tour-beacon-z-index';
+};
+
 export type OnboardingTourFactory = Factory<{
   props: OnboardingTourProps;
   ref: HTMLDivElement;
   stylesNames: OnboardingTourStylesNames;
+  vars: OnboardingTourCssVariables;
   staticComponents: {
     FocusReveal: typeof OnboardingTourFocusReveal;
     PopoverContent: typeof OnboardingTourPopoverContent;
@@ -128,6 +165,21 @@ export const defaultProps: Partial<OnboardingTourProps> = {
   targetTimeout: 2000,
   targetFallback: 'center',
   stepTransitionDuration: 0,
+  mode: 'guided',
+  beaconPosition: 'top-end',
+  beaconOffset: 0,
+  hideVisitedBeacons: false,
+};
+
+const defaultBeaconLabel = (step: OnboardingTourStep, index: number, visited: boolean) =>
+  `${typeof step.title === 'string' ? `Open tour step: ${step.title}` : `Open tour step ${index + 1}`}${visited ? ' (visited)' : ''}`;
+
+/** A beacon step's popover: its content and one button that closes it, unless asked otherwise */
+const BEACON_POPOVER_DEFAULTS: Partial<OnboardingTourPopoverContentBaseProps> = {
+  withPrevButton: false,
+  withSkipButton: false,
+  withStepper: false,
+  endStepNavigation: 'Close',
 };
 
 /** Focus targets that use the arrow keys themselves: the tour leaves the arrows to them. */
@@ -159,6 +211,13 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const {
     tour,
     started,
+    mode,
+    beaconPosition,
+    beaconOffset,
+    beaconColor,
+    hideVisitedBeacons,
+    beaconLabel,
+    onBeaconOpen,
     step,
     defaultStep,
     onStepChange,
@@ -185,6 +244,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     classNames,
     styles,
     unstyled,
+    vars,
     children,
     ...others
   } = props;
@@ -196,6 +256,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     classNames,
     styles,
     unstyled,
+    vars,
   });
 
   const tourState = useOnboardingTour(tour, {
@@ -230,6 +291,24 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   };
   // Which way the tour was going, for a step whose target is missing and is skipped
   const directionRef = useRef<'forward' | 'backward'>('forward');
+
+  // Beacon mode (#59): the tour is "started" while its beacons show; a step opens from a beacon
+  // and closes back to them, with no tour-level callback. Skip and endTour end the beacon tour.
+  const beaconMode = mode === 'beacon';
+  const [visitedBeacons, setVisitedBeacons] = useState<number[]>([]);
+  const [beaconTourEnded, setBeaconTourEnded] = useState(false);
+  const beaconsShown = beaconMode && started && !beaconTourEnded;
+  const lastBeaconRef = useRef<number | null>(null);
+  const beaconCompletedRef = useRef(false);
+  const endBeaconTour = (skipped: boolean) => {
+    tourState.closeStep();
+    setBeaconTourEnded(true);
+    if (skipped) {
+      onOnboardingTourSkip?.();
+    }
+    onOnboardingTourEnd?.();
+  };
+
   const onboardingTour: typeof tourState = {
     ...tourState,
     startTour: () => {
@@ -245,12 +324,28 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     },
     nextStep: () => {
       directionRef.current = 'forward';
-      tourState.nextStep();
+      if (beaconMode) {
+        tourState.closeStep();
+      } else {
+        tourState.nextStep();
+      }
     },
     prevStep: () => {
       directionRef.current = 'backward';
       tourState.prevStep();
     },
+    ...(beaconMode && {
+      skipTour: () => endBeaconTour(true),
+      endTour: () => endBeaconTour(false),
+    }),
+  };
+
+  const openBeacon = (index: number) => {
+    lastBeaconRef.current = index;
+    tourState.setCurrentStepIndex(index);
+    onOnboardingTourChange?.(tour[index]);
+    onBeaconOpen?.(index);
+    setVisitedBeacons((visited) => (visited.includes(index) ? visited : [...visited, index]));
   };
 
   const focusRevealProps = _focusRevealProps
@@ -264,7 +359,9 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const baseId = useId();
   const popoverTitleId = `${baseId}-title`;
   const popoverContentId = `${baseId}-content`;
-  const popoverContentProps = others as unknown as OnboardingTourPopoverContentBaseProps;
+  const popoverContentProps = (beaconMode
+    ? { ...BEACON_POPOVER_DEFAULTS, ...others }
+    : others) as unknown as OnboardingTourPopoverContentBaseProps;
   const hasTitle = !!(popoverContentProps.title || onboardingTour.currentStep?.title);
   const hasContent = !!(popoverContentProps.content || onboardingTour.currentStep?.content);
   // Only the attributes that point at something: an `undefined` key would erase the Popover's own
@@ -306,7 +403,13 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   }, [selectedTourId]);
 
   useEffect(() => {
-    if (started) {
+    if (started && beaconMode) {
+      tourState.closeStep();
+      setVisitedBeacons([]);
+      setBeaconTourEnded(false);
+      beaconCompletedRef.current = false;
+      onOnboardingTourStart?.();
+    } else if (started) {
       startTour();
     }
     // startTour is excluded: it changes on every render and would cause infinite loops.
@@ -385,10 +488,21 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   // frame and otherwise from the measured target, so React never repaints it behind the glide.
   const reduceMotion = useReducedMotion();
   const glideDuration =
-    reduceMotion || !Number.isFinite(stepTransitionDuration)
+    reduceMotion || beaconMode || !Number.isFinite(stepTransitionDuration)
       ? 0
       : Math.max(0, stepTransitionDuration ?? 0);
   const rootRef = useRef<HTMLDivElement>(null);
+  // A beacon's target: the step's own `target`, else the element with its id (a child, or the
+  // child of an `OnboardingTour.Target`)
+  const resolveBeaconTarget = useCallback((tourStep: OnboardingTourStep) => {
+    if (tourStep.target) {
+      return resolveStepTarget(tourStep.target);
+    }
+    const escaped = typeof CSS !== 'undefined' ? CSS.escape(tourStep.id) : tourStep.id;
+    return (
+      rootRef.current?.querySelector<HTMLElement>(`[data-onboarding-tour-id="${escaped}"]`) ?? null
+    );
+  }, []);
   const overlayRef = useRef<HTMLDivElement>(null);
   const paintedRef = useRef<GlideRect | null>(null);
   const paint = useCallback((rect: GlideRect | null) => {
@@ -467,7 +581,8 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
 
   const value = {
     ...onboardingTour,
-    ...others,
+    ...popoverContentProps,
+    mode,
     focusRevealProps: withGlide(focusRevealProps),
     getStyles,
     unstyled,
@@ -478,9 +593,67 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     wrappedStepId,
   };
 
+  // Escape and an overlay click skip a guided tour, and close the open step of a beacon tour
+  const dismissStep = () => (beaconMode ? tourState.closeStep() : onboardingTour.skipTour());
+
+  const beaconLayerSelector = `[data-onboarding-tour-beacons="${baseId}"]`;
+  // The steps that have a beacon: those whose target is in the page
+  const placedBeacons = () =>
+    Array.from(
+      document.querySelectorAll(`${beaconLayerSelector} [data-onboarding-tour-beacon]`),
+      (beacon) => Number(beacon.getAttribute('data-onboarding-tour-beacon'))
+    );
+
+  // Completed once every beacon has been opened
+  useEffect(() => {
+    if (!beaconsShown || beaconCompletedRef.current) {
+      return;
+    }
+    const placed = placedBeacons();
+    if (placed.length > 0 && placed.every((index) => visitedBeacons.includes(index))) {
+      beaconCompletedRef.current = true;
+      onOnboardingTourComplete?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visitedBeacons, beaconsShown]);
+  // A closed beacon step gives the focus to its beacon, or to its target once the beacon is
+  // hidden, or else to the next beacon; the tour ends once every beacon is hidden.
+  const returnFocusToBeacons = () => {
+    const index = lastBeaconRef.current;
+    if (!beaconsShown || index === null) {
+      return undefined;
+    }
+    const allHidden =
+      hideVisitedBeacons && placedBeacons().every((placed) => visitedBeacons.includes(placed));
+    if (allHidden) {
+      endBeaconTour(false);
+      return undefined;
+    }
+    const timeout = window.setTimeout(() => {
+      const layer = document.querySelector(beaconLayerSelector);
+      const beacons = Array.from(
+        layer?.querySelectorAll<HTMLElement>('[data-onboarding-tour-beacon]:not([data-hidden])') ??
+          []
+      );
+      const own = beacons.find(
+        (b) => b.getAttribute('data-onboarding-tour-beacon') === String(index)
+      );
+      const target = resolveBeaconTarget(tour[index]);
+      const next =
+        beacons.find((b) => Number(b.getAttribute('data-onboarding-tour-beacon')) > index) ??
+        beacons[0];
+      const focusable = target && getTabbables(target)[0];
+      (own ?? focusable ?? next)?.focus({ preventScroll: true });
+    });
+    return () => window.clearTimeout(timeout);
+  };
+
   useDidUpdate(() => {
     if (isTourActive) {
       return undefined;
+    }
+    if (beaconMode) {
+      return returnFocusToBeacons();
     }
     const element = focusBeforeTourRef.current;
     focusBeforeTourRef.current = null;
@@ -512,7 +685,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       if (target?.closest('[data-mantine-stop-propagation="true"]')) {
         return;
       }
-      onboardingTour.skipTour();
+      dismissStep();
     },
     { capture: true }
   );
@@ -523,6 +696,8 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     if (
       !isTourActive ||
       !withKeyboardNavigation ||
+      // Beacon steps open in any order: there is no next or previous to go to
+      beaconMode ||
       event.defaultPrevented ||
       event.isComposing ||
       event.altKey ||
@@ -611,7 +786,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
         const tourId = childProps['data-onboarding-tour-id'] as string | undefined;
         // Targets stay wrapped for the whole tour, step changes included, so they do not remount
         // between two steps either: only `focused` moves from one to the next.
-        if (tourId && isTourActive) {
+        if (tourId && (isTourActive || beaconsShown)) {
           if (tourId === wrappedStepId) {
             selectedStepMatched = true;
           }
@@ -635,7 +810,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
                   classNames={resolvedClassNames}
                   styles={resolvedStyles}
                   unstyled={unstyled}
-                  {...(others as unknown as OnboardingTourPopoverContentBaseProps)}
+                  {...popoverContentProps}
                   tourController={onboardingTour}
                   key={`onboarding-tour-content-${tourId}`}
                 />
@@ -648,8 +823,13 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
           );
         }
         // If the element has children, we apply the function recursively. A function child is a
-        // render prop, not a node: `React.Children.map` would drop it.
-        if (childProps.children && typeof childProps.children !== 'function') {
+        // render prop, not a node: `React.Children.map` would drop it. An `OnboardingTour.Target`
+        // is its own target, and its single element child must stay one (the map returns an array).
+        if (
+          childProps.children &&
+          typeof childProps.children !== 'function' &&
+          child.type !== OnboardingTourTarget
+        ) {
           return React.cloneElement(child as React.ReactElement<{ children?: React.ReactNode }>, {
             children: wrapChildren(childProps.children as React.ReactNode),
           });
@@ -679,7 +859,8 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
           ref={overlayRef}
           data-onboarding-tour-overlay
           className={classes.tourOverlay}
-          onClick={closeOnOverlayClick ? onboardingTour.skipTour : undefined}
+          data-beacon-mode={beaconMode || undefined}
+          onClick={closeOnOverlayClick ? dismissStep : undefined}
           style={{
             backgroundColor: rgba(overlayColor, overlayOpacity),
             ...(Number(overlayBlur) > 0 && {
@@ -711,6 +892,24 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
                 tourController={onboardingTour}
               />
             }
+          />
+        )}
+
+        {beaconsShown && (
+          <OnboardingTourBeacons
+            layerId={baseId}
+            tour={tour}
+            resolve={resolveBeaconTarget}
+            position={beaconPosition ?? 'top-end'}
+            offset={beaconOffset ?? 0}
+            color={beaconColor}
+            visited={visitedBeacons}
+            hideVisited={!!hideVisitedBeacons}
+            hidden={isTourActive}
+            label={beaconLabel ?? defaultBeaconLabel}
+            rtl={dir === 'rtl'}
+            getStyles={getStyles}
+            onOpen={openBeacon}
           />
         )}
 

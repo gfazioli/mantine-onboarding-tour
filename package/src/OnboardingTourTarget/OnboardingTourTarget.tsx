@@ -58,8 +58,16 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
     );
   }
 
+  // A beacon looks its target up by id
+  const target =
+    ctx?.mode === 'beacon'
+      ? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
+          'data-onboarding-tour-id': id,
+        })
+      : children;
+
   if (!focused || !ctx) {
-    return children;
+    return target;
   }
 
   const mergedFocusRevealProps = {
@@ -122,7 +130,7 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
       focused
       transitionProps={{ duration: 0, exitDuration: 0 }}
     >
-      {children}
+      {target}
     </OnboardingTourFocusReveal>
   );
 }

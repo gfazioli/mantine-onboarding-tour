@@ -5,6 +5,21 @@
     background-color 300ms ease,
     backdrop-filter 300ms ease,
     -webkit-backdrop-filter 300ms ease;
+
+  /* In beacon mode the overlay comes with a step and fades in, as core Tour's */
+  &:where([data-beacon-mode]) {
+    animation: onboarding-tour-overlay-in 200ms ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes onboarding-tour-overlay-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* A step whose id matches no element: the popover content in the middle of the viewport */
@@ -41,4 +56,112 @@
 .separator {
   margin: 0;
   height: 4px;
+}
+
+/* Beacon mode: a pulsing dot on each step's target */
+.beacon {
+  --beacon-size: var(--onboarding-tour-beacon-size, rem(12px));
+  --beacon-color: var(--onboarding-tour-beacon-color, var(--mantine-primary-color-filled));
+  --beacon-pulse-opacity: 0.5;
+
+  position: absolute;
+  z-index: var(--onboarding-tour-beacon-z-index, 199);
+  width: var(--beacon-size);
+  height: var(--beacon-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--beacon-color);
+  box-shadow:
+    0 0 0 rem(2px) var(--mantine-color-body),
+    var(--mantine-shadow-xs);
+  cursor: pointer;
+  scale: 1;
+  transition:
+    scale 120ms ease,
+    opacity 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+
+  @mixin where-dark {
+    --beacon-pulse-opacity: 0.7;
+  }
+
+  /* 24px pointer target whatever the beacon size */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((var(--beacon-size) - rem(24px)) / 2));
+    border-radius: 50%;
+  }
+
+  @mixin hover {
+    scale: 1.25;
+  }
+
+  &:active {
+    scale: 0.9;
+  }
+
+  /* A body-coloured band under Mantine's focus ring, so the ring reads on a primary target */
+  &:focus-visible {
+    box-shadow: 0 0 0 rem(6px) var(--mantine-color-body);
+  }
+
+  &:where([data-visited]) {
+    background-color: var(--mantine-color-body);
+    box-shadow:
+      inset 0 0 0 rem(2px) var(--beacon-color),
+      0 0 0 rem(2px) var(--mantine-color-body),
+      var(--mantine-shadow-xs);
+
+    &:focus-visible {
+      box-shadow:
+        inset 0 0 0 rem(2px) var(--beacon-color),
+        0 0 0 rem(6px) var(--mantine-color-body);
+    }
+  }
+
+  &:where([data-hidden]) {
+    opacity: 0;
+    scale: 0.5;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.beaconPulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--beacon-color);
+  pointer-events: none;
+  opacity: 0;
+  animation: onboarding-tour-beacon-pulse 1800ms cubic-bezier(0.33, 1, 0.68, 1) infinite;
+
+  .beacon:where([data-visited], [data-hidden]) & {
+    display: none;
+  }
+
+  /* No pulse: a fixed soft ring instead */
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transform: scale(2);
+    opacity: calc(var(--beacon-pulse-opacity) * 0.6);
+  }
+}
+
+@keyframes onboarding-tour-beacon-pulse {
+  0% {
+    transform: scale(1);
+    opacity: var(--beacon-pulse-opacity);
+  }
+
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
 }

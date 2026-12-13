@@ -1847,3 +1847,204 @@ describe('stepTransitionDuration', () => {
     }
   });
 });
+
+it('accepts an OnboardingTour.Target among its direct children', async () => {
+  render(
+    <OnboardingTour tour={[{ id: 'direct', title: 'Direct' }]} started>
+      <OnboardingTour.Target id="direct">
+        <Button>Direct</Button>
+      </OnboardingTour.Target>
+    </OnboardingTour>
+  );
+  expect(await screen.findByRole('dialog')).toHaveTextContent('Direct');
+  expect(document.querySelector('[data-onboarding-tour-centered]')).toBeNull();
+});
+
+// ─── Beacon mode (#59) ──────────────────────────────────────────────────────
+
+describe('mode="beacon"', () => {
+  const beaconSteps: OnboardingTourStep[] = [
+    { id: 'welcome', title: 'Welcome', content: 'Hello' },
+    { id: 'features', title: 'Features' },
+    { id: 'nowhere', title: 'Nowhere' },
+  ];
+  const beacons = () =>
+    Array.from(document.querySelectorAll<HTMLElement>('[data-onboarding-tour-beacon]'));
+  const overlay = () => document.querySelector('[data-onboarding-tour-overlay]');
+
+  function renderBeacons(props: Partial<React.ComponentProps<typeof OnboardingTour>> = {}) {
+    return render(
+      <OnboardingTour tour={beaconSteps} started mode="beacon" {...props}>
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <OnboardingTour.Target id="features">
+          <Button>Features</Button>
+        </OnboardingTour.Target>
+        <Button>Outside</Button>
+      </OnboardingTour>
+    );
+  }
+
+  it('shows a beacon on each target, and no overlay nor popover', async () => {
+    renderBeacons();
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    expect(beacons().map((b) => b.getAttribute('aria-label'))).toEqual([
+      'Open tour step: Welcome',
+      'Open tour step: Features',
+    ]);
+    expect(overlay()).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('opens the step of a clicked beacon, with one button that closes it', async () => {
+    const onBeaconOpen = jest.fn();
+    const onOnboardingTourChange = jest.fn();
+    renderBeacons({ onBeaconOpen, onOnboardingTourChange });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+
+    fireEvent.click(beacons()[1]);
+
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveTextContent('Features');
+    expect(overlay()).toHaveAttribute('data-beacon-mode');
+    expect(onBeaconOpen).toHaveBeenCalledWith(1);
+    expect(onOnboardingTourChange).toHaveBeenCalledWith(beaconSteps[1]);
+    expect(Array.from(dialog.querySelectorAll('button')).map((b) => b.textContent)).toEqual([
+      'Close',
+    ]);
+    beacons().forEach((beacon) => expect(beacon).toHaveAttribute('data-hidden'));
+  });
+
+  it('closes back to the beacons, the closed one visited and focused', async () => {
+    const onOnboardingTourEnd = jest.fn();
+    const onOnboardingTourSkip = jest.fn();
+    renderBeacons({ onOnboardingTourEnd, onOnboardingTourSkip });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+
+    fireEvent.click(beacons()[0]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(overlay()).toBeNull();
+    expect(beacons()[0]).toHaveAttribute('data-visited');
+    expect(beacons()[0]).not.toHaveAttribute('data-hidden');
+    expect(beacons()[0]).toHaveAttribute('aria-label', 'Open tour step: Welcome (visited)');
+    await waitFor(() => expect(document.activeElement).toBe(beacons()[0]));
+    expect(onOnboardingTourEnd).not.toHaveBeenCalled();
+    expect(onOnboardingTourSkip).not.toHaveBeenCalled();
+  });
+
+  it('closes the step on Escape and on an overlay click, not the tour', async () => {
+    const onOnboardingTourEnd = jest.fn();
+    renderBeacons({ onOnboardingTourEnd, closeOnOverlayClick: true });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+
+    // With no step open, Escape does nothing
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(beacons()).toHaveLength(2);
+
+    fireEvent.click(beacons()[0]);
+    await screen.findByRole('dialog');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    fireEvent.click(beacons()[1]);
+    await screen.findByRole('dialog');
+    fireEvent.click(overlay()!);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    expect(onOnboardingTourEnd).not.toHaveBeenCalled();
+  });
+
+  it('ignores the arrow keys', async () => {
+    renderBeacons();
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    fireEvent.click(beacons()[0]);
+    await screen.findByRole('dialog');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(screen.getByRole('dialog')).toHaveTextContent('Welcome');
+  });
+
+  it('completes once every beacon has been opened', async () => {
+    const onOnboardingTourComplete = jest.fn();
+    renderBeacons({ onOnboardingTourComplete });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+
+    fireEvent.click(beacons()[0]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(onOnboardingTourComplete).not.toHaveBeenCalled();
+
+    // `nowhere` has no element, so it has no beacon to wait for
+    fireEvent.click(beacons()[1]);
+    await screen.findByRole('dialog');
+    await waitFor(() => expect(onOnboardingTourComplete).toHaveBeenCalledTimes(1));
+  });
+
+  it('hides visited beacons and ends once none is left', async () => {
+    const onOnboardingTourEnd = jest.fn();
+    renderBeacons({ hideVisitedBeacons: true, onOnboardingTourEnd });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+
+    fireEvent.click(beacons()[0]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(beacons()[0]).toHaveAttribute('data-hidden');
+    expect(beacons()[1]).not.toHaveAttribute('data-hidden');
+    // The hidden beacon's focus goes to its focusable target
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Welcome' }))
+    );
+
+    fireEvent.click(beacons()[1]);
+    fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(onOnboardingTourEnd).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(beacons()).toHaveLength(0));
+  });
+
+  it('puts a beacon on a step target given by selector', async () => {
+    render(
+      <>
+        <OnboardingTour
+          tour={[{ id: 'far', title: 'Far', target: '#far-away' }]}
+          started
+          mode="beacon"
+        >
+          <span />
+        </OnboardingTour>
+        <Button id="far-away">Far away</Button>
+      </>
+    );
+    await waitFor(() => expect(beacons()).toHaveLength(1));
+    fireEvent.click(beacons()[0]);
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Far');
+  });
+
+  it('takes the beacons away when started turns false', async () => {
+    function Harness() {
+      const [started, setStarted] = React.useState(true);
+      return (
+        <>
+          <OnboardingTour tour={beaconSteps} started={started} mode="beacon">
+            <Button data-onboarding-tour-id="welcome">Welcome</Button>
+          </OnboardingTour>
+          <Button onClick={() => setStarted(false)}>Stop</Button>
+        </>
+      );
+    }
+    render(<Harness />);
+    await waitFor(() => expect(beacons()).toHaveLength(1));
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    await waitFor(() => expect(beacons()).toHaveLength(0));
+  });
+
+  it('leaves a guided tour without beacons', async () => {
+    render(
+      <OnboardingTour tour={beaconSteps} started>
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+      </OnboardingTour>
+    );
+    await screen.findByRole('dialog');
+    expect(beacons()).toHaveLength(0);
+  });
+});

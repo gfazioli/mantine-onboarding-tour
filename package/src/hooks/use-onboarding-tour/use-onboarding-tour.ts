@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { OnboardingTourFocusRevealProps } from '../../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
+import type { OnboardingTourBeaconPosition } from '../../OnboardingTourBeacons/get-beacon-position';
+import {
+  OnboardingTourFocusRevealProps,
+  ResponsiveProp,
+} from '../../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
 import type { OnboardingTourStepTarget } from '../use-step-target/use-step-target';
 
 export type OnboardingTourStep<T extends Record<string, unknown> = Record<string, unknown>> = {
@@ -37,6 +41,15 @@ export type OnboardingTourStep<T extends Record<string, unknown> = Record<string
 
   /** What this step does when its `target` never appears. Overrides the tour-level `targetFallback` */
   targetFallback?: 'center' | 'skip';
+
+  /** In `mode="beacon"`, whether this step gets a beacon. @default true */
+  withBeacon?: boolean;
+
+  /** In `mode="beacon"`, where this step's beacon sits on its target. Overrides the tour-level `beaconPosition` */
+  beaconPosition?: ResponsiveProp<OnboardingTourBeaconPosition>;
+
+  /** In `mode="beacon"`, how far this step's beacon moves toward its target's centre, in pixels. Overrides the tour-level `beaconOffset` */
+  beaconOffset?: ResponsiveProp<number>;
 
   /** Called when this step opens, before its target is looked for: a good place to open a menu or load what the step shows */
   onStepOpen?: () => void;
@@ -305,6 +318,8 @@ export function useOnboardingTour<T extends Record<string, unknown> = Record<str
   };
 
   return {
+    /** Close the open step without the tour's end callbacks: `mode="beacon"` goes back to its beacons */
+    closeStep: close,
     tour,
     currentStep: currentStepIndex !== undefined ? tour[currentStepIndex] : undefined,
     currentStepIndex,

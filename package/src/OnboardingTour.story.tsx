@@ -1,4 +1,6 @@
 import {
+  ActionIcon,
+  Avatar,
   BackgroundImage,
   Badge,
   Box,
@@ -150,6 +152,70 @@ export function MenuInsideAStep() {
             </Menu.Dropdown>
           </Menu>
         </Box>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+
+export function BeaconMode() {
+  const [started, setStarted] = React.useState(true);
+  return (
+    <OnboardingTour
+      started={started}
+      mode="beacon"
+      onOnboardingTourEnd={() => setStarted(false)}
+      tour={[
+        { id: 'search', title: 'Search', content: 'Find anything from here.' },
+        { id: 'avatar', title: 'Your profile', content: 'Settings and sign out.' },
+        { id: 'help', title: 'Help', content: 'Docs, shortcuts and support.' },
+      ]}
+    >
+      <Group p="xl" gap="xl">
+        <Button data-onboarding-tour-id="search" variant="default">
+          Search
+        </Button>
+        <Avatar data-onboarding-tour-id="avatar" radius="xl" color="blue">
+          GF
+        </Avatar>
+        <ActionIcon data-onboarding-tour-id="help" variant="light" size="sm" aria-label="Help">
+          ?
+        </ActionIcon>
+        <Button variant="subtle" onClick={() => setStarted((value) => !value)}>
+          {started ? 'Hide the beacons' : 'Show the beacons'}
+        </Button>
+      </Group>
+    </OnboardingTour>
+  );
+}
+
+export function StepTransition() {
+  const [started, setStarted] = React.useState(false);
+  return (
+    <OnboardingTour
+      started={started}
+      stepTransitionDuration={300}
+      onOnboardingTourEnd={() => setStarted(false)}
+      tour={[
+        { id: 'one', title: 'First', content: 'The cutout glides to the next target.' },
+        { id: 'two', title: 'Second', content: 'Far away, the scroll and the glide run together.' },
+        { id: 'middle', title: 'No target', content: 'Into the middle, the hole closes.' },
+        { id: 'three', title: 'Third', content: 'And opens again on the next one.' },
+      ]}
+    >
+      <Stack align="flex-start" p="xl">
+        <Button onClick={() => setStarted(true)}>Start the tour</Button>
+        <Button data-onboarding-tour-id="one" variant="light">
+          One
+        </Button>
+        <Box h={1200} />
+        <Group w="100%" justify="flex-end">
+          <Button data-onboarding-tour-id="two" variant="light">
+            Two
+          </Button>
+        </Group>
+        <Button data-onboarding-tour-id="three" variant="light">
+          Three
+        </Button>
       </Stack>
     </OnboardingTour>
   );
