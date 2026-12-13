@@ -66,6 +66,8 @@
 
   position: absolute;
   z-index: var(--onboarding-tour-beacon-z-index, 199);
+  /* left and top are the beacon's centre */
+  translate: -50% -50%;
   width: var(--beacon-size);
   height: var(--beacon-size);
   padding: 0;

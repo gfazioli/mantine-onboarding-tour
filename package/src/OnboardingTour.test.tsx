@@ -1797,6 +1797,37 @@ describe('stepTransitionDuration', () => {
     );
   });
 
+  it('glides the popover into a centered step, which keeps its centering', async () => {
+    render(
+      <OnboardingTour
+        tour={[...steps, { id: 'nowhere', title: 'Nowhere' }]}
+        started
+        defaultStep={1}
+        stepTransitionDuration={240}
+      >
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Button data-onboarding-tour-id="features">Features</Button>
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(dropdown()).toHaveTextContent('Features'));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+
+    const centered = () => document.querySelector<HTMLElement>('[data-onboarding-tour-centered]');
+    const translates: string[] = [];
+    await waitFor(
+      () => {
+        const node = centered();
+        if (node?.style.translate) {
+          translates.push(node.style.translate);
+        }
+        expect(translates.length).toBeGreaterThan(0);
+      },
+      { interval: 10 }
+    );
+    expect(translates[0]).toMatch(/^calc\(-50% \+ /);
+    await waitFor(() => expect(centered()?.style.translate).toBe(''), { timeout: 1000 });
+  });
+
   it('jumps with the default duration of 0', async () => {
     renderTour(0);
     await waitFor(() => expect(dropdown()).toHaveTextContent('Welcome'));
@@ -1954,6 +1985,29 @@ describe('mode="beacon"', () => {
 
     await waitFor(() => expect(beacons()).toHaveLength(2));
     expect(onOnboardingTourEnd).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['does not scroll the page to open a step', undefined, false],
+    ['scrolls it again with withReveal', { withReveal: true }, true],
+  ])('%s', async (_, focusRevealProps, scrolls) => {
+    const writes: number[] = [];
+    const scroller = (document.scrollingElement ?? document.documentElement) as HTMLElement;
+    Object.defineProperty(scroller, 'scrollTop', {
+      configurable: true,
+      get: () => 0,
+      set: (value: number) => writes.push(value),
+    });
+    try {
+      renderBeacons({ focusRevealProps });
+      await waitFor(() => expect(beacons()).toHaveLength(2));
+      fireEvent.click(beacons()[0]);
+      await screen.findByRole('dialog');
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(writes.length > 0).toBe(scrolls);
+    } finally {
+      delete (scroller as unknown as Record<string, unknown>).scrollTop;
+    }
   });
 
   it('ignores the arrow keys', async () => {

@@ -269,5 +269,10 @@ export function useStepGlide({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepId, active]);
 
-  return gliding || betweenSteps;
+  // The render that shows the new step, before the effect above starts the glide: the outgoing
+  // popover closes in this commit, and must not get its own exit transition back
+  const starting =
+    enabled && stepId !== undefined && !!fromRef.current && fromRef.current.source !== stepId;
+
+  return gliding || betweenSteps || starting;
 }
