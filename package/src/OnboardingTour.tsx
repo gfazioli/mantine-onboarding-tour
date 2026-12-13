@@ -348,11 +348,15 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     setVisitedBeacons((visited) => (visited.includes(index) ? visited : [...visited, index]));
   };
 
-  const focusRevealProps = _focusRevealProps
-    ? typeof _focusRevealProps === 'function'
-      ? _focusRevealProps(onboardingTour)
-      : _focusRevealProps
-    : {};
+  const focusRevealProps = {
+    // A beacon is only shown on a target in view: opening its step does not scroll the page
+    ...(beaconMode && { withReveal: false }),
+    ...(_focusRevealProps
+      ? typeof _focusRevealProps === 'function'
+        ? _focusRevealProps(onboardingTour)
+        : _focusRevealProps
+      : {}),
+  };
 
   // Ids shared by the step popover and its content, so the dialog is named by the step title and
   // described by the step content instead of by the highlighted element.
@@ -546,7 +550,11 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     expectsTarget: () => expectsTargetRef.current,
     padding: resolvedCutoutPadding,
     radius: resolvedCutoutRadius,
-    getDialog: () => document.querySelector<HTMLElement>(dialogSelector),
+    // The newest: an outgoing popover can still be in the page for a frame
+    getDialog: () => {
+      const dialogs = document.querySelectorAll<HTMLElement>(dialogSelector);
+      return dialogs[dialogs.length - 1] ?? null;
+    },
     paint,
     paintedRef,
   });
