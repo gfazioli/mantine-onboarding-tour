@@ -97,11 +97,22 @@ export function getBeaconPosition({
   let x = anchorX + Math.sign(centreX - anchorX) * move;
   let y = anchorY + Math.sign(centreY - anchorY) * move;
 
-  // Inside what the scrollable ancestors leave visible (the viewport at most): a target cut by a
-  // container's edge keeps its beacon on its visible part, not over the header beside it
+  // Inside the viewport, and inside a container on the sides where it cuts the target: the beacon
+  // stays on the target's visible part, not over the header beside it. A target that only touches
+  // a container's edge keeps its beacon where it is.
   const half = size / 2 + VIEWPORT_PADDING;
-  x = Math.min(Math.max(x, clip.left + half), Math.max(clip.left + half, clip.right - half));
-  y = Math.min(Math.max(y, clip.top + half), Math.max(clip.top + half, clip.bottom - half));
+  const minX = Math.max(half, rect.left < clip.left ? clip.left + half : -Infinity);
+  const maxX = Math.min(
+    viewport.width - half,
+    rect.left + rect.width > clip.right ? clip.right - half : Infinity
+  );
+  const minY = Math.max(half, rect.top < clip.top ? clip.top + half : -Infinity);
+  const maxY = Math.min(
+    viewport.height - half,
+    rect.top + rect.height > clip.bottom ? clip.bottom - half : Infinity
+  );
+  x = Math.min(Math.max(x, minX), Math.max(minX, maxX));
+  y = Math.min(Math.max(y, minY), Math.max(minY, maxY));
 
   const visible =
     rect.width > 0 &&

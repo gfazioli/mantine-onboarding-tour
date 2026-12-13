@@ -95,16 +95,18 @@ function Beacon({
   }, [tick, layout, step, resolve, resolvedPosition, resolvedOffset, rtl, hidden, origin]);
 
   // Follows the target as a Popover follows its own: scrolls, resizes and layout shifts (an
-  // Accordion opening above it). A hidden beacon follows nothing. Layout shifts are watched only
-  // while the target is in view: for a clipped one floating-ui would look again every second.
+  // Accordion opening above it). A hidden beacon follows nothing. floating-ui watches layout shifts
+  // of a target in view; for one out of view it would look again every second, so an observer
+  // says instead when it comes into view (an Accordion closing above it, a container scrolled).
   const inView = !!place?.visible;
   useEffect(() => {
     const layer = origin.current;
     if (!target || !layer || hidden) {
       return undefined;
     }
+    const relayout = () => setLayout((value) => value + 1);
     let first = true;
-    return autoUpdate(
+    const stop = autoUpdate(
       target,
       layer,
       () => {
@@ -113,10 +115,23 @@ function Beacon({
           first = false;
           return;
         }
-        setLayout((value) => value + 1);
+        relayout();
       },
       { layoutShift: inView }
     );
+    const observer =
+      !inView && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              relayout();
+            }
+          })
+        : null;
+    observer?.observe(target);
+    return () => {
+      stop();
+      observer?.disconnect();
+    };
   }, [target, hidden, origin, inView]);
 
   if (!place) {

@@ -208,6 +208,19 @@ const ARROW_KEYS_OWNER_SELECTOR = [
 /** Mantine's default z-index for popovers, used by the centered step as well */
 const POPOVER_Z_INDEX = 300;
 
+/** A key per element: a selector that comes to match another element starts its step afresh */
+const elementKeys = new WeakMap<HTMLElement, number>();
+let lastElementKey = 0;
+function elementKey(element: HTMLElement) {
+  let key = elementKeys.get(element);
+  if (key === undefined) {
+    lastElementKey += 1;
+    key = lastElementKey;
+    elementKeys.set(element, key);
+  }
+  return key;
+}
+
 export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const props = useProps('OnboardingTour', defaultProps, _props);
 
@@ -304,12 +317,11 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   useIsomorphicEffect(() => {
     const previous = lastStepPropRef.current;
     lastStepPropRef.current = step;
-    if (step === requestedStepRef.current) {
-      // The parent applied the tour's own request, whose direction is already set
-      requestedStepRef.current = undefined;
-      return;
-    }
-    if (step !== undefined && previous !== undefined && step !== previous) {
+    const requested = requestedStepRef.current;
+    // A request is answered by the parent's next change, or refused: either way it is spent
+    requestedStepRef.current = undefined;
+    // Applying the tour's own request keeps the direction the request already set
+    if (step !== requested && step !== undefined && previous !== undefined && step !== previous) {
       directionRef.current = step < previous ? 'backward' : 'forward';
     }
   }, [step]);
@@ -488,10 +500,31 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   const wrappedStepId = stepTarget ? undefined : selectedTourId;
   const targetMissing = !!stepTarget && !externalTarget && targetTimedOut;
 
+  // Automatic skips in a row: a looping tour that goes round once without finding a target stops
+  // on a centered step instead of skipping for ever
+  const skipRunRef = useRef(0);
+  const [skipStoppedAt, setSkipStoppedAt] = useState<string>();
+  const stepShown = isTourActive && !!selectedTourId && (!stepTarget || !!externalTarget);
   useEffect(() => {
-    if (!targetMissing || resolvedTargetFallback !== 'skip') {
+    if (stepShown || !isTourActive) {
+      skipRunRef.current = 0;
+      setSkipStoppedAt(undefined);
+    }
+  }, [stepShown, isTourActive]);
+  const effectiveTargetFallback =
+    resolvedTargetFallback === 'skip' && skipStoppedAt === selectedTourId
+      ? 'center'
+      : resolvedTargetFallback;
+
+  useEffect(() => {
+    if (!targetMissing || effectiveTargetFallback !== 'skip') {
       return;
     }
+    if (loop && skipRunRef.current >= tour.length - 1) {
+      setSkipStoppedAt(selectedTourId);
+      return;
+    }
+    skipRunRef.current += 1;
     // Move on the way the tour was going; going back from the first step would end it
     if (directionRef.current === 'backward' && (onboardingTour.currentStepIndex ?? 0) > 0) {
       onboardingTour.prevStep();
@@ -499,7 +532,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       onboardingTour.nextStep();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetMissing, resolvedTargetFallback, selectedTourId]);
+  }, [targetMissing, effectiveTargetFallback, selectedTourId]);
 
   // Resolve cutout padding/radius: per-step overrides > tour-level props > defaults
   // Clamp to >= 0 and guard against non-finite values (public props)
@@ -637,6 +670,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     ...popoverContentProps,
     mode,
     focusRevealProps: withGlide(focusRevealProps),
+    withGlide,
     getStyles,
     unstyled,
     popoverTitleId,
@@ -681,7 +715,13 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
       hideVisitedBeacons && placedBeacons().every((placed) => visitedBeacons.includes(placed));
     if (allHidden) {
       endBeaconTour(false);
-      return undefined;
+      // No beacon is left to take the focus: the target keeps it, as on any step whose beacon hides.
+      // Looked up once the step has closed: an `OnboardingTour.Target` remounts its child then.
+      const timeout = window.setTimeout(() => {
+        const target = resolveStepElement(tour[index]);
+        (target && getTabbables(target)[0])?.focus({ preventScroll: true });
+      });
+      return () => window.clearTimeout(timeout);
     }
     const timeout = window.setTimeout(() => {
       const layer = document.querySelector(beaconLayerSelector);
@@ -701,6 +741,17 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     });
     return () => window.clearTimeout(timeout);
   };
+
+  // `hideVisitedBeacons` turned on once every beacon was visited hides them all: the tour ends
+  useDidUpdate(() => {
+    if (!hideVisitedBeacons || !beaconsShown || isTourActive) {
+      return;
+    }
+    const placed = placedBeacons();
+    if (placed.length > 0 && placed.every((index) => visitedBeacons.includes(index))) {
+      endBeaconTour(false);
+    }
+  }, [hideVisitedBeacons]);
 
   useDidUpdate(() => {
     if (isTourActive) {
@@ -786,11 +837,12 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
   useStepFocusTrap({
     active: isTourActive && !!trapFocus,
     getDialog,
-    // FocusReveal blocks a target with `pointer-events: none` when `disableTargetInteraction` is set
+    // This tour's own target, none for a centered step (a standalone FocusReveal elsewhere may
+    // have one highlighted). FocusReveal blocks it with `pointer-events: none` when
+    // `disableTargetInteraction` is set.
     getTarget: () => {
-      const target = document.querySelector<HTMLElement>(
-        '[data-onboarding-tour-focus-reveal-focused]'
-      );
+      const tourStep = onboardingTour.currentStep;
+      const target = tourStep ? resolveStepElement(tourStep) : null;
       return target && target.style.pointerEvents !== 'none' ? target : null;
     },
   });
@@ -901,7 +953,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
     !!selectedTourId &&
     settledStepId === selectedTourId &&
     (stepTarget
-      ? targetMissing && resolvedTargetFallback === 'center'
+      ? targetMissing && effectiveTargetFallback === 'center'
       : !selectedStepMatched && !targetIds.includes(selectedTourId));
   const centeredPopoverProps = mergedFocusRevealProps.popoverProps;
 
@@ -929,7 +981,7 @@ export const OnboardingTour = factory<OnboardingTourFactory>((_props) => {
 
         {isTourActive && selectedTourId && externalTarget && (
           <OnboardingTourExternalTarget
-            key={`onboarding-tour-external-${selectedTourId}`}
+            key={`onboarding-tour-external-${selectedTourId}-${elementKey(externalTarget)}`}
             element={externalTarget}
             focusRevealProps={mergedFocusRevealProps}
             popoverDropdownProps={{

@@ -25,6 +25,9 @@ interface OnboardingTourContextValue
   /** Records the element of an `OnboardingTour.Target` (`null` when it goes), found even inside a portal */
   setTargetElement?: (id: string, element: HTMLElement | null) => void;
 
+  /** Holds the popover transition and the focus effect while a step transition glides: an `OnboardingTour.Target` applies it after merging its own props */
+  withGlide?: (props: OnboardingTourFocusRevealProps) => OnboardingTourFocusRevealProps;
+
   /** The tour's mode: in `beacon` each step's popover closes back to the beacons */
   mode?: 'guided' | 'beacon';
 

@@ -49,8 +49,16 @@ function Demo() {
         >
           {step > 0 ? `Resume at step ${step + 1}` : 'Start the tour'}
         </Button>
-        <Button variant="default" disabled={!started} onClick={() => setStep(steps.length - 1)}>
-          Jump to the last step
+        <Button
+          variant="default"
+          disabled={started}
+          onClick={() => {
+            setFinished(false);
+            setStep(steps.length - 1);
+            setStarted(true);
+          }}
+        >
+          Start at the last step
         </Button>
       </Group>
       <Text size="sm" c="dimmed">
@@ -111,8 +119,16 @@ function Demo() {
         >
           {step > 0 ? \`Resume at step \${step + 1}\` : 'Start the tour'}
         </Button>
-        <Button variant="default" disabled={!started} onClick={() => setStep(steps.length - 1)}>
-          Jump to the last step
+        <Button
+          variant="default"
+          disabled={started}
+          onClick={() => {
+            setFinished(false);
+            setStep(steps.length - 1);
+            setStarted(true);
+          }}
+        >
+          Start at the last step
         </Button>
       </Group>
       <Text size="sm" c="dimmed">

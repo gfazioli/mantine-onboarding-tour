@@ -1565,6 +1565,28 @@ describe('Focus trap', () => {
     expect(name()).toBe('Skip');
   });
 
+  it('leaves a standalone FocusReveal out of a centered step', async () => {
+    render(
+      <>
+        <OnboardingTour.FocusReveal focused>
+          <Button>Highlighted elsewhere</Button>
+        </OnboardingTour.FocusReveal>
+        <OnboardingTour tour={[{ id: 'nowhere', title: 'Centered' }]} started withStepper={false}>
+          <div />
+        </OnboardingTour>
+      </>
+    );
+    await waitFor(() =>
+      expect(document.querySelector('[data-onboarding-tour-centered]')).toHaveFocus()
+    );
+    const seen: (string | null | undefined)[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      tab();
+      seen.push(name());
+    }
+    expect(seen).toEqual(['Skip', 'End', 'Skip']);
+  });
+
   it('moves past a control that refuses the focus (hidden by an ancestor)', async () => {
     render(
       <OnboardingTour tour={[{ id: 'form', title: 'Form' }]} started withStepper={false}>
@@ -1836,6 +1858,27 @@ describe('Step targets by selector or ref', () => {
     await waitFor(() => expect(dialog()).toHaveTextContent('A'));
   });
 
+  it('stops a looping tour on a centered step when no target is ever found', async () => {
+    const onStepChange = jest.fn();
+    render(
+      <OnboardingTour
+        tour={[
+          { id: 'a', title: 'A', target: '#gone-a', targetFallback: 'skip', targetTimeout: 20 },
+          { id: 'b', title: 'B', target: '#gone-b', targetFallback: 'skip', targetTimeout: 20 },
+        ]}
+        started
+        loop
+        onStepChange={onStepChange}
+      >
+        <div />
+      </OnboardingTour>
+    );
+    await waitFor(() => expect(centered()).toHaveTextContent('B'));
+    const moves = onStepChange.mock.calls.length;
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(onStepChange.mock.calls.length).toBe(moves);
+  });
+
   it('lets a step override the timeout and the fallback', async () => {
     render(
       <OnboardingTour
@@ -1988,7 +2031,13 @@ describe('stepTransitionDuration', () => {
       },
       { interval: 10 }
     );
-    expect(middle.some((path) => path !== startPath && !path.includes('M400,292 '))).toBe(true);
+    // A hole painted strictly between the two targets (x 0 → 400), not an empty clip-path
+    const between = middle
+      .map((path) => /Z M(-?[\d.]+),/.exec(path)?.[1])
+      .filter((x): x is string => x !== undefined)
+      .map(Number);
+    expect(startPath).not.toBe('');
+    expect(between.some((x) => x > 0 && x < 400)).toBe(true);
     // The incoming target's focus effect waits for the end of the move
     expect(screen.getByRole('button', { name: 'Features' })).toHaveAttribute(
       'data-onboarding-tour-focus-reveal-mode',
@@ -2308,6 +2357,39 @@ describe('mode="beacon"', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
     await waitFor(() => expect(onOnboardingTourEnd).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(beacons()).toHaveLength(0));
+    // The last one too: its target keeps the focus, not <body>
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Features' }))
+    );
+  });
+
+  it('ends when hideVisitedBeacons turns on after every beacon was visited', async () => {
+    const onOnboardingTourEnd = jest.fn();
+    const { setProps } = renderWithProps(
+      { tour: beaconSteps, mode: 'beacon', onOnboardingTourEnd },
+      <>
+        <Button data-onboarding-tour-id="welcome">Welcome</Button>
+        <Button data-onboarding-tour-id="features">Features</Button>
+      </>
+    );
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    for (const index of [0, 1]) {
+      fireEvent.click(beacons()[index]);
+      fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    }
+    expect(onOnboardingTourEnd).not.toHaveBeenCalled();
+    setProps({ tour: beaconSteps, mode: 'beacon', onOnboardingTourEnd, hideVisitedBeacons: true });
+    await waitFor(() => expect(onOnboardingTourEnd).toHaveBeenCalledTimes(1));
+  });
+
+  it('takes a responsive beacon position or offset without a base value', async () => {
+    renderBeacons({ beaconPosition: { sm: 'bottom-end' }, beaconOffset: { sm: 8 } });
+    await waitFor(() => expect(beacons()).toHaveLength(2));
+    beacons().forEach((beacon) => {
+      expect(Number.isNaN(parseFloat(beacon.style.left))).toBe(false);
+      expect(Number.isNaN(parseFloat(beacon.style.top))).toBe(false);
+    });
   });
 
   it('puts a beacon on a step target given by selector', async () => {
