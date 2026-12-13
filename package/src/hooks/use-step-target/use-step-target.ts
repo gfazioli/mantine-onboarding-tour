@@ -63,8 +63,9 @@ export function useStepTarget(
         window.clearTimeout(timer);
         timer = undefined;
         timedOut = false;
-      } else if (timer === undefined && !timedOut) {
-        // Missing, or gone: give it `timeout` milliseconds to (re)appear
+      } else if (timer === undefined && !timedOut && Number.isFinite(timeout)) {
+        // Missing, or gone: give it `timeout` milliseconds to (re)appear (`Infinity` waits for ever:
+        // `setTimeout` would read it as 0)
         timer = window.setTimeout(() => {
           timedOut = true;
           timer = undefined;
