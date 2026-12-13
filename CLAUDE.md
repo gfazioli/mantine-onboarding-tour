@@ -45,8 +45,14 @@ OnboardingTour.module.css         — Styles for root overlay and tour
 ├── OnboardingTourPopoverContent/ — Popover body: header, title, content, footer, nav buttons, stepper (factory() component)
 │   └── OnboardingTourPopoverContent.module.css
 ├── OnboardingTourTarget/         — Declarative target for elements outside the OnboardingTour tree (plain function component)
+├── OnboardingTourExternalTarget/ — Internal: the popover, scroll and focus attributes of a step with its own `target` (selector or ref), anchored through Popover.Target `refProp`
+├── OnboardingTourBeacons/        — Internal: `mode="beacon"` beacons, portalled on a layer that scrolls with the page
+│   └── get-beacon-position.ts    — Pure placement: Indicator positions, corner-arc inset, small targets outside, viewport clamp
 └── hooks/
-    ├── use-onboarding-tour/      — Internal hook: currentStepIndex, pendingStepIndex, tour controller
+    ├── use-onboarding-tour/      — Internal hook: controlled/uncontrolled step, two-phase transition, onStepOpen/onStepClose, `closeStep` (silent close, beacon mode)
+    ├── use-step-target/          — Resolves a step `target` (selector or ref), MutationObserver while waiting, `targetTimeout`
+    ├── use-step-focus-trap/      — Tab / Shift+Tab cycle over the step dialog and the target (`trapFocus`)
+    ├── use-step-glide/           — `stepTransitionDuration`: rAF glide of the cutout (ref-written clip-path) and the popover (`translate`)
     ├── use-cutout-rect/          — Measures focused element, builds SVG clip-path with cutout hole
     └── use-scroll-into-view/     — Custom fork (not @mantine/hooks): external scrollableRef, RAF easing, cancel on user scroll
         └── utils/                — easeInOutQuad, getRelativePosition, getScrollStart, setScrollParam
@@ -59,7 +65,7 @@ Rollup bundles to dual ESM (`dist/esm/`) and CJS (`dist/cjs/`) with `'use client
 
 ### Docs (`docs/`)
 Next.js 16 static export. Demos in `docs/demos/` export a `Wrapper` function + metadata object compatible with `@mantinex/demo`. Demo categories:
-- **OnboardingTour.demo.***: configurator, cutout, target, customStepper, customPopoverContent, customEntry, wrapTitle, onboardingTourStep, onboardingTourStepFocusReveal, onboardingProps, targetFocusReveal
+- **OnboardingTour.demo.***: configurator, cutout, target, customStepper, customPopoverContent, customEntry, wrapTitle, onboardingTourStep, onboardingTourStepFocusReveal, onboardingProps, targetFocusReveal, centered, controlledStep, stepCallbacks, targetSelector, stepTransition, beacon
 - **Full-page demos** (docs/pages/): `demo.tsx` (main tour), `responsive.tsx` (responsive positioning)
 - **FocusReveal.demo.***: configurator, cycle, group, group-props, overlay, popover, popoverProps, reveal, scrollContainer, focusMode, paper, uncontrolled, disableTargetInteraction, cycleDescription
 
@@ -104,6 +110,8 @@ started=true → useEffect → startTour() → setCurrentStepIndex(0)
 
 The persistent overlay uses a CSS `clip-path: path(evenodd, "...")` to create a transparent hole around the focused element, allowing it to be visible and interactive even inside CSS stacking contexts (e.g., Mantine's AppShell with fixed Header/Navbar). The `useCutoutRect` hook (`package/src/hooks/use-cutout-rect/`) measures the focused element via `getBoundingClientRect()` on the element with `[data-onboarding-tour-focus-reveal-focused]` attribute. The `buildCutoutPath` helper generates an SVG path with an outer viewport rect and an inner rounded rect (opposite winding = hole via evenodd rule).
 
+The overlay's `clip-path` is written through a ref (`paint` in `OnboardingTour.tsx`), never as a React style: at rest from `cutoutState`, during a step glide by `useStepGlide` on each frame (`live rect + offset × (1 − ease(t))`, so scroll and glide run together). While a glide runs, the popover's own transition and the focus effect are held (`withGlide`).
+
 Configurable via `cutoutPadding` (default: 8) and `cutoutRadius` (default: 8) props on both `<OnboardingTour>` (tour-level) and `OnboardingTourStep` (per-step override). Use `cutoutRadius: 9999` for circular elements like avatars.
 
 ### OnboardingTourStep
@@ -122,6 +130,8 @@ Jest with `jsdom` environment, `esbuild-jest` transform, CSS mocked via `identit
 - **Keys** are read on `window` in `OnboardingTour`: `Escape` in the capture phase (skips the tour; a key from inside an element marked `data-mantine-stop-propagation`, checked with `closest()` because Mantine marks containers like Menubar dropdowns, keeps it), the arrows in the bubble phase so a control that handles them first and calls `preventDefault` keeps them. Arrows are ignored with a modifier, in fields that use them (`ARROW_KEYS_OWNER_SELECTOR`) and inside the highlighted element; `←` on the first step never ends the tour. RTL mirrors them via `useDirection`.
 - **Dialog naming**: the tour generates `popoverTitleId` / `popoverContentId`, `OnboardingTourPopoverContent` puts them on the title and content wrappers (read from context, `useId` fallback standalone), and the step popover gets `aria-labelledby` / `aria-describedby` through FocusReveal's `popoverDropdownProps`. Only keys that point at something are set: an `undefined` key would erase Mantine's own `aria-labelledby`.
 - **Focus**: `withAutoFocus` (PopoverContent) focuses the enclosing `[role="dialog"]` on each step; `returnFocus` (OnboardingTour) gives it back to the element captured in the `started` effect — not when the tour becomes active, by then the first popover may hold the focus.
+- **Focus trap**: `useStepFocusTrap` handles Tab on `window`: the dialog (`[data-onboarding-tour-dialog=<baseId>]`) then the target's tabbables, in a cycle; it stands aside while the focus is inside another `[aria-modal="true"]`.
+- **Beacon mode**: `started` shows the beacons and no step; a beacon opens its step with `setCurrentStepIndex`; Escape, an overlay click and the popover's Close (`nextStep`) call `closeStep` (no tour callbacks); `skipTour`/`endTour` end the beacon tour. Completion counts the beacons actually placed (`placedBeacons()`), not the steps. `OnboardingTour.Target` clones `data-onboarding-tour-id` onto its child in this mode so a beacon can find it.
 - **Centered steps**: a step whose id matches neither a wrapped child (`selectedStepMatched`, set while `wrapChildren` walks) nor a registered `OnboardingTour.Target` (`registerTarget` in context) renders its PopoverContent in a portalled `Paper` (`centered` selector).
 
 ## Invariant: `wrapChildren` always returns the same shape
