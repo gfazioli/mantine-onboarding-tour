@@ -44,13 +44,13 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
   useEffect(() => registerTarget?.(id), [registerTarget, id]);
 
   useEffect(() => {
-    if (ctx && ctx.selectedStepId === id) {
+    if (ctx && ctx.wrappedStepId === id) {
       setFocused(true);
     } else {
       setFocused(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ctx?.selectedStepId, id]);
+  }, [ctx?.wrappedStepId, id]);
 
   if (!isElement(children)) {
     throw new Error(

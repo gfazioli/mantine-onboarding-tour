@@ -91,6 +91,16 @@ export function useCutoutRect(active: boolean, stepId: string | undefined): Cuto
     window.addEventListener('scroll', onUpdate, true);
     window.addEventListener('resize', onUpdate);
 
+    // A target can be marked long after the step changed: one that mounts late, or that
+    // scrolled into view slowly
+    const observer = new MutationObserver(onUpdate);
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-onboarding-tour-focus-reveal-focused'],
+    });
+
     // Measure immediately so the cutout is applied on the first frame
     onUpdate();
 
@@ -100,6 +110,7 @@ export function useCutoutRect(active: boolean, stepId: string | undefined): Cuto
       clearTimeout(stopPoll);
       window.removeEventListener('scroll', onUpdate, true);
       window.removeEventListener('resize', onUpdate);
+      observer.disconnect();
     };
   }, [active, stepId, measure]);
 

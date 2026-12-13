@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { OnboardingTourFocusRevealProps } from '../../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
+import type { OnboardingTourStepTarget } from '../use-step-target/use-step-target';
 
 export type OnboardingTourStep<T extends Record<string, unknown> = Record<string, unknown>> = {
   /** Unique id of the tour. Will be use for the data-onboarding-tour-id attribute */
@@ -27,6 +28,15 @@ export type OnboardingTourStep<T extends Record<string, unknown> = Record<string
 
   /** Border radius of the cutout highlight area for this step. Overrides tour-level `cutoutRadius`. */
   cutoutRadius?: number;
+
+  /** The element this step highlights, anywhere in the page: a CSS selector or a ref. Takes precedence over the `id` match. A selector that is not in the page yet is waited for (see `targetTimeout`) */
+  target?: OnboardingTourStepTarget;
+
+  /** Milliseconds to wait for this step's `target`. Overrides the tour-level `targetTimeout` */
+  targetTimeout?: number;
+
+  /** What this step does when its `target` never appears. Overrides the tour-level `targetFallback` */
+  targetFallback?: 'center' | 'skip';
 
   /** Called when this step opens, before its target is looked for: a good place to open a menu or load what the step shows */
   onStepOpen?: () => void;
