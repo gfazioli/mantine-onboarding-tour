@@ -1996,7 +1996,9 @@ describe('mode="beacon"', () => {
     Object.defineProperty(scroller, 'scrollTop', {
       configurable: true,
       get: () => 0,
-      set: (value: number) => writes.push(value),
+      set: (value: number) => {
+        writes.push(value);
+      },
     });
     try {
       renderBeacons({ focusRevealProps });

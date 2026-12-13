@@ -1,14 +1,12 @@
 import { Popover, PopoverDropdownProps } from '@mantine/core';
-import { assignRef, useInViewport } from '@mantine/hooks';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { assignRef, useInViewport, useIsomorphicEffect } from '@mantine/hooks';
+import React, { useEffect, useState } from 'react';
 import { useScrollIntoView } from '../hooks/use-scroll-into-view/use-scroll-into-view';
 import {
   OnboardingTourFocusRevealProps,
   useResolvedPopoverProps,
 } from '../OnboardingTourFocusReveal/OnboardingTourFocusReveal';
 import focusRevealClasses from '../OnboardingTourFocusReveal/OnboardingTourFocusReveal.module.css';
-
-const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
 
 /** Hands an element that is not ours to the Popover as its reference, through `Popover.Target`'s `refProp` */
 function ElementReference({
@@ -18,7 +16,7 @@ function ElementReference({
   element: HTMLElement;
   setReference?: React.Ref<HTMLElement>;
 }) {
-  useIsomorphicLayoutEffect(() => {
+  useIsomorphicEffect(() => {
     assignRef(setReference, element);
     return () => {
       assignRef(setReference, null);
@@ -94,7 +92,7 @@ export function OnboardingTourExternalTarget({
   }, [inViewport]);
 
   // Mark the element while the step is shown, and give it back as it was
-  useIsomorphicLayoutEffect(() => {
+  useIsomorphicEffect(() => {
     if (!revealed) {
       return undefined;
     }

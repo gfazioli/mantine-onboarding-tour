@@ -58,13 +58,12 @@ export function OnboardingTourTarget(props: OnboardingTourTargetProps) {
     );
   }
 
-  // A beacon looks its target up by id
-  const target =
-    ctx?.mode === 'beacon'
-      ? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-          'data-onboarding-tour-id': id,
-        })
-      : children;
+  // The tour finds a step's element by id: a beacon, a step transition
+  const target = ctx
+    ? React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
+        'data-onboarding-tour-id': id,
+      })
+    : children;
 
   if (!focused || !ctx) {
     return target;

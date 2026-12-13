@@ -80,11 +80,17 @@ export function useStepTarget(
 
     update();
 
-    const observer = new MutationObserver(update);
+    // One look per frame, however busy the page
+    let frame = 0;
+    const observer = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    });
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
   }, [target, stepKey, timeout]);
