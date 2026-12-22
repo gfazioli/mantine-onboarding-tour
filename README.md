@@ -34,7 +34,7 @@ A step can also point at any element in the page by CSS selector or ref, waiting
 
 > [!note]
 >
-> → [Demo and Documentation](https://gfazioli.github.io/mantine-onboarding-tour/) → [Youtube Video](https://www.youtube.com/playlist?list=PL85tTROKkZrWyqCcmNCdWajpx05-cTal4) → [More Mantine Components](https://mantine-extensions.vercel.app/)
+> → [Demo and Documentation](https://gfazioli.github.io/mantine-onboarding-tour/) → [More Mantine Components](https://mantine-extensions.vercel.app/)
 > 
 > → [Full page Demo](https://gfazioli.github.io/mantine-onboarding-tour/demo)
 
