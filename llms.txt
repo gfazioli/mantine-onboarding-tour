@@ -1,0 +1,3069 @@
+# @gfazioli/mantine-onboarding-tour
+
+> A Mantine component enables you to create a onboarding-tour effect using overlays, popovers, and onboarding tours, which enhances element visibility and interactivity.
+
+- Version: 4.2.1
+- Install: `npm install @gfazioli/mantine-onboarding-tour`
+- Import: `import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';`
+- Styles, required once at the root of the application, after `@mantine/core/styles.css`: `import '@gfazioli/mantine-onboarding-tour/styles.css';`
+- Requires: @mantine/core >=9.0.0, @mantine/hooks >=9.0.0, react ^18.x || ^19.x, react-dom ^18.x || ^19.x
+- Documentation: https://gfazioli.github.io/mantine-onboarding-tour/
+- Source: https://github.com/gfazioli/mantine-onboarding-tour
+
+> **Upgrading from an older major version?** See the [Upgrade guide](https://gfazioli.github.io/mantine-onboarding-tour/?t=migrations) for breaking changes and step-by-step migration instructions.
+
+## Installation
+
+```bash
+npm install @gfazioli/mantine-onboarding-tour
+```
+
+After installation import package styles at the root of your application:
+
+```tsx
+import '@gfazioli/mantine-onboarding-tour/styles.css';
+```
+
+You can import styles within a layer `@layer mantine-onboarding-tour` by importing `@gfazioli/mantine-onboarding-tour/styles.layer.css` file.
+
+```tsx
+import '@gfazioli/mantine-onboarding-tour/styles.layer.css';
+```
+
+## Comparison with Mantine core Tour
+
+Since version 9.7, Mantine core ships a first-party [Tour](https://mantine.dev/core/tour/) component. The basics overlap — a spotlight overlay around each target, a step tooltip with Skip / Back / Next, keyboard navigation and focus management — but the two make different trade-offs.
+
+| Capability | OnboardingTour | Core Tour |
+| --- | --- | --- |
+| **Typed step data and render functions**: OnboardingTourStep<T> carries your own typed fields, and header, title, content and footer can be functions of the tour controller | Yes | No |
+| **Focus effects on the target**: 11 focusedMode effects — pulse, glow in four colors, border, shake, rotate, scale, elastic, zoom — or none | Yes | No |
+| **Backdrop blur**: overlayProps.blur (2px by default) besides color and opacity — core sets overlayColor | Yes | No |
+| **Built-in stepper**: Clickable step dots under the content (withStepper), or your own via stepper — core shows a text counter | Yes | No |
+| **Responsive popover placement**: position, offset, width and arrowSize accept breakpoint maps, e.g. bottom on mobile and left from sm | Yes | No |
+| **Loop mode**: loop wraps from the last step to the first and back | Yes | No |
+| **Completion and skip told apart**: onOnboardingTourComplete and onOnboardingTourSkip, plus onOnboardingTourEnd for both — core reports onClose either way | Yes | No |
+| **Standalone highlight**: OnboardingTour.FocusReveal and FocusReveal.Group highlight and reveal elements outside a tour | Yes | No |
+| **Steps without a target**: Both show them in the middle of the screen, for a welcome or a closing step | Yes | Yes |
+| **Keyboard navigation**: Both: ← / → between steps, mirrored in right-to-left layouts | Yes | Yes |
+| **Close on Escape or overlay click**: Both: closeOnEscape (on by default) and closeOnOverlayClick (off by default) — OnboardingTour leaves Escape to a menu or a combobox open inside the step | Yes | Yes |
+| **Accessible step dialog**: Both: a dialog named by the step title, focus moved in and given back at the end, step counter announced, Tab kept inside the step — OnboardingTour includes the highlighted element in the cycle (trapFocus) | Yes | Yes |
+| **Interactive target**: OnboardingTour leaves the highlighted element clickable (disableTargetInteraction blocks it) — core blocks it unless withOverlayInteraction | Yes | Yes |
+| **Scroll the target into view**: OnboardingTour: eased scrolling inside any container (scrollableRef) that stops when the user scrolls — core: scrollIntoView when the target is not visible, or your scrollToHandler | Yes | Yes |
+| **Spotlight padding and radius per step**: cutoutPadding / cutoutRadius here, spotlightPadding / spotlightRadius in core | Yes | Yes |
+| **Target by selector or ref**: Both point a step at a CSS selector or a ref anywhere in the page and wait for one that mounts later — OnboardingTour gives up after targetTimeout and shows the step centered or skips it (targetFallback); it also matches data-onboarding-tour-id on its children and OnboardingTour.Target | Yes | Yes |
+| **Beacon mode**: Both: mode="beacon" puts a pulsing beacon on every target, opened in any order — OnboardingTour also places each beacon (beaconPosition, beaconOffset), can hide the visited ones and reports when all were opened | Yes | Yes |
+| **Controlled current step**: Both: step, defaultStep and onStepChange | Yes | Yes |
+| **Per-step open and close callbacks**: Both: onStepOpen / onStepClose on the tour and on each step | Yes | Yes |
+| **Animated move between steps**: Both: the spotlight and the popover glide to the next target on the same curve (stepTransitionDuration) — 300ms by default in core, opt-in in OnboardingTour, which always jumps with prefers-reduced-motion | Yes | Yes |
+
+**When to use which.** Since version 4.2, `OnboardingTour` does what the core `Tour` does: targets by selector or ref, beacons, a controlled step, per-step callbacks, the animated move and the focus trap. Reach for the core `Tour` when its defaults fit and you want no extra package. Reach for `OnboardingTour` when the tour is part of the design — focus effects, a blurred backdrop, a stepper, popovers and beacons that move with the breakpoint — when steps carry their own typed data, when it loops, when you need to know whether the user finished or skipped, or when you want to highlight elements without a tour at all.
+
+## Example
+
+Here is a full page example of an Onboarding Tour.
+
+[Open Onboarding Tour example page](https://gfazioli.github.io/mantine-onboarding-tour/demo)
+
+## Usage
+
+The `OnboardingTour` component allows to create onboarding experiences for your users.
+
+```tsx
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Code, Divider, Group, Image, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+function Demo() {
+const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'welcome',
+      title: 'Welcome to the Onboarding Tour Component',
+      content:
+        'This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users.',
+    },
+    {
+      id: 'subtitle',
+      title: 'Subtitle',
+      content: (
+        <Text>
+          You can select any component by using the <Code>data-onboarding-tour-id</Code> attribute
+        </Text>
+      ),
+    },
+    {
+      id: 'button-see-all',
+      title: 'New Features',
+      content: 'Now you can click on the button "See all" to display all the testimonials',
+    },
+    {
+      id: 'testimonial-2',
+      title: 'New Testimonial Layout',
+      content: 'We have improved the Testimonial layout',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={400}
+      header={(tourController: OnboardingTourController) => (
+        <Image
+          mah={150}
+          radius="md"
+          src={`https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-${(tourController.currentStepIndex ?? 0) + 1}.png`}
+        />
+      )}
+
+    >
+      <Stack justify="center" align="center">
+        <Title data-onboarding-tour-id="welcome" order={4}>
+          A simple example of the Onboarding Tour component
+        </Title>
+        <Text data-onboarding-tour-id="subtitle">👉 New amazing Mantine extension component</Text>
+
+        <Center>
+          <Button data-onboarding-tour-id="button-see-all">
+            See all testimonials
+          </Button>
+        </Center>
+
+        <Group justify="center">
+          <Testimonials testimonial={0} />
+          <Testimonials data-onboarding-tour-id="testimonial-2" testimonial={1} />
+        </Group>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## Video tutorial
+
+[Add a first-run tour to your app](https://www.youtube.com/watch?v=qjm3s25DSXw): Install OnboardingTour, describe a tour as a list of steps, light up your elements one at a time, restart the tour, and show a step counter with keyboard navigation.
+
+## OnboardingTourStep
+
+The `OnboardingTourStep` interface defines the structure of each step in the tour.
+
+```tsx
+export type OnboardingTourStep<
+  T extends Record<string, unknown> = Record<string, unknown>,
+> = {
+  /** Unique id of the tour. Will be use for the data-onboarding-tour-id attribute */
+  id: string;
+
+  /** Header of the tour. You can also pass a React component here */
+  header?:
+    | React.ReactNode
+    | ((
+        tourController: OnboardingTourController<T>
+      ) => React.ReactNode);
+
+  /** Title of the tour. You can also pass a React component here */
+  title?:
+    | React.ReactNode
+    | ((
+        tourController: OnboardingTourController<T>
+      ) => React.ReactNode);
+
+  /** Custom Content of the tour. You can also pass a React component here */
+  content?:
+    | React.ReactNode
+    | ((
+        tourController: OnboardingTourController<T>
+      ) => React.ReactNode);
+
+  /** Footer of the tour. You can also pass a React component here */
+  footer?:
+    | React.ReactNode
+    | ((
+        tourController: OnboardingTourController<T>
+      ) => React.ReactNode);
+
+  /** Props passed to FocusReveal */
+  focusRevealProps?:
+    | OnboardingTourFocusRevealProps
+    | ((
+        tourController: OnboardingTourController<T>
+      ) => OnboardingTourFocusRevealProps);
+
+  /** Padding around the cutout highlight area for this step (px). Overrides tour-level cutoutPadding. */
+  cutoutPadding?: number;
+
+  /** Border radius of the cutout highlight area for this step (px). Overrides tour-level cutoutRadius. */
+  cutoutRadius?: number;
+
+  /** The step's element by CSS selector or ref, anywhere in the page. Takes precedence over a child with this id */
+  target?: string | React.RefObject<HTMLElement | null>;
+
+  /** Milliseconds to wait for target. Overrides the tour-level targetTimeout */
+  targetTimeout?: number;
+
+  /** What a step whose target never shows up does. Overrides the tour-level targetFallback */
+  targetFallback?: 'center' | 'skip';
+
+  /** Called when this step opens */
+  onStepOpen?: () => void;
+
+  /** Called when this step closes: the tour moved on or ended */
+  onStepClose?: () => void;
+
+  /** In mode="beacon", whether this step gets a beacon (default true) */
+  withBeacon?: boolean;
+
+  /** In mode="beacon", where this step's beacon sits. Overrides the tour-level beaconPosition */
+  beaconPosition?: ResponsiveProp<OnboardingTourBeaconPosition>;
+
+  /** In mode="beacon", how far this step's beacon moves toward the target's centre (px) */
+  beaconOffset?: ResponsiveProp<number>;
+} & T;
+```
+
+The type is generic: custom properties are type-safe via the `T` parameter (e.g., `OnboardingTourStep<{ price: number }>`). See the [Custom entry](https://gfazioli.github.io/mantine-onboarding-tour/#custom-entry) section for an example.
+
+Both `header`, `title`, `content`, and `footer` can be a string, a React component, or a function that receives `tourController` and returns a React component.
+You can use the `OnboardingTourController` to access the current step and its properties, such as `currentStep.id`, `currentStep.title`, and so on.
+
+You may also set up the `focusRevealProps` to customize the `OnboardingTour.FocusReveal` component for each step. This allows you to control the focus and reveal behavior of the tour step.
+In this case, `focusRevealProps` can be either an object of type `OnboardingTourFocusRevealProps` or a function that receives `tourController` and returns an object of type `OnboardingTourFocusRevealProps`.
+
+```tsx
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step 1 Title',
+      content: 'Content for step 1',
+      focusRevealProps: {
+        popoverProps: {
+          position: 'top',
+        },
+      },
+    },
+    {
+      id: 'step-2',
+      title: 'Step 2 Title',
+      content: 'Content for step 2',
+      focusRevealProps: (tourController: OnboardingTourController) => {
+        return {
+          overlayProps: {
+            color: '#f00',
+          },
+          popoverProps: {
+            position: 'bottom',
+          },
+        };
+      },
+    },
+    {
+      id: 'step-3',
+      title: 'Step 3 Title',
+      content: 'Content for step 3',
+      focusRevealProps: {
+        popoverProps: {
+          position: 'top',
+          shadow: '0 0 16px 8px rgba(0, 0, 255, 1)',
+        },
+      },
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Title
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Description
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Content
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## OnboardingTourController
+
+The `OnboardingTourController` interface provides the current state of the tour. It also provides a series of actions to interact with the tour, such as the action to go to the next step `nextStep()` or to end the tour `endTour()`.
+
+```tsx
+export type OnboardingTourController = Readonly<{
+  /** List of tour steps */
+  tour: OnboardingTourStep[];
+
+  /** Current step */
+  currentStep: OnboardingTourStep | undefined;
+
+  /** Current step index of the tour. Zero-based index */
+  currentStepIndex: number | undefined;
+
+  /** ID of the selected tour */
+  selectedStepId: string | undefined;
+
+  /** Set the current index */
+  setCurrentStepIndex: (index: number) => void;
+
+  /** Start the tour */
+  startTour: () => void;
+
+  /** End the tour programmatically */
+  endTour: () => void;
+
+  /** Skip the tour (user dismissed) */
+  skipTour: () => void;
+
+  /** Go to the next tour */
+  nextStep: () => void;
+
+  /** Go to the previous tour */
+  prevStep: () => void;
+
+  /** Options of the tour */
+  options: OnboardingTourOptions;
+}>;
+```
+
+## Tour Lifecycle Callbacks
+
+The `OnboardingTour` component provides callbacks to distinguish between different tour endings:
+
+| Callback | When it fires |
+| --- | --- |
+| `onOnboardingTourStart` | The tour starts |
+| `onOnboardingTourChange` | The active step changes |
+| `onStepOpen` | A step opens, with its index; a step's own `onStepOpen` fires too |
+| `onStepClose` | A step closes, because the tour moved on or ended, with its index; before the next one opens |
+| `onOnboardingTourComplete` | The user finishes the last step (clicks "End") |
+| `onOnboardingTourSkip` | The user clicks the "Skip" button |
+| `onOnboardingTourEnd` | Always fires when the tour ends, whether completed or skipped |
+
+Use `onOnboardingTourEnd` if you don't need to distinguish between completion and skip. Use `onOnboardingTourComplete` and `onOnboardingTourSkip` when you need different behavior (e.g., saving progress, showing a different message).
+
+```tsx
+<OnboardingTour
+  tour={onboardingSteps}
+  started={started}
+  onOnboardingTourComplete={() => {
+    // User finished all steps
+    markTourAsCompleted();
+  }}
+  onOnboardingTourSkip={() => {
+    // User dismissed the tour early
+    markTourAsSkipped();
+  }}
+  onOnboardingTourEnd={() => {
+    // Always called — close the tour UI
+    close();
+  }}
+>
+  {/* Your content */}
+</OnboardingTour>
+```
+
+### Step callbacks
+
+`onStepOpen` and `onStepClose` report every step as it opens and closes, on the tour (with the step index) and on each step. Each step closes exactly once, before the next one opens, and the last one closes when the tour ends, however it ends: before `onOnboardingTourSkip`, `onOnboardingTourComplete` and `onOnboardingTourEnd`, and also when the tour unmounts with a step open.
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Group, Paper, Stack, ThemeIcon } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconCloud, IconFolder, IconStar } from '@tabler/icons-react';
+import { useState } from 'react';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+  const [log, setLog] = useState<string[]>([]);
+  const write = (line: string) => setLog((lines) => [...lines.slice(-5), line]);
+
+  const steps: OnboardingTourStep[] = [
+    { id: 'files', title: 'Files', content: 'Every step reports when it opens and closes.' },
+    {
+      id: 'starred',
+      title: 'Starred',
+      content: 'This step has its own callbacks too.',
+      onStepOpen: () => write('step "starred" says hello'),
+      onStepClose: () => write('step "starred" says goodbye'),
+    },
+    { id: 'cloud', title: 'Cloud', content: 'Close the tour: the last step closes as well.' },
+  ];
+
+  return (
+    <Stack>
+      <OnboardingTour
+        tour={steps}
+        started={started}
+        onOnboardingTourEnd={close}
+        onStepOpen={(index) => write(`onStepOpen(${index})`)}
+        onStepClose={(index) => write(`onStepClose(${index})`)}
+      >
+        <Group>
+          <Button onClick={open}>Start the tour</Button>
+          <ThemeIcon data-onboarding-tour-id="files" variant="light" size="xl">
+            <IconFolder />
+          </ThemeIcon>
+          <ThemeIcon data-onboarding-tour-id="starred" variant="light" size="xl" color="yellow">
+            <IconStar />
+          </ThemeIcon>
+          <ThemeIcon data-onboarding-tour-id="cloud" variant="light" size="xl" color="cyan">
+            <IconCloud />
+          </ThemeIcon>
+        </Group>
+      </OnboardingTour>
+      <Paper withBorder p="xs" mih={150}>
+        <Code block>{log.join('\n') || 'Start the tour to see the callbacks'}</Code>
+      </Paper>
+    </Stack>
+  );
+}
+```
+
+## Keyboard navigation
+
+The tour can be driven from the keyboard. The arrow keys are left to the highlighted element and to any field that uses them itself (inputs, sliders, tabs, menus…), and a key pressed with a modifier is ignored.
+
+| Key | Action | Prop |
+| --- | --- | --- |
+| `→` | Next step, completes the tour on the last step | `withKeyboardNavigation` (default `true`) |
+| `←` | Previous step, never ends the tour from the first step | `withKeyboardNavigation` (default `true`) |
+| `Escape` | Skips the tour, like the Skip button. A menu or a combobox open inside the step closes first | `closeOnEscape` (default `true`) |
+| `Tab` / `Shift+Tab` | Cycles through the step popover and the highlighted element, never behind the overlay | `trapFocus` (default `true`) |
+
+In a right-to-left layout the arrows are mirrored. Set `closeOnOverlayClick` to skip the tour with a click on the overlay around the highlighted element.
+
+## Step counter
+
+Set `withStepCounter` to show the position in the tour between the Skip and the navigation buttons. Use `stepCounterLabel` to translate it: it receives the current step (starting from 1) and the number of steps.
+
+```tsx
+<OnboardingTour
+  tour={onboardingSteps}
+  started={started}
+  withStepCounter
+  stepCounterLabel={(current, total) => `Passo ${current} di ${total}`}
+/>
+```
+
+## Steps without a target
+
+A step whose `id` matches no element, neither a child with `data-onboarding-tour-id` nor an `OnboardingTour.Target`, is shown in the middle of the screen, over the overlay. Use it for a welcome or a closing step.
+
+```tsx
+import {
+  OnboardingTour,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Stack, Text, ThemeIcon } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconBell, IconSettings } from '@tabler/icons-react';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      // No element has this id: the step is shown in the middle of the screen
+      id: 'welcome',
+      title: 'Welcome aboard 👋',
+      content: 'No element has this id, so the step is shown in the middle of the screen.',
+    },
+    {
+      id: 'settings',
+      title: 'Settings',
+      content: 'Use the arrow keys to move between the steps, or Escape to leave the tour.',
+    },
+    {
+      id: 'notifications',
+      title: 'Notifications',
+      content: 'Every step popover is a dialog named by its title.',
+    },
+    {
+      id: 'done',
+      title: 'You are all set',
+      content: 'A centered step works well to close the tour, too.',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      withStepCounter
+      withStepper={false}
+      maw={320}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          Start the Tour
+        </Button>
+
+        <Group justify="center" gap="xl">
+          <ThemeIcon
+            data-onboarding-tour-id="settings"
+            variant="light"
+            radius="xl"
+            size="xl"
+          >
+            <IconSettings size={24} />
+          </ThemeIcon>
+
+          <ThemeIcon
+            data-onboarding-tour-id="notifications"
+            variant="light"
+            size="xl"
+          >
+            <IconBell size={24} />
+          </ThemeIcon>
+        </Group>
+
+        <Text size="sm" c="dimmed" ta="center" maw={320}>
+          The first and the last step have no element on the page.
+        </Text>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## Controlled step
+
+The current step can live in your own state: pass `step` and `onStepChange`, and the tour asks you before it moves (the Next and Back buttons, the arrows, the stepper). Keep the index when the tour ends and the next start resumes from it. `defaultStep` sets where an uncontrolled tour starts and starts again.
+
+```tsx
+const [step, setStep] = useState(0);
+
+<OnboardingTour tour={steps} started={started} step={step} onStepChange={setStep}>
+  {/* Your content */}
+</OnboardingTour>
+```
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Group, Stack, Text } from '@mantine/core';
+import { useState } from 'react';
+
+const steps: OnboardingTourStep[] = [
+  { id: 'inbox', title: 'Inbox', content: 'Skip the tour here and resume it later.' },
+  { id: 'drafts', title: 'Drafts', content: 'The step lives in your own state.' },
+  { id: 'sent', title: 'Sent', content: 'Store it anywhere: a server, localStorage, the URL.' },
+];
+
+function Demo() {
+  const [started, setStarted] = useState(false);
+  const [step, setStep] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  return (
+    <Stack align="flex-start">
+      <OnboardingTour
+        tour={steps}
+        started={started}
+        step={step}
+        onStepChange={setStep}
+        onOnboardingTourEnd={() => setStarted(false)}
+        onOnboardingTourComplete={() => {
+          setFinished(true);
+          setStep(0);
+        }}
+      >
+        <Group>
+          <Badge data-onboarding-tour-id="inbox" size="lg" variant="light">
+            Inbox
+          </Badge>
+          <Badge data-onboarding-tour-id="drafts" size="lg" variant="light" color="orange">
+            Drafts
+          </Badge>
+          <Badge data-onboarding-tour-id="sent" size="lg" variant="light" color="teal">
+            Sent
+          </Badge>
+        </Group>
+      </OnboardingTour>
+
+      <Group>
+        <Button
+          onClick={() => {
+            setFinished(false);
+            setStarted(true);
+          }}
+        >
+          {step > 0 ? `Resume at step ${step + 1}` : 'Start the tour'}
+        </Button>
+        <Button
+          variant="default"
+          disabled={started}
+          onClick={() => {
+            setFinished(false);
+            setStep(steps.length - 1);
+            setStarted(true);
+          }}
+        >
+          Start at the last step
+        </Button>
+      </Group>
+      <Text size="sm" c="dimmed">
+        {finished ? 'Tour completed.' : `Current step (your state): ${step + 1}`}
+      </Text>
+    </Stack>
+  );
+}
+```
+
+## Target by selector or ref
+
+A step can point at any element in the page, not only at the tour's children: give it a `target`, a CSS selector or a React ref. An element that mounts later (a drawer, a lazy panel, a route change), or that starts to match later (`#panel[data-state="open"]`), is waited for up to `targetTimeout` milliseconds (2000 by default); if it never shows up, the step is shown in the middle of the screen, or skipped with `targetFallback="skip"`. Both can be set on the tour and on each step.
+
+```tsx
+const steps: OnboardingTourStep[] = [
+  { id: 'billing', title: 'Billing', target: '#billing-card' },
+  { id: 'plan', title: 'Plan', target: planRef },
+  { id: 'report', title: 'Report', target: '#report', targetTimeout: 5000, targetFallback: 'skip' },
+];
+```
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Paper, Stack, Text } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { useRef, useState } from 'react';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+  const [showReport, setShowReport] = useState(false);
+  const planRef = useRef<HTMLDivElement>(null);
+  // The report mounts 800 ms after its step opens, unless the step closes first
+  const reportTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const steps: OnboardingTourStep[] = [
+    {
+      id: 'billing',
+      title: 'By selector',
+      content: 'This card is not a child of the tour: the step points at it by CSS selector.',
+      target: '#target-demo-billing',
+    },
+    {
+      id: 'plan',
+      title: 'By ref',
+      content: 'And this one through a React ref.',
+      target: planRef,
+    },
+    {
+      id: 'report',
+      title: 'Mounted later',
+      content: 'The report renders a moment after the step opens: the tour waits for it.',
+      target: '#target-demo-report',
+      onStepOpen: () => {
+        reportTimer.current = setTimeout(() => setShowReport(true), 800);
+      },
+      onStepClose: () => clearTimeout(reportTimer.current),
+    },
+  ];
+
+  return (
+    <Stack>
+      <OnboardingTour
+        tour={steps}
+        started={started}
+        onOnboardingTourEnd={() => {
+          close();
+          setShowReport(false);
+        }}
+        withStepper={false}
+      >
+        <Button onClick={open} w="fit-content">
+          Start the tour
+        </Button>
+      </OnboardingTour>
+
+      {/* Outside the OnboardingTour children */}
+      <Group grow align="stretch">
+        <Paper id="target-demo-billing" withBorder p="md">
+          <Text fw={600}>Billing</Text>
+          <Text size="sm" c="dimmed">Visa ending in 4242</Text>
+        </Paper>
+        <Paper ref={planRef} withBorder p="md">
+          <Text fw={600}>Plan</Text>
+          <Text size="sm" c="dimmed">Pro, billed yearly</Text>
+        </Paper>
+        {showReport ? (
+          <Paper id="target-demo-report" withBorder p="md">
+            <Text fw={600}>Report</Text>
+            <Text size="sm" c="dimmed">Ready</Text>
+          </Paper>
+        ) : (
+          <Paper withBorder p="md" style={{ borderStyle: 'dashed' }}>
+            <Text size="sm" c="dimmed">The report is not here yet</Text>
+          </Paper>
+        )}
+      </Group>
+    </Stack>
+  );
+}
+```
+
+## Step transition
+
+Set `stepTransitionDuration` (milliseconds) and the cutout and the popover glide from one step to the next instead of jumping, on the same curve as the core `Tour`. A far target is scrolled into view while the glide runs; into a step without a target the hole closes on its own centre, and opens again on the next target. It is `0` by default, and always `0` for users who ask for reduced motion.
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Paper, SimpleGrid, Slider, Stack, Text } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { useState } from 'react';
+
+const steps: OnboardingTourStep[] = [
+  { id: 'revenue', title: 'Revenue', content: 'The cutout and the popover glide to the next step.' },
+  { id: 'orders', title: 'Orders', content: 'Same curve as Mantine core Tour.' },
+  { id: 'summary', title: 'Halfway', content: 'A step with no target: the hole closes on its centre.' },
+  { id: 'customers', title: 'Customers', content: 'And opens again on the next target.' },
+];
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+  const [duration, setDuration] = useState(300);
+
+  return (
+    <OnboardingTour
+      tour={steps}
+      started={started}
+      onOnboardingTourEnd={close}
+      stepTransitionDuration={duration}
+      withStepper={false}
+      withStepCounter
+    >
+      <Stack>
+        <Group justify="space-between">
+          <Button onClick={open}>Start the tour</Button>
+          <Stack gap={4} w={220}>
+            <Text size="xs" c="dimmed">
+              stepTransitionDuration: {duration}ms
+            </Text>
+            <Slider min={0} max={1000} step={50} value={duration} onChange={setDuration} />
+          </Stack>
+        </Group>
+        <SimpleGrid cols={3}>
+          <Paper data-onboarding-tour-id="revenue" withBorder p="md">
+            <Text size="xs" c="dimmed">Revenue</Text>
+            <Text fw={700}>$48,210</Text>
+          </Paper>
+          <div />
+          <Paper data-onboarding-tour-id="orders" withBorder p="md">
+            <Text size="xs" c="dimmed">Orders</Text>
+            <Text fw={700}>1,284</Text>
+          </Paper>
+        </SimpleGrid>
+        <Paper data-onboarding-tour-id="customers" withBorder p="md" w="50%">
+          <Text size="xs" c="dimmed">Customers</Text>
+          <Text fw={700}>312 new this month</Text>
+        </Paper>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## Beacon mode
+
+With `mode="beacon"` the tour does not run its steps in order: it puts a pulsing beacon on every step's target and opens a step when its beacon is clicked. The page stays usable while the beacons show, and its elements stay as they are: a step opens on its element where it is, like a step with a `target`, so nothing is wrapped or remounted (a Target's own `focusRevealProps` do not apply here; the tour's and the step's do). The overlay comes with an open step, and opening it does not scroll the page (a beacon only shows on a target in view, the view of a scrollable container included, and follows its target as the page moves; `focusRevealProps={{ withReveal: true }}` brings the scroll back). A beacon also shows on an `OnboardingTour.Target` inside a portal (a Modal, an Affix). A beacon on a selector `target` appears when an element that matches is added to the page; unlike a guided step, it does not watch attribute changes, which would re-measure every beacon on each frame of an animation. Closing the step (its Close button, `Escape`, a click on the overlay with `closeOnOverlayClick`) brings the beacons back, and the opened one turns into a ring: visited.
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { ActionIcon, Avatar, Button, Group, Stack, Switch, TextInput } from '@mantine/core';
+import { IconBell, IconSearch } from '@tabler/icons-react';
+import { useState } from 'react';
+
+const steps: OnboardingTourStep[] = [
+  { id: 'search', title: 'Search', content: 'Find any page, setting or person from here.' },
+  { id: 'notifications', title: 'Notifications', content: 'Mentions and replies land here.' },
+  { id: 'profile', title: 'Your profile', content: 'Settings, theme and sign out.' },
+];
+
+function Demo() {
+  const [started, setStarted] = useState(false);
+  const [hideVisited, setHideVisited] = useState(false);
+
+  return (
+    <Stack align="center" gap="xl" py="xl">
+      <OnboardingTour
+        tour={steps}
+        started={started}
+        mode="beacon"
+        hideVisitedBeacons={hideVisited}
+        onOnboardingTourEnd={() => setStarted(false)}
+      >
+        <Group>
+          <TextInput
+            data-onboarding-tour-id="search"
+            placeholder="Search"
+            leftSection={<IconSearch size={16} />}
+            w={220}
+          />
+          <ActionIcon
+            data-onboarding-tour-id="notifications"
+            variant="default"
+            size="lg"
+            aria-label="Notifications"
+          >
+            <IconBell size={18} />
+          </ActionIcon>
+          <Avatar data-onboarding-tour-id="profile" radius="xl" color="violet">
+            GF
+          </Avatar>
+        </Group>
+      </OnboardingTour>
+
+      <Group>
+        <Button variant="light" onClick={() => setStarted((value) => !value)}>
+          {started ? 'Hide the beacons' : 'Show the beacons'}
+        </Button>
+        <Switch
+          label="Hide visited beacons"
+          checked={hideVisited}
+          onChange={(event) => setHideVisited(event.currentTarget.checked)}
+        />
+      </Group>
+    </Stack>
+  );
+}
+```
+
+A beacon step shows its content and one Close button; every popover prop (`withPrevButton`, `withSkipButton`, `endStepNavigation`…) still applies. The beacons sit on the target's border like an `Indicator`:
+
+| Prop | Description |
+| --- | --- |
+| `beaconPosition` | Where a beacon sits: `top-end` (default), `top-start`, `top-center`, `middle-start`, `middle-end`, `bottom-start`, `bottom-center`, `bottom-end`. Responsive, and per step |
+| `beaconOffset` | Pixels toward the target's centre, negative to move out. Responsive, and per step. On a rounded corner the beacon already sits on the arc, and outside a target smaller than 24px |
+| `beaconColor` | A theme color or any CSS color; the primary color by default |
+| `hideVisitedBeacons` | A beacon goes away once its step was opened; the tour ends when none is left |
+| `beaconLabel` | The accessible name of each beacon, a function of the step, its index and whether it was visited |
+| `onBeaconOpen` | Called with the index of the step whose beacon was clicked |
+
+`onOnboardingTourComplete` fires once every beacon has been opened, when the last step closes; Skip, if you show it, and the controller's `endTour` end the beacon tour. A step without an element gets no beacon (`withBeacon: false` leaves one out on purpose) but stays reachable from the controller. The Styles API names are `beacon` and `beaconPulse`, with the `--onboarding-tour-beacon-size`, `--onboarding-tour-beacon-color` and `--onboarding-tour-beacon-z-index` variables; the pulse stops for users who ask for reduced motion.
+
+## Accessibility
+
+- Every step popover is a dialog named by the step title and described by the step content
+- When a step opens, the focus moves into its popover (`withAutoFocus`, default `true`), so a keyboard or screen reader user lands on it
+- While a step is open, `Tab` and `Shift+Tab` cycle through its popover and the highlighted element, never behind the overlay (`trapFocus`, default `true`); a modal opened from the step keeps its own trap
+- When the tour ends, the focus goes back to the element that had it when the tour started (`returnFocus`, default `true`)
+- In beacon mode each beacon is a button named after its step, and says when it was visited; a closed step gives the focus back to its beacon
+- With `withStepCounter`, each step change is announced (`aria-live="polite"`)
+
+## Define the onboarding tour
+
+You can define your onboarding tour by using the `OnboardingTourStep` array.
+
+```tsx
+const onboardingSteps: OnboardingTourStep[] = [
+  {
+    id: 'welcome',
+    // Simple string
+    title: 'Welcome to the Onboarding Tour Component',
+    // Component
+    content: <Text size="lg">Hello world!</Text>,
+  },
+  {
+    id: 'subtitle',
+    title: 'Another title',
+    content: (tourController: OnboardingTourController) => (
+      <Text size="lg">
+        Hello world! {tourController.currentStep.id}
+      </Text>
+    ),
+  },
+];
+```
+
+```tsx
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { LoginForm } from './LoginForm';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: (
+        <Title order={4} c="lime">
+          Title in a <Code>Title</Code> component
+        </Title>
+      ),
+      content: (
+        <Text c="red">
+          Description in a <Code>Text</Code> component with color red
+        </Text>
+      ),
+    },
+    {
+      id: 'step-2',
+      title: 'Simple Title String',
+      content: (tourController: OnboardingTourController) => (
+        <Text>
+          Description by using the function <Code>(tourController: OnboardingTourController)</Code> so we can get some more information such as the step: {tourController.currentStepIndex}
+        </Text>
+      ),
+    },
+    {
+      id: 'step-3',
+      content: <LoginForm />,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Title
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Description
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Content
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+You may also handle the `header`, `title`, `content`, and `footer` by using the `OnBoardingTour` component props. In this case the `OnboardingTourStep` will be ignored.
+
+```tsx
+import { OnboardingTour, OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Content of the Step 1',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Content of the Step 2',
+      myCustomInfo: <Badge>Free trial available</Badge>,
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Content of the Step 3',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title="The Title for all steps"
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+Anyway, the `OnboardingTourStep` are always available in the `OnboardingTourController` and you can use them to display any variant. Fo example,
+
+```tsx
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Code, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Content of the Step 1',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Content of the Step 2',
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Content of the Step 3',
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      focusRevealProps={{
+        popoverProps: {
+          position: 'top',
+        },
+      }}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title={(tourController: OnboardingTourController) => (
+        <Title c="blue" order={4}>
+          {tourController.currentStep?.title as string}
+        </Title>
+      )}
+      content={(tourController: OnboardingTourController) => (
+        <Text c="lime" size="lg">
+          {tourController.currentStep?.content as string}
+        </Text>
+      )}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Group>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Group>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## Custom entry
+
+You may use any custom entry in the `OnboardingTourStep` list to customize the tour. For example, here we're going to display some extra information in the footer, by using a custom property `price`:
+
+```tsx
+const onboardingSteps: OnboardingTourStep[] = [
+  {
+    id: 'step-2',
+    title: 'Step-2',
+    description: 'Description of the Step 2',
+    price: 12,
+  },
+];
+```
+
+Then we can use the `footer` prop to display the `price`:
+
+```tsx
+<OnboardingTour
+  footer={(onboardingTour: OnboardingTourController) => {
+    if (onboardingTour.currentStep?.price) {
+      return onboardingTour.currentStep?.price;
+    }
+    return null;
+  }}
+/>
+```
+
+```tsx
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Center, Code, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep<{ price?: number }>[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Description of the Step 1',
+      price: 12,
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Description of the Step 2',
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Description of the Step 3',
+      price: 32,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      footer={(onboardingTour: OnboardingTourController) => {
+        if (onboardingTour.currentStep?.price) {
+          return (
+            <Center>
+              <Group gap={4}>
+                <Text size="xs">Price:</Text>
+                <Badge color="orange">${onboardingTour.currentStep?.price}</Badge>
+              </Group>
+            </Center>
+          );
+        }
+        return (
+          <Group grow>
+            <Badge color="green">Included in all plans</Badge>
+          </Group>
+        );
+      }}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## Custom Popover Content
+
+You may use the controller to override the default behavior of the tour or to add custom logic to the tour. For example, you could replace the default Popover content with a custom one:
+
+`Demo.tsx`:
+
+```tsx
+import {
+  OnboardingTour,
+  type OnboardingTourFocusRevealProps,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+/** Your custom popover content */
+import { customPopoverContent } from './customPopoverContent';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Description of the Step 1',
+      image: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-1.png',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Description of the Step 2',
+      freeTrialBadge: (
+        <Center>
+          <Badge color="lime">Free trial available</Badge>
+        </Center>
+      ),
+      image: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-2.png',
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Description of the Step 3',
+      image: 'https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-3.png',
+    },
+  ];  
+
+  /** Since we are using the FocusReveal component, here we can interact and set all its props. */
+  const focusRevealProps: OnboardingTourFocusRevealProps = {
+    popoverProps: {
+      arrowSize: 20,
+      position: 'right',
+      styles: {
+        dropdown: {
+          padding: 0,
+        },
+      },
+    },
+  };
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title={() => null}
+      content={customPopoverContent}
+      withStepper={false}
+      withSkipButton={false}
+      withPrevButton={false}
+      withNextButton={false}
+      focusRevealProps={focusRevealProps}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1">Title</Button>
+          <Button data-onboarding-tour-id="step-2">Description</Button>
+          <Button data-onboarding-tour-id="step-3">Content</Button>
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+`customPopoverContent.tsx`:
+
+```tsx
+import type {
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import {
+  Anchor,
+  BackgroundImage,
+  Button,
+  Group,
+  Rating,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+
+/**
+ * You can use this function to customize the content of the popover.
+ * As you can see you have the maximum access to the controller.
+ */
+export const customPopoverContent = (controller: OnboardingTourController) => {
+  const { currentStepIndex, tour, nextStep, endTour } = controller;
+
+  if (currentStepIndex === undefined) {
+    return null;
+  }
+
+    const { title, content, image, freeTrialBadge } = controller.currentStep as OnboardingTourStep;
+
+    return (
+      <>
+        <BackgroundImage src={image} radius="8px 8px 0 0">
+          <Stack w={200} m={24} mb={24}>
+            <Title
+              c="black"
+              order={2}
+              style={{
+                textShadow: '1px 0 0 white, 0 1px 0 white, -1px 0 0 white, 0 -1px 0 white',
+              }}
+            >
+              {title as string}
+            </Title>
+          </Stack>
+        </BackgroundImage>
+
+        <Group justify="space-between" mx={16}>
+          <Rating
+            count={tour.length}
+            value={currentStepIndex + 1}
+            onChange={(value) => controller.setCurrentStepIndex(value - 1)}
+          />
+          <Anchor size="xs" onClick={endTour}>
+            Skip
+          </Anchor>
+        </Group>
+        <Stack mx={16}>
+          <Group justify="right"></Group>
+          <Text>{content as string}</Text>
+          <Button size="xs" onClick={nextStep}>
+            Next
+          </Button>
+        </Stack>
+        {freeTrialBadge}
+      </>
+    );
+};
+```
+
+## Custom Stepper
+
+The `stepper` prop allows you to customize the stepper of the tour. For example, you could use it to display a progress bar or a custom list of steps. Currently, the `OnboardingTour` component use the [Mantine Stepper](https://mantine.dev/core/stepper/) component. You can use the `stepperProps` and `stepperStepProps` props to customize the stepper. Of course, you can build your own using the `stepper` prop.
+
+```tsx
+import {
+  OnboardingTour,
+  type OnboardingTourController,
+  type OnboardingTourFocusRevealProps,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Center, Divider, Group, Rating, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const focusRevealProps: OnboardingTourFocusRevealProps = {
+    popoverProps: {
+      position: 'top',
+    },
+  };
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: 'Content of the Step 1',
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: 'Content of the Step 2',
+      freeTrialBadge: (
+        <Center>
+          <Badge color="lime">Free trial available</Badge>
+        </Center>
+      ),
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: 'Content of the Step 3',
+    },
+  ];
+
+  const customStepper = (tourController: OnboardingTourController) => (
+    <Center>
+      <Rating
+        count={tourController.tour.length}
+        value={(tourController.currentStepIndex ?? 0) + 1}
+        onChange={(value) => tourController.setCurrentStepIndex(value - 1)}
+      />
+    </Center>
+  );
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      focusRevealProps={focusRevealProps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      stepper={customStepper}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+
+        <Group>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <Button data-onboarding-tour-id="step-2" onClick={open}>
+            Step 2
+          </Button>
+          <Button data-onboarding-tour-id="step-3" onClick={open}>
+            Step 3
+          </Button>
+        </Group>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## OnboardingTour.Target
+
+You have to use the `OnboardingTour.Target` when your tour component are not visible as children of the `OnboardingTour` component.
+For example, here is an example of a tour component that is not a child of the `OnboardingTour` component.
+
+```tsx
+function AnotherComponent() {
+  return (
+    <Group>
+      {/* ❌ This won't work */}
+      <Button data-onboarding-tour-id="my-button">Click me</Button>
+      <Button>Cancel</Button>
+    </Group>
+  );
+}
+
+function Demo() {
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'welcome',
+      title: 'Welcome to the Onboarding Tour Component',
+      content:
+        'This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users.',
+    },
+    {
+      id: 'my-button',
+      title: 'The New Action Button',
+      content: 'This is the content for my button',
+    },
+  ];
+
+  return (
+    <OnboardingTour tour={onboardingSteps} started={true}>
+      <div>
+        <Title data-onboarding-tour-id="welcome">
+          Welcome to the Onboarding Tour Component
+        </Title>
+        <AnotherComponent />
+      </div>
+    </OnboardingTour>
+  );
+}
+```
+
+The above example won't work because we can't get the `data-onboarding-tour-id` attribute of the `AnotherComponent` component.
+In this case you have to use the `OnboardingTour.Target` component to make it work. In short, instead of using the `data-onboarding-tour-id` attribute of the component, you have to wrap your component with `OnboardingTour.Target`.
+
+```tsx
+function AnotherComponent() {
+  return (
+    <Group>
+      {/* ✅ This will work */}
+      <OnboardingTour.Target id="my-button">
+        <Button>Click me</Button>
+      </OnboardingTour.Target>
+      <Button>Cancel</Button>
+    </Group>
+  );
+}
+
+function Demo() {
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'welcome',
+      title: 'Welcome to the Onboarding Tour Component',
+      content:
+        'This is a demo of the Onboarding Tour component, which allows to create onboarding experiences for your users.',
+    },
+    {
+      id: 'my-button',
+      title: 'The New Action Button',
+      content: 'This is the content for my button',
+    },
+  ];
+
+  return (
+    <OnboardingTour tour={onboardingSteps} started={true}>
+      <div>
+        <Title data-onboarding-tour-id="welcome">
+          Welcome to the Onboarding Tour Component
+        </Title>
+        <AnotherComponent />
+      </div>
+    </OnboardingTour>
+  );
+}
+```
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Divider, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function AnotherComponent({ open }: { open: () => void }) {
+  return (
+    <>
+      <OnboardingTour.Target id="step-2">
+        <Button onClick={open}>Step 2</Button>
+      </OnboardingTour.Target>
+      <OnboardingTour.Target id="step-3">
+        <Button onClick={open}>Step 3</Button>
+      </OnboardingTour.Target>
+    </>
+  );
+}
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: <Badge color="lime">I'm a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title="The Title for all steps"
+      withSkipButton={false}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <AnotherComponent open={open} />
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+You may also set up the `focusRevealProps` to customize the `OnboardingTour.FocusReveal` component for each target. This allows you to control the focus and reveal behavior of the tour step.
+In this case, `focusRevealProps` can be either an object of type `OnboardingTourFocusRevealProps` or a function that receives `tourController` and returns an object of type `OnboardingTourFocusRevealProps`.
+
+```tsx
+import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Divider, Stack } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+
+function AnotherComponent({ open }: { open: () => void }) {
+  return (
+    <>
+      <OnboardingTour.Target
+        id="step-2"
+        focusRevealProps={{ popoverProps: { position: 'top-end' } }}
+      >
+        <Button onClick={open}>Step 2</Button>
+      </OnboardingTour.Target>
+      <OnboardingTour.Target
+        id="step-3"
+        focusRevealProps={{ popoverProps: { position: 'right-end' }, overlayProps: { blur: 16 } }}
+      >
+        <Button onClick={open}>Step 3</Button>
+      </OnboardingTour.Target>
+    </>
+  );
+}
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'step-1',
+      title: 'Step-1',
+      content: <Badge color="lime">I'm a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-2',
+      title: 'Step-2',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+    {
+      id: 'step-3',
+      title: 'Step-3',
+      content: <Badge color="yellow">I'm not a direct child of OnboardingTour</Badge>,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      title="The Title for all steps"
+      withSkipButton={false}
+      maw={400}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          👉 Click here to Start the Tour 👈
+        </Button>
+
+        <Divider my={32} />
+        <Stack w={200} gap={32}>
+          <Button data-onboarding-tour-id="step-1" onClick={open}>
+            Step 1
+          </Button>
+          <AnotherComponent open={open} />
+        </Stack>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## OnboardingTour.FocusReveal
+
+The `OnboardingTour.FocusReveal` component allows highlighting and making any component on your page more visible. The highlighting process can be controlled by three main properties:
+
+- `withOverlay`: displays a dark overlay across the entire page except for the highlighted component
+- `withReveal`: scrolls the page to make the component to be highlighted visible
+- `focusEffect`: applies a series of predefined effects when the component is highlighted
+
+Naturally, we have the `focused` prop that controls when the component should be highlighted.
+
+> **Note**: In all examples, we use the `onBlur` event to remove focus from the component for demonstration purposes. In a real-world scenario, you might also use the `focused` prop to control the focus state.
+
+```tsx
+import { OnboardingTour, type OnboardingTourFocusRevealProps} from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>A simple example of the Focus Reveal component</Title>
+      <Text>👉 Scroll up the page to remove the focus</Text>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={256} />
+
+      <Group justify="center">
+        <Testimonials testimonial={0} />
+        <OnboardingTour.FocusReveal focused={focused}  onBlur={close}>
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+    </Stack>
+  );
+}
+```
+
+## Uncontrolled Mode
+
+The `OnboardingTour.FocusReveal` component can also be used in an uncontrolled mode. In this mode, the component will automatically highlight the children.
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Simple (uncontrolled) Example</Title>
+
+      <Center>
+        <Text>
+          The <Code>defaultFocused</Code> props is set to <Code>true</Code>, card below is focused
+          by default
+        </Text>
+      </Center>
+
+      <Divider mb={600}
+        label={
+          <>
+            <Text fz={48}>👇</Text>
+            <Text>Scroll down</Text>
+          </>
+        }
+      />
+
+      <Center>
+        <OnboardingTour.FocusReveal defaultFocused={true} withReveal={false}>
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+
+      <Divider my={200} />
+    </Stack>
+  );
+}
+```
+
+## Disable target interaction
+
+When the target is focused, you can prevent mouse/keyboard interaction with the highlighted element by setting `disableTargetInteraction`. This is useful when you want users to read the popover content and navigate the tour without interacting with the underlying component.
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Switch, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { open, close }] = useDisclosure(false);
+  const [disableTargetInteraction, setDisableTargetInteraction] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Disable target interactions</Title>
+
+      <Center>
+        <Group>
+          <Button onClick={open}>Focus the component</Button>
+          <Switch
+            label="Disable target interactions"
+            checked={disableTargetInteraction}
+            onChange={() => setDisableTargetInteraction.toggle()}
+          />
+        </Group>
+      </Center>
+
+      <Divider my={100} />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          disableTargetInteraction={disableTargetInteraction}
+          withOverlay
+        >
+          <Stack align="center">
+            <Testimonials testimonial={1} withButton />
+            <Button>Click inside (will not fire when focused)</Button>
+            <Text size="sm" c="dimmed">
+              Interaction disabled while focused: pointer events are blocked.
+            </Text>
+          </Stack>
+        </OnboardingTour.FocusReveal>
+      </Group>
+
+      <Divider my={100} />
+    </Stack>
+  );
+}
+```
+
+## OnboardingTour.FocusReveal.Group
+
+If you want to highlight multiple components, you can use the `OnboardingTour.FocusReveal.Group` component. This component allows you to highlight multiple components at the same time.
+This also allows for controlling multiple `OnboardingTour.FocusReveal` components simultaneously, setting some common properties for all the components.
+
+```tsx
+export interface OnboardingTourFocusRevealGroupProps {
+  /** FocusReveal mode/effects when focused */
+  focusedMode?: OnboardingTourFocusRevealFocusedMode;
+
+  /** Indicator if element should be revealed. Default `false` */
+  withReveal?: boolean;
+
+  /** Will render overlay if set to `true` */
+  withOverlay?: boolean;
+
+  /** Props passed down to `Overlay` component */
+  overlayProps?: OverlayProps & ElementProps<'div'>;
+
+  /** Props passed down to the `Transition` component that used to animate the Overlay, use to configure duration and animation type, `{ duration: 150, transition: 'fade' }` by default */
+  transitionProps?: TransitionOverride;
+
+  /** Content */
+  children?: React.ReactNode;
+}
+```
+
+> **Note**: The `OnboardingTour.FocusReveal.Group` component does not have the `focused` prop. Instead, use the `focused` prop in the `OnboardingTour.FocusReveal` component. In addition, the `withReveal` prop is set to `false` by default. The `defaultFocused` prop is set to `true` by default.
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  return (
+    <>
+      <Stack justify="center" align="center">
+        <Title order={4}>Group Example</Title>
+
+        <Center>
+          <Text>
+            The <Code>defaultFocused</Code> props is set to <Code>true</Code>, card below is focused
+            by default
+          </Text>
+        </Center>
+
+        <Divider mb={600}
+          label={
+            <>
+              <Text fz={48}>👇</Text>
+              <Text>Scroll down</Text>
+            </>
+          }
+        />
+      </Stack>
+
+      <OnboardingTour.FocusReveal.Group focusedMode="scale">
+        <Stack>
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={0} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={200} />
+
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={1} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={200} />
+
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={2} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={200} />
+        </Stack>
+      </OnboardingTour.FocusReveal.Group>
+    </>
+  );
+}
+```
+
+Below another example of using the `OnboardingTour.FocusReveal.Group` component.
+
+```tsx
+import { useState } from 'react';
+import {
+  OnboardingTour,
+  type OnboardingTourFocusRevealFocusedMode,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Center, Code, Divider, Group, Select, Stack, Text, Title } from '@mantine/core';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focusedMode, setFocusedMode] = useState<string | null>('scale');
+
+  return (
+    <>
+      <Stack justify="center" align="center">
+        <Title order={4}>Group Example</Title>
+
+        <Group justify="left">
+          <Select
+            data={[
+              'border',
+              'elastic',
+              'glow',
+              'glow-blue',
+              'glow-green',
+              'glow-red',
+              'none',
+              'pulse',
+              'rotate',
+              'scale',
+              'shake',
+              'zoom',
+            ]}
+            value={focusedMode}
+            onChange={setFocusedMode}
+            label="Focused mode"
+          />
+        </Group>
+
+        <Center>
+          <Text>
+            The <Code>defaultFocused</Code> props is set to <Code>true</Code>, card below is focused
+            by default
+          </Text>
+        </Center>
+
+        <Divider
+          mb={600}
+          label={
+            <>
+              <Text fz={48}>👇</Text>
+              <Text>Scroll down</Text>
+            </>
+          }
+        />
+      </Stack>
+
+      <OnboardingTour.FocusReveal.Group focusedMode={focusedMode as OnboardingTourFocusRevealFocusedMode}>
+        <Stack>
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={0} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={100} />
+
+          <Center>
+            <OnboardingTour.FocusReveal defaultFocused={false}>
+              <Testimonials testimonial={1} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={100} />
+
+          <Center>
+            <OnboardingTour.FocusReveal>
+              <Testimonials testimonial={2} />
+            </OnboardingTour.FocusReveal>
+          </Center>
+
+          <Divider my={100} />
+        </Stack>
+      </OnboardingTour.FocusReveal.Group>
+    </>
+  );
+}
+```
+
+## withReveal
+
+The `withReveal` props scrolls the page to make the component to be highlighted visible. This is useful when the component is not visible on the screen. Internally, the component uses the `scrollIntoView` method to make the component visible, from the Mantine `useScrollIntoView()` hook.
+
+Of course, you can customize the scroll behavior by using the `revealProps` prop. This prop accepts the same properties as the `useScrollIntoView()` method.
+
+```tsx
+interface ScrollIntoViewParams {
+  /** callback fired after scroll */
+  // onScrollFinish?: () => void; // See below
+
+  /** duration of scroll in milliseconds */
+  duration?: number;
+
+  /** axis of scroll */
+  axis?: 'x' | 'y';
+
+  /** custom mathematical easing function */
+  easing?: (t: number) => number;
+
+  /** additional distance between nearest edge and element */
+  offset?: number;
+
+  /** indicator if animation may be interrupted by user scrolling */
+  cancelable?: boolean;
+
+  /** prevents content jumping in scrolling lists with multiple targets */
+  isList?: boolean;
+}
+```
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Custom Reveal Props Example</Title>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={200} />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          revealProps={{
+            duration: 500,
+          }}
+        >
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+
+      <Divider my={200} />
+    </Stack>
+  );
+}
+```
+
+> **Note**: The `onScrollFinish` callback is not available in the `revealsProps` prop. Instead, use the `onRevealFinish` prop.
+
+## withOverlay
+
+The `withOverlay` prop displays a dark overlay across the entire page except for the highlighted component. This is useful when you want to focus the user's attention on a specific component. The overlay is customizable by using the `overlayProps` prop.
+
+```tsx
+interface OverlayProps {
+  /** Controls overlay background-color opacity 0–1, disregarded when gradient prop is set, 0.6 by default */
+  backgroundOpacity?: number;
+
+  /** Overlay background blur, 0 by default */
+  blur?: string | number;
+
+  /** Determines whether content inside overlay should be vertically and horizontally centered, false by default */
+  center?: boolean;
+
+  /** Content inside overlay */
+  children?: React.ReactNode;
+
+  /** Overlay background-color, #000 by default */
+  color?: BackgroundColor;
+
+  /** Determines whether overlay should have fixed position instead of absolute, false by default */
+  fixed?: boolean;
+
+  /** Changes overlay to gradient. If set, color prop is ignored */
+  gradient?: string;
+
+  /** Key of theme.radius or any valid CSS value to set border-radius, 0 by default */
+  radius?: MantineRadius | number;
+
+  /** Overlay z-index, 200 by default */
+  zIndex?: string | number;
+}
+```
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Overlay Example</Title>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={200} />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          overlayProps={{
+            color: 'rgba(255,0,0,1)',
+            blur: 0,
+          }}
+        >
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+
+      <Divider my={200} />
+    </Stack>
+  );
+}
+```
+
+## scrollableRef
+
+The `scrollableRef` prop allows you to specify a custom scrollable element. This is useful when the component to be highlighted is inside a scrollable container. The `scrollableRef` prop accepts a `React.RefObject<HTMLElement>`.
+
+### With simple Paper container
+
+```tsx
+import { useRef } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Paper, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Paper container Example</Title>
+
+      <Paper
+        shadow="sm"
+        withBorder
+        radius={16}
+        p={16}
+        ref={scrollRef}
+        h={500}
+        style={{ overflow: 'auto' }}
+      >
+        <Center>
+          <Button onClick={open}>Reveal the Bottom Card</Button>
+        </Center>
+
+        <Divider my={400} label="Divider" />
+
+        <Center>
+          <OnboardingTour.FocusReveal
+            scrollableRef={scrollRef as React.RefObject<HTMLDivElement>}
+            focused={focused}
+            onBlur={close}
+          >
+            <Testimonials testimonial={0} />
+          </OnboardingTour.FocusReveal>
+        </Center>
+      </Paper>
+    </Stack>
+  );
+}
+```
+
+Below, by using the `ScrollArea` component, we can create a scrollable container.
+
+### ScrollArea
+
+```tsx
+import { useRef } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, ScrollArea } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <ScrollArea viewportRef={scrollRef} h={500} style={{ position: 'relative' }}>
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={400} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal
+          scrollableRef={scrollRef as React.RefObject<HTMLDivElement>}
+          focused={focused}
+          onBlur={close}
+        >
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </ScrollArea>
+  );
+}
+```
+
+## Custom Focus Mode
+
+The `OnboardingTour.FocusReveal` component allows you to create a custom focus mode. This is useful when you want to create a custom focus effect.
+
+`Demo.tsx`:
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Group, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import classes from './CustomMode.module.css';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Custom Focused Mode Example</Title>
+
+      <Center>
+        <Button onClick={open}>Set the Focus to the below component</Button>
+      </Center>
+
+      <Divider my={100} label="Divider" />
+
+      <Group justify="center">
+        <OnboardingTour.FocusReveal focused={focused} onBlur={close} className={classes.custom}>
+          <Testimonials testimonial={1} />
+        </OnboardingTour.FocusReveal>
+      </Group>
+    </Stack>
+  );
+}
+```
+
+`CustomMode.module.css`:
+
+```scss
+.custom {
+  &[data-onboarding-tour-focus-reveal-focused='true'] {
+    border: 4px solid red;
+    transform: rotateZ(2deg);
+  }
+}
+```
+
+## With Popover
+
+In addition to focus and reveal, you can add a `Popover` display when the element gains focus by using the `popoverContent` prop.
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Popover example</Title>
+
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={200} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal focused={focused} onBlur={close} popoverContent={<h1>Hello, World!</h1>}>
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </Stack>
+  );
+}
+```
+
+You can use the `popoverProps` prop (are the same as the Mantine `Popover` component. You can find the documentation [here](https://mantine.dev/core/popover/?t=props)) to manipulate the Mantine `Popover` component.
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Stack, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Popover example</Title>
+
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={200} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          popoverContent={<h1>Hello, World!</h1>}
+          popoverProps={{
+            position: 'top',
+            withArrow: false,
+            shadow: 'md',
+            radius: 256,
+          }}
+        >
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </Stack>
+  );
+}
+```
+
+### Popover width
+
+The popover dropdown has a **default `max-width` of `400px`**, so wide or non-wrapping content (images, code blocks, fixed-width layouts) stays inside the viewport instead of overflowing. Note that `maw` set on `<OnboardingTour>` (or a step) sizes the **inner content box**, not the dropdown itself — to size the dropdown, use `popoverProps`:
+
+```tsx
+<OnboardingTour
+  focusRevealProps={{
+    popoverProps: {
+      // Size the dropdown *up to* the 400px cap:
+      width: 320,
+      // Go wider than 400px — raise or remove the cap (`width` alone cannot exceed max-width; use 'none' to remove it):
+      styles: { dropdown: { maxWidth: 560 } },
+    },
+  }}
+  tour={steps}
+>
+  {/* ... */}
+</OnboardingTour>
+```
+
+`styles.dropdown.maxWidth` is applied after the internal `width`, so it wins over the default `width: 'max-content'`. Because the cap is a `max-width`, `popoverProps.width` can only make the dropdown **narrower** than `400px` — to make it **wider**, raise (or remove) the cap via `styles.dropdown.maxWidth`. Both accept per-tour and per-step values via `focusRevealProps`.
+
+Reveal the card below: the popover holds a long paragraph but stays capped at `400px` and wraps instead of overflowing.
+
+```tsx
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Center, Divider, Stack, Text, Title } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
+
+function Demo() {
+  const [focused, { close, open }] = useDisclosure(false);
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={4}>Popover width example</Title>
+
+      <Center>
+        <Button onClick={open}>Reveal the Bottom Card</Button>
+      </Center>
+
+      <Divider my={200} label="Divider" />
+
+      <Center>
+        <OnboardingTour.FocusReveal
+          focused={focused}
+          onBlur={close}
+          popoverContent={
+            <Stack gap="xs">
+              <Title order={5}>A step with a lot of content</Title>
+              <Text size="sm">
+                Without a width ceiling the dropdown grows to fit its content on a single line
+                (width: max-content), so wide or non-wrapping content overflows the viewport. The
+                default max-width of 400px keeps the popover readable and on-screen.
+              </Text>
+            </Stack>
+          }
+          popoverProps={{
+            position: 'top',
+            // Default max-width is 400px. Uncomment to change it (use 'none' to remove the cap):
+            // styles: { dropdown: { maxWidth: 560 } },
+          }}
+        >
+          <Testimonials testimonial={0} />
+        </OnboardingTour.FocusReveal>
+      </Center>
+    </Stack>
+  );
+}
+```
+
+## Example: Cycle
+
+Here are some examples of how to use the `OnboardingTour.FocusReveal` component in different scenarios.
+
+```tsx
+import { useState } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Stack, Text, Title } from '@mantine/core';
+import { useHotkeys } from '@mantine/hooks';
+import { Testimonials, testimonials } from './Testimonials';
+
+function Demo() {
+  const [focusIndex, setFocusIndex] = useState(-1);
+  const MAX_TESTIMONIALS = 3;
+
+  // Listen to the arrows only while cycling: a registered hotkey calls preventDefault on every
+  // press, and would take the arrows from the rest of the page even when it has nothing to do
+  useHotkeys(
+    focusIndex >= 0
+      ? [
+          ['ArrowRight', () => setFocusIndex(focusIndex + 1 < MAX_TESTIMONIALS ? focusIndex + 1 : 0)],
+          [
+            'ArrowLeft',
+            () => setFocusIndex(focusIndex - 1 >= 0 ? focusIndex - 1 : MAX_TESTIMONIALS - 1),
+          ],
+        ]
+      : []
+  );
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={1}>Cycle Example</Title>
+      <Text fs="italic">Use the arrow keys to cycle through the testimonials</Text>
+      <Button onClick={() => setFocusIndex(0)}>Start</Button>
+
+      <Group justify="center">
+        {testimonials.map(
+          (_, index) =>
+            index < MAX_TESTIMONIALS && (
+              <OnboardingTour.FocusReveal
+                key={`focus-reveal-${index}`}
+                focused={focusIndex === index}
+                transitionProps={{ duration: 0, exitDuration: 0 }}
+                onBlur={() => setFocusIndex(-1)}
+                focusedMode="zoom"
+              >
+                <Testimonials key={`box-${index}`} testimonial={0}>
+                  <Group justify="center">
+                    <Button
+                      size="xs"
+                      variant="gradient"
+                      onClick={() => setFocusIndex(index + 1 < MAX_TESTIMONIALS ? index + 1 : 0)}
+                    >
+                      Next
+                    </Button>
+                  </Group>
+                </Testimonials>
+              </OnboardingTour.FocusReveal>
+            )
+        )}
+      </Group>
+    </Stack>
+  );
+}
+```
+
+## Example: Multiple Focus components
+
+```tsx
+import { useState } from 'react';
+import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import { Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { useHotkeys } from '@mantine/hooks';
+import { Testimonials, testimonials } from './Testimonials';
+
+function Demo() {
+  const [focusIndex, setFocusIndex] = useState(-1);
+  const MAX_TESTIMONIALS = 3;
+
+  // Listen to the arrows only while cycling: a registered hotkey calls preventDefault on every
+  // press, and would take the arrows from the rest of the page even when it has nothing to do
+  useHotkeys(
+    focusIndex >= 0
+      ? [
+          ['ArrowRight', () => setFocusIndex(focusIndex + 1 < MAX_TESTIMONIALS ? focusIndex + 1 : 0)],
+          [
+            'ArrowLeft',
+            () => setFocusIndex(focusIndex - 1 >= 0 ? focusIndex - 1 : MAX_TESTIMONIALS - 1),
+          ],
+        ]
+      : []
+  );
+
+  const descriptions = [
+    'This is the first description.',
+    'This is the second description.',
+    'This is the third description.',
+    'This is the fourth description.',
+  ];
+
+  return (
+    <Stack justify="center" align="center">
+      <Title order={1}>Multiple components Example</Title>
+      <Text fs="italic">Use the arrow keys to cycle through the testimonials</Text>
+      <Button onClick={() => setFocusIndex(0)}>Start</Button>
+
+      <Group justify="center">
+        {testimonials.map(
+          (_, index) =>
+            index < MAX_TESTIMONIALS && (
+              <OnboardingTour.FocusReveal
+                key={`focus-reveal-${index}`}
+                focused={focusIndex === index}
+                transitionProps={{ duration: 0, exitDuration: 0 }}
+                onBlur={() => setFocusIndex(-1)}
+                focusedMode="zoom"
+              >
+                <Testimonials key={`box-${index}`} testimonial={0}>
+                  <Group justify="center">
+                    <Button
+                      size="xs"
+                      variant="gradient"
+                      onClick={() => setFocusIndex(index + 1 < MAX_TESTIMONIALS ? index + 1 : 0)}
+                    >
+                      Next
+                    </Button>
+                  </Group>
+                </Testimonials>
+              </OnboardingTour.FocusReveal>
+            )
+        )}
+      </Group>
+      {focusIndex >= 0 && (
+        <OnboardingTour.FocusReveal defaultFocused={true} withReveal={false}>
+          <Paper withBorder shadow="sm" p={16} mt={32}>
+            <Group>
+              <Text>{descriptions[focusIndex]}</Text>
+              <Button size="xs" onClick={() => setFocusIndex(-1)}>
+                Stop
+              </Button>
+            </Group>
+          </Paper>
+        </OnboardingTour.FocusReveal>
+      )}
+    </Stack>
+  );
+}
+```
+
+## Responsive Behavior
+
+The `OnboardingTour` component is responsive by default. Popover `position`, `offset`, `width`, and `arrowSize` accept responsive objects that map Mantine breakpoints to values, powered by `useMatches()` under the hood.
+
+By default, the popover appears at the **bottom** on mobile (`base`) and on the **left** on larger screens (`sm`+):
+
+```tsx
+// Default popover props (you don't need to set these explicitly)
+popoverProps: {
+  position: { base: 'bottom', sm: 'left' },
+  withArrow: true,
+  arrowSize: 16,
+  offset: -4,
+  middlewares: { shift: { padding: 20 }, flip: true },
+  preventPositionChangeWhenVisible: false,
+}
+// The dropdown is additionally capped at `max-width: 400px` by default (see "Popover width").
+```
+
+### Responsive Demo
+
+Try the full-page responsive demo to see the behavior at different screen sizes:
+
+[Open Responsive Onboarding Tour example page](https://gfazioli.github.io/mantine-onboarding-tour/responsive)
+
+### Responsive Props
+
+The following popover props accept responsive objects (`ResponsiveProp<T>`):
+
+- **`position`**: `FloatingPosition | { base: 'bottom', sm: 'left', lg: 'top' }`
+- **`offset`**: `number | { base: 8, sm: -4 }`
+- **`width`**: `PopoverWidth | { base: 'target', sm: 300 }`
+- **`arrowSize`**: `number | { base: 12, sm: 16 }`
+
+All other `PopoverProps` (e.g., `withArrow`, `radius`, `shadow`, `middlewares`) work as usual.
+
+### Per-Step Responsive Configuration
+
+Each step can define its own responsive positioning via `focusRevealProps`:
+
+```tsx
+const steps: OnboardingTourStep[] = [
+  {
+    id: 'step1',
+    title: 'Bottom on mobile, right on desktop',
+    content: 'Position adapts to screen size',
+    focusRevealProps: {
+      popoverProps: {
+        position: { base: 'bottom', sm: 'right' },
+        offset: { base: 8, sm: -4 },
+      },
+    },
+  },
+  {
+    id: 'step2',
+    title: 'Top on mobile, left on large screens',
+    content: 'Different breakpoints per step',
+    focusRevealProps: {
+      popoverProps: {
+        position: { base: 'top', lg: 'left' },
+        width: { base: 'target', md: 350 },
+      },
+    },
+  },
+];
+```
+
+## Scroll Behavior
+
+When a step activates, the target element is automatically scrolled into view and **centered** in the viewport. The Floating UI `shift` and `flip` middlewares then ensure the popover stays fully visible regardless of the resolved position.
+
+Because the tour keeps moving the target around, the popover keeps re-positioning **while a step is visible** by default — the library sets `preventPositionChangeWhenVisible: false` in its default `popoverProps`. Mantine 9.3 changed the `Popover` default for this prop to `true` (the popover picks its side on open and no longer flips or shifts while it stays visible); the tour opts out so its scroll-and-reposition behavior is identical across Mantine versions. To pin the popover's side on open instead, set it back to `true`:
+
+```tsx
+<OnboardingTour
+  focusRevealProps={{ popoverProps: { preventPositionChangeWhenVisible: true } }}
+  tour={steps}
+>
+  {/* ... */}
+</OnboardingTour>
+```
+
+## Cutout Highlight
+
+When the tour is active, a persistent overlay covers the page with a **cutout hole** around the focused element. By default the cutout has `8px` padding and `8px` border radius, but you can customize both values at the tour level and per step.
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `cutoutPadding` | `number` | `8` | Padding around the cutout highlight area (px) |
+| `cutoutRadius` | `number` | `8` | Border radius of the cutout. Use `9999` for circular elements. |
+
+Both props can be set on `<OnboardingTour>` (tour-level default) and on individual `OnboardingTourStep` objects (per-step override). The resolution order is: **step > tour > default (8)**.
+
+### Circular and custom cutouts
+
+For circular elements like avatars or icon buttons, set `cutoutRadius: 9999` on the step. For pill-shaped buttons, use a moderate radius like `24`. Steps that don't specify these props inherit the tour-level values.
+
+```tsx
+const steps: OnboardingTourStep[] = [
+  {
+    id: 'avatar',
+    title: 'Your Profile',
+    content: 'Click your avatar to open settings.',
+    cutoutPadding: 4,
+    cutoutRadius: 9999, // circular cutout
+  },
+  {
+    id: 'action-button',
+    title: 'Get Started',
+    content: 'This uses a pill-shaped cutout.',
+    cutoutPadding: 6,
+    cutoutRadius: 24,
+  },
+  {
+    id: 'panel',
+    title: 'Dashboard',
+    content: 'Default rectangular cutout (8px padding, 8px radius).',
+    // inherits tour-level defaults
+  },
+];
+```
+
+```tsx
+import {
+  OnboardingTour,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Avatar, Button, Divider, Group, Stack, Text, ThemeIcon } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { IconBell, IconSettings } from '@tabler/icons-react';
+
+function Demo() {
+  const [started, { open, close }] = useDisclosure(false);
+
+  const onboardingSteps: OnboardingTourStep[] = [
+    {
+      id: 'avatar',
+      title: 'Your Profile',
+      content: 'Click on your avatar to access profile settings.',
+      // Circular cutout for round elements
+      cutoutPadding: 4,
+      cutoutRadius: 9999,
+    },
+    {
+      id: 'settings',
+      title: 'Settings',
+      content: 'This icon button uses a circular cutout too.',
+      cutoutPadding: 4,
+      cutoutRadius: 9999,
+    },
+    {
+      id: 'notifications',
+      title: 'Notifications',
+      content: 'This step uses the default rectangular cutout.',
+      // Uses tour-level defaults (cutoutPadding: 8, cutoutRadius: 8)
+    },
+    {
+      id: 'action',
+      title: 'Get Started',
+      content: 'This button uses a pill-shaped cutout with a larger radius.',
+      cutoutPadding: 6,
+      cutoutRadius: 24,
+    },
+  ];
+
+  return (
+    <OnboardingTour
+      tour={onboardingSteps}
+      started={started}
+      onOnboardingTourEnd={close}
+      onOnboardingTourSkip={close}
+      maw={350}
+    >
+      <Stack justify="center" align="center">
+        <Button size="md" radius={256} variant="gradient" onClick={open}>
+          Start the Tour
+        </Button>
+
+        <Divider my={16} w="100%" />
+
+        <Group justify="center" gap="xl">
+          <Avatar
+            data-onboarding-tour-id="avatar"
+            src="https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/avatars/avatar-1.png"
+            radius="xl"
+            size="lg"
+          />
+
+          <ThemeIcon
+            data-onboarding-tour-id="settings"
+            variant="light"
+            radius="xl"
+            size="xl"
+          >
+            <IconSettings size={24} />
+          </ThemeIcon>
+
+          <ThemeIcon
+            data-onboarding-tour-id="notifications"
+            variant="light"
+            size="xl"
+          >
+            <IconBell size={24} />
+          </ThemeIcon>
+        </Group>
+
+        <Button data-onboarding-tour-id="action" radius="xl" size="md">
+          Get Started
+        </Button>
+      </Stack>
+    </OnboardingTour>
+  );
+}
+```
+
+## Props
+
+### OnboardingTour props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `beaconColor` | `MantineColor` | - | In `mode="beacon"`, the beacons' color: a theme color or any CSS color. Defaults to the primary color; `--onboarding-tour-beacon-color` sets it from CSS |
+| `beaconLabel` | `(step: OnboardingTourStep, index: number, visited: boolean) => string` | `` (step, index, visited) => `Open tour step: ${step.title}`, plus ` (visited)` `` | In `mode="beacon"`, the accessible name of each beacon. |
+| `beaconOffset` | `ResponsiveProp<number>` | `0` | In `mode="beacon"`, how far the beacons move toward their targets' centre, in pixels; negative values move them out. Accepts a responsive object. |
+| `beaconPosition` | `ResponsiveProp<OnboardingTourBeaconPosition>` | `'top-end'` | In `mode="beacon"`, where the beacons sit on their targets. Accepts a responsive object. |
+| `children` | `React.ReactNode` | required | Child elements |
+| `closeOnEscape` | `boolean` | `true` | Skip the tour when `Escape` is pressed. |
+| `closeOnOverlayClick` | `boolean` | `false` | Skip the tour when the overlay around the highlighted element is clicked. |
+| `content` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Content of the tour. You can also pass a React component here |
+| `cutoutPadding` | `number` | - | Padding around the cutout highlight area in pixels. Default: `8` |
+| `cutoutRadius` | `number` | - | Border radius of the cutout highlight area in pixels. Use a large value (e.g. `9999`) for circular elements. Default: `8` |
+| `defaultStep` | `number` | `0` | Step an uncontrolled tour starts from. |
+| `endStepNavigation` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Navigation end button label or Component. used when the tour is over and is not in loop |
+| `focusRevealProps` | `OnboardingTourFocusRevealProps \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => OnboardingTourFocusRevealProps) \| undefined` | - | Props passed to FocusReveal |
+| `footer` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Footer of the tour. You can also pass a React component here |
+| `header` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Header of the tour. You can also pass a React component here |
+| `hideVisitedBeacons` | `boolean` | `false` | In `mode="beacon"`, hide the beacons whose step was opened. The tour ends once none is left. |
+| `loop` | `boolean` | - | Loop the tour |
+| `mode` | `"beacon" \| "guided"` | `'guided'` | `guided` runs the steps in order. `beacon` puts a pulsing beacon on every step's target and opens a step when its beacon is clicked, in any order; closing the step brings the beacons back. |
+| `nextStepNavigation` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Navigation next button label or Component |
+| `onBeaconOpen` | `(step: number) => void` | - | In `mode="beacon"`, called with the index of the step whose beacon was clicked |
+| `onOnboardingTourChange` | `(tourStep: OnboardingTourStep<Record<string, unknown>>) => void` | - | Triggered when the active step changes |
+| `onOnboardingTourComplete` | `() => void` | - | Triggered when the tour is completed (user finishes the last step) |
+| `onOnboardingTourEnd` | `() => void` | - | Triggered when the tour ends (always called, whether completed or skipped) |
+| `onOnboardingTourSkip` | `() => void` | - | Triggered when the tour is skipped (user clicks Skip) |
+| `onOnboardingTourStart` | `() => void` | - | Triggered when the tour starts |
+| `onStepChange` | `(step: number) => void` | - | Called with the step the tour moves to (Next, Back, a stepper click, the arrow keys or the controller). Not called when the tour starts or ends |
+| `onStepClose` | `(step: number) => void` | - | Called with the index of each step that closes: before the next step opens, and when the tour ends (completed, skipped, Escape, overlay click). Each step can also take its own `onStepClose` |
+| `onStepOpen` | `(step: number) => void` | - | Called with the index of each step that opens. Each step can also take its own `onStepOpen` |
+| `prevStepNavigation` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Navigation prev button label or Component |
+| `returnFocus` | `boolean` | `true` | Give the focus back to the element that had it when the tour started, once the tour ends. |
+| `skipNavigation` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Navigation close button label or Component |
+| `started` | `boolean` | required | Controlled started state |
+| `step` | `number` | - | Controlled current step, zero-based: bind the tour to your own state (a URL parameter, saved progress). Next, Back, the stepper and the controller then call `onStepChange` instead of moving the tour. Out-of-range values are clamped to the first or last step |
+| `stepCounterLabel` | `(current: number, total: number) => ReactNode` | `` (current, total) => `${current} of ${total}` `` | Step counter text. Receives the 1-based current step and the total number of steps. |
+| `stepTransitionDuration` | `number` | `0` | Milliseconds the cutout and the popover take to glide from one step to the next; `0` jumps, as before 4.2.0. Always `0` with `prefers-reduced-motion`. Core Tour's default is `300`. |
+| `stepper` | `((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode) \| undefined` | - | Stepper component |
+| `stepperProps` | `Omit<StepperProps, "children">` | - | Stepper props |
+| `stepperStepProps` | `Omit<StepperStepProps, "children">` | - | Stepper.Step props |
+| `targetFallback` | `"center" \| "skip"` | `'center'` | What a step does when its `target` is not in the page once `targetTimeout` has passed: `center` shows it in the middle of the screen, `skip` moves on in the direction the tour was going. |
+| `targetTimeout` | `number` | `2000` | Milliseconds to wait for a step's `target` that is not in the page yet, before `targetFallback` applies. The page stays watched while the step is open, so a target that appears later is still picked up. |
+| `title` | `ReactNode \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => ReactNode)` | - | Title of the tour. You can also pass a React component here |
+| `tour` | `OnboardingTourStep[]` | required | - |
+| `trapFocus` | `boolean` | `true` | Keep the keyboard focus inside the open step while the overlay is shown: Tab and Shift+Tab cycle through the popover and, unless `disableTargetInteraction` blocks it, the highlighted element. Turn it off if your app manages the focus itself. |
+| `withAutoFocus` | `boolean` | - | Move the keyboard focus into the popover when a step opens, so keyboard and screen reader users land on it |
+| `withKeyboardNavigation` | `boolean` | `true` | Navigate the steps with the arrow keys (`→` next, `←` previous, mirrored in RTL). Ignored while the focus is inside the highlighted element or a field that uses the arrows itself. |
+| `withNextButton` | `boolean` | - | Show the next button |
+| `withPrevButton` | `boolean` | - | Show the previous button |
+| `withSkipButton` | `boolean` | - | Show the skip button |
+| `withStepCounter` | `boolean` | - | Show a step counter (e.g. "2 of 5") between the skip and the navigation buttons. Changes are announced to screen readers. |
+| `withStepper` | `boolean` | - | Show the stepper |
+
+### OnboardingTourTarget props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | required | Target element |
+| `focusRevealProps` | `OnboardingTourFocusRevealProps \| ((tourController: Readonly<{ tour: OnboardingTourStep<Record<string, unknown>>[]; currentStep: OnboardingTourStep<Record<string, unknown>>; ... 8 more ...; options: OnboardingTourOptions<...>; }>) => OnboardingTourFocusRevealProps) \| undefined` | - | Props passed to FocusReveal |
+| `id` | `string` | required | The `data-onboarding-tour-id` attribute of the target element |
+| `refProp` | `string` | `'ref'` | Key of the prop that should be used to get element ref |
+
+### OnboardingTourFocusReveal props
+
+The props of `OnboardingTourFocusReveal` are not listed here: read its type in `node_modules/@gfazioli/mantine-onboarding-tour/dist/types`.
+
+### OnboardingTourFocusReveal.Group props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | Content |
+| `focusedMode` | `"border" \| "none" \| "elastic" \| "glow" \| "glow-blue" \| "glow-green" \| "glow-red" \| "pulse" \| "rotate" \| "scale" \| "shake" \| "zoom"` | - | OnboardingTourFocusReveal mode/effects when focused |
+| `overlayProps` | `OverlayProps & ElementProps<"div">` | - | Props passed down to `Overlay` component |
+| `popoverProps` | `ResponsivePopoverProps` | - | Props passed down to the `Popover` component. Position, offset, width, and arrowSize accept responsive objects. |
+| `transitionProps` | `TransitionProps` | - | Props passed down to the `Transition` component that used to animate the Overlay, use to configure duration and animation type, `{ duration: 150, transition: 'fade' }` by default |
+| `withOverlay` | `boolean` | - | Will render overlay if set to `true` |
+| `withReveal` | `boolean` | - | Indicator if element should be revealed. Default `false` |
+
+### OnboardingTourFocusRevealGroup props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | Content |
+| `focusedMode` | `"border" \| "none" \| "elastic" \| "glow" \| "glow-blue" \| "glow-green" \| "glow-red" \| "pulse" \| "rotate" \| "scale" \| "shake" \| "zoom"` | - | OnboardingTourFocusReveal mode/effects when focused |
+| `overlayProps` | `OverlayProps & ElementProps<"div">` | - | Props passed down to `Overlay` component |
+| `popoverProps` | `ResponsivePopoverProps` | - | Props passed down to the `Popover` component. Position, offset, width, and arrowSize accept responsive objects. |
+| `transitionProps` | `TransitionProps` | - | Props passed down to the `Transition` component that used to animate the Overlay, use to configure duration and animation type, `{ duration: 150, transition: 'fade' }` by default |
+| `withOverlay` | `boolean` | - | Will render overlay if set to `true` |
+| `withReveal` | `boolean` | - | Indicator if element should be revealed. Default `false` |
+
+## Styles API reference
+
+### OnboardingTour Styles API reference
+
+**OnboardingTour selectors**
+
+| Selector | Static selector | Description |
+| --- | --- | --- |
+| popoverContent | `.mantine-OnboardingTour-popoverContent` | The styles applied to the popover content |
+| stepCounter | `.mantine-OnboardingTour-stepCounter` | The step counter, shown with `withStepCounter` |
+| centered | `.mantine-OnboardingTour-centered` | The dialog of a step whose id matches no element, shown in the middle of the screen |
+| beacon | `.mantine-OnboardingTour-beacon` | A beacon in `mode="beacon"`: the button on a step target that opens the step |
+| beaconPulse | `.mantine-OnboardingTour-beaconPulse` | The disc that pulses behind a beacon, hidden once visited |
+
+**OnboardingTour CSS variables**
+
+| Selector | Variable | Description |
+| --- | --- | --- |
+| beacon | `--onboarding-tour-beacon-size` | Beacon diameter, `12px` by default; the halo, the pulse and the 24px pointer area follow it |
+| beacon | `--onboarding-tour-beacon-color` | Beacon, pulse and visited ring color, the primary color by default (`beaconColor` prop) |
+| beacon | `--onboarding-tour-beacon-z-index` | Beacon z-index, `199` by default: raise it for targets inside a Modal |
+
+**OnboardingTour data attributes**
+
+| Selector | Attribute | Condition | Value |
+| --- | --- | --- | --- |
+| beacon | `data-visited` | Its step has been opened | - |
+| beacon | `data-hidden` | A step is open, or `hideVisitedBeacons` and visited | - |
+
+### OnboardingTourFocusReveal Styles API reference
+
+**OnboardingTourFocusReveal selectors**
+
+| Selector | Static selector | Description |
+| --- | --- | --- |
+| focused | `.mantine-OnboardingTourFocusReveal-focused` | Styles applied when component is focused |
+| overlay | `.mantine-OnboardingTourFocusReveal-overlay` | Styles applied to overlay element |
+
+**OnboardingTourFocusReveal data attributes**
+
+| Selector | Attribute | Condition | Value |
+| --- | --- | --- | --- |
+| focused | `data-onboarding-tour-focus-reveal-focused` | - | true \| false |
+| focused | `data-onboarding-tour-focus-reveal-mode` | - | border \| elastic \| glow \| glow-blue \| glow-green \| glow-red \| none \| pulse \| rotate \| scale \| shake \| zoom |
+
+## Upgrade guide
+
+This page collects the **breaking changes** and **migration steps** for each major version of `@gfazioli/mantine-onboarding-tour`. If you are starting a new project, you can skip this page — everything here is about updating existing code from an older version.
+
+New features introduced in a release (that do not break anything) are **not** listed here. See the [GitHub Releases](https://github.com/gfazioli/mantine-onboarding-tour/releases) page or the newsletter for the full changelog.
+
+## v3
+
+### Breaking changes in v3
+
+**1. `onOnboardingTourClose` has been removed**
+
+Replace it with `onOnboardingTourComplete`, `onOnboardingTourSkip`, or `onOnboardingTourEnd`:
+
+```tsx
+// v2
+<OnboardingTour onOnboardingTourClose={() => setStarted(false)} />
+
+// v3
+<OnboardingTour
+  onOnboardingTourComplete={() => markAsCompleted()}
+  onOnboardingTourSkip={() => markAsSkipped()}
+  onOnboardingTourEnd={() => setStarted(false)}
+/>
+```
+
+If you don't need to distinguish between completion and skip, use `onOnboardingTourEnd` alone — it fires in both cases.
+
+**2. `responsive`, `mobileBreakpoint`, and `mobilePosition` have been removed**
+
+The popover is now always responsive. Use responsive objects on `popoverProps` instead:
+
+```tsx
+// v2
+<OnboardingTour responsive mobileBreakpoint="sm" mobilePosition="bottom" />
+
+// v3 — responsive by default, no props needed
+// Default position: { base: 'bottom', sm: 'left' }
+// To customize:
+<OnboardingTour
+  focusRevealProps={{
+    popoverProps: {
+      position: { base: 'bottom', sm: 'right' },
+    },
+  }}
+/>
+```
+
+Per-step responsive positioning via `focusRevealProps`:
+
+```tsx
+const steps: OnboardingTourStep[] = [
+  {
+    id: 'step1',
+    title: 'Welcome',
+    content: 'Hello!',
+    focusRevealProps: {
+      popoverProps: {
+        position: { base: 'top', md: 'right' },
+        offset: { base: 8, md: -4 },
+      },
+    },
+  },
+];
+```
+
+**3. `useOnboardingTour` hook has been removed from the public API**
+
+This hook was internal and created isolated state disconnected from the `<OnboardingTour>` component. All tour control is available through props and render functions:
+
+```tsx
+// v2
+import { useOnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+
+// v3 — remove the import, use component props instead
+<OnboardingTour
+  content={(controller) => (
+    <div>Step {controller.currentStepIndex}</div>
+  )}
+/>;
+```
+
+**4. `OnboardingTourStep` now requires a generic for custom properties**
+
+```tsx
+// v2
+const steps: OnboardingTourStep[] = [
+  { id: 'step1', title: 'Hello', price: 9.99 },
+];
+
+// v3
+const steps: OnboardingTourStep<{ price: number }>[] = [
+  { id: 'step1', title: 'Hello', price: 9.99 },
+];
+```
+
+**5. `popoverProps` type changed to `ResponsivePopoverProps`**
+
+The `position`, `offset`, `width`, and `arrowSize` properties now accept `ResponsiveProp<T>` (a scalar or a breakpoint-to-value object). All other `PopoverProps` work as before.
