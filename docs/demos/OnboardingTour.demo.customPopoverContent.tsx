@@ -144,8 +144,12 @@ function Wrapper() {
 }
 
 const code = `
-import { OnboardingTour, type OnboardingTourStep } from '@gfazioli/mantine-onboarding-tour';
-import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import {
+  OnboardingTour,
+  type OnboardingTourFocusRevealProps,
+  type OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
+import { Badge, Button, Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 
 /** Your custom popover content */
@@ -181,7 +185,7 @@ function Demo() {
   ];  
 
   /** Since we are using the FocusReveal component, here we can interact and set all its props. */
-  const focusRevealProps: FocusRevealProps = {
+  const focusRevealProps: OnboardingTourFocusRevealProps = {
     popoverProps: {
       arrowSize: 20,
       position: 'right',

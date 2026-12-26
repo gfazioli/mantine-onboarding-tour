@@ -70,7 +70,7 @@ export const focusRevealFocusMode: MantineDemo = {
   component: Wrapper,
   code: [
     { fileName: 'Demo.tsx', code, language: 'tsx' },
-    { fileName: 'Custom.module.css', code: customClasses },
+    { fileName: 'CustomMode.module.css', code: customClasses, language: 'scss' },
   ],
   defaultExpanded: false,
 };

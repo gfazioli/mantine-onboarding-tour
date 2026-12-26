@@ -80,8 +80,10 @@ function Wrapper() {
 
 const code = `
 import { useState } from 'react';
-import { FocusRevealFocusedMode, focusRevealModes } from '@gfazioli/mantine-focus-reveal';
-import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import {
+  OnboardingTour,
+  type OnboardingTourFocusRevealFocusedMode,
+} from '@gfazioli/mantine-onboarding-tour';
 import { Center, Code, Divider, Group, Select, Stack, Text, Title } from '@mantine/core';
 
 function Demo() {
@@ -132,7 +134,7 @@ function Demo() {
         />
       </Stack>
 
-      <OnboardingTour.FocusReveal.Group focusedMode={focusedMode as FocusRevealFocusedMode}>
+      <OnboardingTour.FocusReveal.Group focusedMode={focusedMode as OnboardingTourFocusRevealFocusedMode}>
         <Stack>
           <Center>
             <OnboardingTour.FocusReveal>

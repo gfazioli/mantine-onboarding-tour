@@ -84,10 +84,10 @@ function Wrapper() {
 }
 
 const code = `
-import { FocusRevealProps } from '@gfazioli/mantine-focus-reveal';
 import {
   OnboardingTour,
-  OnboardingTourController,
+  type OnboardingTourController,
+  type OnboardingTourFocusRevealProps,
   type OnboardingTourStep,
 } from '@gfazioli/mantine-onboarding-tour';
 import { Badge, Button, Center, Divider, Group, Rating, Stack } from '@mantine/core';
@@ -96,7 +96,7 @@ import { useDisclosure } from '@mantine/hooks';
 function Demo() {
   const [started, { open, close }] = useDisclosure(false);
 
-  const focusRevealProps: FocusRevealProps = {
+  const focusRevealProps: OnboardingTourFocusRevealProps = {
     popoverProps: {
       position: 'top',
     },

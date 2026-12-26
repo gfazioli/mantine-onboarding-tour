@@ -73,7 +73,11 @@ function Wrapper() {
 }
 
 const code = `
-import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
+import {
+  OnboardingTour,
+  OnboardingTourController,
+  OnboardingTourStep,
+} from '@gfazioli/mantine-onboarding-tour';
 import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 
