@@ -51,6 +51,7 @@ const code = `
 import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
 import { Button, Center, Divider, Group, Stack, Switch, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
 
 function Demo() {
   const [focused, { open, close }] = useDisclosure(false);

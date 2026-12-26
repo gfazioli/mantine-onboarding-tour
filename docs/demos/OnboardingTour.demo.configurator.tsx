@@ -87,6 +87,7 @@ import {
 } from '@gfazioli/mantine-onboarding-tour';
 import { Button, Center, Code, Divider, Group, Image, Stack, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { Testimonials } from './Testimonials';
 
 function Demo() {
 const [started, { open, close }] = useDisclosure(false);
@@ -130,7 +131,7 @@ const [started, { open, close }] = useDisclosure(false);
         <Image
           mah={150}
           radius="md"
-          src={\`https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-\${tourController.currentStepIndex + 1}.png\`}
+          src={\`https://raw.githubusercontent.com/mantinedev/mantine/master/.demo/images/bg-\${(tourController.currentStepIndex ?? 0) + 1}.png\`}
         />
       )}
       {{props}}

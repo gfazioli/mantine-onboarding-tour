@@ -85,6 +85,7 @@ import {
   type OnboardingTourFocusRevealFocusedMode,
 } from '@gfazioli/mantine-onboarding-tour';
 import { Center, Code, Divider, Group, Select, Stack, Text, Title } from '@mantine/core';
+import { Testimonials } from './Testimonials';
 
 function Demo() {
   const [focusedMode, setFocusedMode] = useState<string | null>('scale');

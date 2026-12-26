@@ -61,6 +61,7 @@ function Wrapper() {
 const code = `
 import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
 import { Center, Code, Divider, Stack, Text, Title } from '@mantine/core';
+import { Testimonials } from './Testimonials';
 
 function Demo() {
   return (

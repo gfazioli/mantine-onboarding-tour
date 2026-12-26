@@ -251,7 +251,7 @@ import {
  * As you can see you have the maximum access to the controller.
  */
 export const customPopoverContent = (controller: OnboardingTourController) => {
-  const { currentStepIndex, tour, nextStep } = controller;
+  const { currentStepIndex, tour, nextStep, endTour } = controller;
 
   if (currentStepIndex === undefined) {
     return null;
@@ -296,7 +296,6 @@ export const customPopoverContent = (controller: OnboardingTourController) => {
       </>
     );
 };
-}
 `;
 
 export const customPopoverContent: MantineDemo = {

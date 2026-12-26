@@ -80,6 +80,7 @@ import {
 } from '@gfazioli/mantine-onboarding-tour';
 import { Button, Code, Divider, Stack, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { LoginForm } from './LoginForm';
 
 function Demo() {
   const [started, { open, close }] = useDisclosure(false);

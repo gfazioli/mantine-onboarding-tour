@@ -86,6 +86,7 @@ import { useState } from 'react';
 import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';
 import { Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
 import { useHotkeys } from '@mantine/hooks';
+import { Testimonials, testimonials } from './Testimonials';
 
 function Demo() {
   const [focusIndex, setFocusIndex] = useState(-1);
