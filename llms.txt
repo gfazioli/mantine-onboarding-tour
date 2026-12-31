@@ -2,7 +2,7 @@
 
 > A Mantine component enables you to create a onboarding-tour effect using overlays, popovers, and onboarding tours, which enhances element visibility and interactivity.
 
-- Version: 4.2.1
+- Version: 4.2.2
 - Install: `npm install @gfazioli/mantine-onboarding-tour`
 - Import: `import { OnboardingTour } from '@gfazioli/mantine-onboarding-tour';`
 - Styles, required once at the root of the application, after `@mantine/core/styles.css`: `import '@gfazioli/mantine-onboarding-tour/styles.css';`
